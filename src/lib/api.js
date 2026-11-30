@@ -20,6 +20,7 @@ export const DEMO_TOKEN = 'demo-sirh-token-2026';
 // Session expirée ou jeton invalide : on nettoie et on renvoie vers la connexion
 // plutôt que de laisser l'utilisateur devant une page vide ou des données de repli.
 const handleUnauthorized = () => {
+    clearApiCache();
     localStorage.removeItem('sirh_token');
     localStorage.removeItem('sirh_user');
     if (!window.location.pathname.startsWith('/login')) {
@@ -131,30 +132,70 @@ const getEmptyDataForUrl = (url) => {
 
 const getFallbackForUrl = (url) => (DEMO_MODE ? getMockDataForUrl(url) : getEmptyDataForUrl(url));
 
+// Cache mémoire court (15s) + déduplication des requêtes GET simultanées :
+// évite les appels redondants vers PostgreSQL/Render lors de la navigation rapide
+// et s'invalide automatiquement à chaque écriture (POST, PUT, PATCH, DELETE).
+const GET_CACHE_TTL_MS = 15000;
+const REQUEST_TIMEOUT_MS = 20000;
+const getCache = new Map();
+const inFlightGets = new Map();
+
+export const clearApiCache = () => {
+    getCache.clear();
+    inFlightGets.clear();
+};
+
+const fetchWithTimeout = (url, options = {}) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+};
+
 export const api = {
-    get: async (url) => {
-        try {
-            const fetchUrl = url.startsWith('http') ? url : `${API_URL}${url.startsWith('/') ? url : `/${url}`}`;
-            const res = await fetch(fetchUrl, {
-                method: 'GET',
-                headers: getHeaders()
-            });
-            return await handleResponse(res);
-        } catch (error) {
-            // La session expirée a déjà déclenché la redirection : ne pas masquer l'erreur
-            if (error.message && error.message.includes('Session expirée')) throw error;
-            console.warn(`API GET ${url} indisponible, repli appliqué`, error);
-            return getFallbackForUrl(url);
+    clearCache: clearApiCache,
+    get: async (url, { bypassCache = false } = {}) => {
+        const fetchUrl = url.startsWith('http') ? url : `${API_URL}${url.startsWith('/') ? url : `/${url}`}`;
+
+        if (!bypassCache) {
+            const cached = getCache.get(fetchUrl);
+            if (cached && Date.now() - cached.ts < GET_CACHE_TTL_MS) {
+                return cached.value;
+            }
+            if (inFlightGets.has(fetchUrl)) {
+                return inFlightGets.get(fetchUrl);
+            }
         }
+
+        const promise = (async () => {
+            try {
+                const res = await fetchWithTimeout(fetchUrl, {
+                    method: 'GET',
+                    headers: getHeaders()
+                });
+                const result = await handleResponse(res);
+                getCache.set(fetchUrl, { ts: Date.now(), value: result });
+                return result;
+            } catch (error) {
+                if (error.message && error.message.includes('Session expirée')) throw error;
+                console.warn(`API GET ${url} indisponible, repli appliqué`, error);
+                return getFallbackForUrl(url);
+            } finally {
+                inFlightGets.delete(fetchUrl);
+            }
+        })();
+
+        inFlightGets.set(fetchUrl, promise);
+        return promise;
     },
     post: async (url, body) => {
+        clearApiCache();
         try {
             const fetchUrl = url.startsWith('http') ? url : `${API_URL}${url.startsWith('/') ? url : `/${url}`}`;
             const isFormData = body instanceof FormData;
             const headers = getHeaders();
             if (isFormData) delete headers['Content-Type'];
 
-            const res = await fetch(fetchUrl, {
+            const res = await fetchWithTimeout(fetchUrl, {
                 method: 'POST',
                 headers,
                 body: isFormData ? body : JSON.stringify(body)
@@ -166,13 +207,14 @@ export const api = {
         }
     },
     put: async (url, body) => {
+        clearApiCache();
         try {
             const fetchUrl = url.startsWith('http') ? url : `${API_URL}${url.startsWith('/') ? url : `/${url}`}`;
             const isFormData = body instanceof FormData;
             const headers = getHeaders();
             if (isFormData) delete headers['Content-Type'];
 
-            const res = await fetch(fetchUrl, {
+            const res = await fetchWithTimeout(fetchUrl, {
                 method: 'PUT',
                 headers,
                 body: isFormData ? body : JSON.stringify(body)
@@ -184,13 +226,14 @@ export const api = {
         }
     },
     patch: async (url, body) => {
+        clearApiCache();
         try {
             const fetchUrl = url.startsWith('http') ? url : `${API_URL}${url.startsWith('/') ? url : `/${url}`}`;
             const isFormData = body instanceof FormData;
             const headers = getHeaders();
             if (isFormData) delete headers['Content-Type'];
 
-            const res = await fetch(fetchUrl, {
+            const res = await fetchWithTimeout(fetchUrl, {
                 method: 'PATCH',
                 headers,
                 body: isFormData ? body : JSON.stringify(body)
@@ -202,10 +245,11 @@ export const api = {
         }
     },
     delete: async (url, body) => {
+        clearApiCache();
         try {
             const fetchUrl = url.startsWith('http') ? url : `${API_URL}${url.startsWith('/') ? url : `/${url}`}`;
             const headers = getHeaders();
-            const res = await fetch(fetchUrl, {
+            const res = await fetchWithTimeout(fetchUrl, {
                 method: 'DELETE',
                 headers,
                 body: body ? JSON.stringify(body) : undefined

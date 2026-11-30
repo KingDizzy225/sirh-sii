@@ -301,6 +301,7 @@ const AppContent = () => {
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
   const [justReconnected, setJustReconnected] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
   const mainRef = useRef(null);
 
   // Surveillance temps réel de la connexion réseau (agences 4G / terrain)
@@ -335,12 +336,17 @@ const AppContent = () => {
     }
   }, [location.pathname, activeNavItem]);
 
-  // Raccourci clavier ⌘B / Ctrl+B pour replier ou déplier la barre latérale
+  // Raccourcis clavier globaux : ⌘B (Sidebar) & ? (Aide raccourcis)
   useEffect(() => {
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
         e.preventDefault();
         setIsSidebarCollapsed((prev) => !prev);
+      } else if (e.key === '?' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        setShowShortcuts((prev) => !prev);
+      } else if (e.key === 'Escape') {
+        setShowShortcuts(false);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -548,14 +554,20 @@ const AppContent = () => {
               </nav>
             </div>
 
-            <span className="hidden xl:inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 shrink-0">
-              <span>Raccourcis :</span>
+            <button
+              type="button"
+              onClick={() => setShowShortcuts(true)}
+              className="hidden xl:inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 hover:text-[#002B7F] shrink-0 cursor-pointer transition-colors"
+              title="Afficher tous les raccourcis clavier (?)"
+            >
               <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">⌘K</kbd>
               <span>Recherche</span>
               <span>·</span>
               <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">⌘B</kbd>
               <span>Menu</span>
-            </span>
+              <span>·</span>
+              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">?</kbd>
+            </button>
           </div>
 
           <div className="p-4 md:p-6">
@@ -1900,6 +1912,38 @@ const AppContent = () => {
       <FloatingChat />
       <FeedbackWidget />
       <CommandCenter />
+
+      {/* Modale Aide Raccourcis Clavier (?) */}
+      {showShortcuts && (
+        <div
+          onClick={() => setShowShortcuts(false)}
+          className="fixed inset-0 z-[9999] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden"
+          >
+            <div className="px-5 py-4 bg-[#002B7F] text-white flex items-center justify-between">
+              <h3 className="text-sm font-bold">Raccourcis Clavier · SIRH-SII</h3>
+              <button onClick={() => setShowShortcuts(false)} className="text-xs font-bold bg-white/15 px-2 py-0.5 rounded hover:bg-white/25">ESC</button>
+            </div>
+            <div className="p-5 space-y-2.5 text-xs">
+              {[
+                { key: '⌘K / Ctrl+K', desc: 'Ouvrir la Recherche Universelle (254 modules & salariés)' },
+                { key: '⌘B / Ctrl+B', desc: 'Masquer / Afficher la barre latérale (mode pleine largeur)' },
+                { key: '?', desc: 'Afficher ou masquer cette aide des raccourcis' },
+                { key: '⌘P / Ctrl+P', desc: 'Imprimer le document actif en format A4 propre' },
+                { key: 'ESC', desc: 'Fermer la fenêtre ou la palette ouverte' }
+              ].map((s) => (
+                <div key={s.key} className="flex items-center justify-between gap-3 py-1.5 border-b border-slate-100 last:border-0">
+                  <span className="text-slate-700 font-medium">{s.desc}</span>
+                  <kbd className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px] font-bold text-[#002B7F] shrink-0">{s.key}</kbd>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
