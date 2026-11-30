@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useState, useEffect, useRef, useMemo } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PanelLeftClose, PanelLeftOpen, ChevronRight, Home, WifiOff, Wifi, ArrowUp } from 'lucide-react';
 import { AuthProvider } from './context/AuthContext';
@@ -294,6 +294,7 @@ const Unauthorized = () => (
 const AppContent = () => {
   const { user, isLoading } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -302,6 +303,8 @@ const AppContent = () => {
   const [justReconnected, setJustReconnected] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [goChordActive, setGoChordActive] = useState(false);
+  const goChordTimerRef = useRef(null);
   const mainRef = useRef(null);
 
   // Surveillance temps réel de la connexion réseau (agences 4G / terrain)
@@ -336,22 +339,61 @@ const AppContent = () => {
     }
   }, [location.pathname, activeNavItem]);
 
-  // Raccourcis clavier globaux : ⌘B (Sidebar) & ? (Aide raccourcis)
+  // Raccourcis clavier globaux : ⌘B (Sidebar), ? (Aide), G+touche (Navigation éclair)
   useEffect(() => {
+    const GO_ROUTES = {
+      d: '/',
+      e: '/employees',
+      o: '/org-chart',
+      p: '/payroll',
+      c: '/leaves',
+      r: '/recruitment'
+    };
+    const isTypingTarget = () => {
+      const el = document.activeElement;
+      return !!(el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable));
+    };
+
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
         e.preventDefault();
         setIsSidebarCollapsed((prev) => !prev);
-      } else if (e.key === '?' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+        return;
+      }
+      if (e.key === 'Escape') {
+        setShowShortcuts(false);
+        setGoChordActive(false);
+        return;
+      }
+      if (isTypingTarget() || e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === '?') {
         e.preventDefault();
         setShowShortcuts((prev) => !prev);
-      } else if (e.key === 'Escape') {
-        setShowShortcuts(false);
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (goChordActive && GO_ROUTES[key]) {
+        e.preventDefault();
+        clearTimeout(goChordTimerRef.current);
+        setGoChordActive(false);
+        navigate(GO_ROUTES[key]);
+        return;
+      }
+
+      if (key === 'g') {
+        setGoChordActive(true);
+        clearTimeout(goChordTimerRef.current);
+        goChordTimerRef.current = setTimeout(() => setGoChordActive(false), 1600);
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      clearTimeout(goChordTimerRef.current);
+    };
+  }, [goChordActive, navigate]);
 
   // Vérification publique d'un document (QR d'attestation) : rendue hors de
   // toute session, qu'un utilisateur soit connecté ou non — le visiteur est
@@ -1913,6 +1955,26 @@ const AppContent = () => {
       <FeedbackWidget />
       <CommandCenter />
 
+      {/* Indicateur visuel Raccourci Éclair (G + touche) */}
+      {goChordActive && (
+        <div className="fixed bottom-20 md:bottom-6 left-4 md:left-6 z-50 bg-[#002B7F] text-white px-4 py-2.5 rounded-xl shadow-2xl border border-white/15 text-xs font-medium flex flex-wrap items-center gap-2 no-print">
+          <span className="font-black text-emerald-300 uppercase tracking-wider text-[10px]">Aller à :</span>
+          {[
+            ['D', 'Accueil'],
+            ['E', 'Employés'],
+            ['O', 'Organigramme'],
+            ['P', 'Paie'],
+            ['C', 'Congés'],
+            ['R', 'Recrutement']
+          ].map(([k, lbl]) => (
+            <span key={k} className="inline-flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] font-bold">{k}</kbd>
+              <span className="text-blue-100">{lbl}</span>
+            </span>
+          ))}
+        </div>
+      )}
+
       {/* Modale Aide Raccourcis Clavier (?) */}
       {showShortcuts && (
         <div
@@ -1931,6 +1993,8 @@ const AppContent = () => {
               {[
                 { key: '⌘K / Ctrl+K', desc: 'Ouvrir la Recherche Universelle (254 modules & salariés)' },
                 { key: '⌘B / Ctrl+B', desc: 'Masquer / Afficher la barre latérale (mode pleine largeur)' },
+                { key: 'G puis D / E / O', desc: 'Aller instantanément à Accueil, Employés ou Organigramme' },
+                { key: 'G puis P / C / R', desc: 'Aller instantanément à Paie, Congés ou Recrutement' },
                 { key: '?', desc: 'Afficher ou masquer cette aide des raccourcis' },
                 { key: '⌘P / Ctrl+P', desc: 'Imprimer le document actif en format A4 propre' },
                 { key: 'ESC', desc: 'Fermer la fenêtre ou la palette ouverte' }

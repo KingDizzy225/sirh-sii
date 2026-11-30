@@ -47,7 +47,7 @@ export function ComplianceMonitor() {
         <Card className="border-none shadow-xl bg-slate-900 text-white overflow-hidden">
             <CardHeader className="pb-2 border-b border-white/10">
                 <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-black uppercase tracking-widest text-indigo-400 flex items-center gap-2">
+                    <CardTitle className="text-sm font-black uppercase tracking-widest text-sky-400 flex items-center gap-2">
                         <Scale size={16} /> Conformité RH
                     </CardTitle>
                     {donnees?.score !== null && donnees?.score !== undefined && (
@@ -110,7 +110,7 @@ export function ComplianceMonitor() {
                 <button
                     onClick={charger}
                     disabled={chargement}
-                    className="w-full mt-1 py-2 rounded-lg flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-[10px] font-black uppercase tracking-widest transition-all disabled:opacity-70"
+                    className="w-full mt-1 py-2 rounded-lg flex items-center justify-center gap-2 bg-[#002B7F] hover:bg-[#001F5C] text-[10px] font-black uppercase tracking-widest transition-all disabled:opacity-70"
                 >
                     <RefreshCw size={13} className={chargement ? 'animate-spin' : ''} />
                     Recalculer

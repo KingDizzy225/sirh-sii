@@ -64,7 +64,7 @@ export function Sonde() {
             <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                     <CardTitle className="text-lg font-black flex items-center gap-2">
-                        <Stethoscope className="w-5 h-5 text-indigo-600" /> Contrôle de bout en bout
+                        <Stethoscope className="w-5 h-5 text-[#002B7F]" /> Contrôle de bout en bout
                     </CardTitle>
                     <CardDescription className="text-xs">
                         Passage automatique chaque nuit à 3 h. Il scelle et vérifie un document, écrit sur le disque,

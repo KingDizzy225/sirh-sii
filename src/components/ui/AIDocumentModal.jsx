@@ -234,11 +234,11 @@ export function AIDocumentModal({ isOpen, onClose, onGenerate, isGenerating, tok
         } else if (type === 'Document Personnalisé (IA Libre)') {
             return (
                 <div className="space-y-4">
-                    <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-xl">
-                        <p className="text-[10px] font-black text-indigo-600 uppercase tracking-widest mb-2 flex items-center gap-2">
+                    <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl">
+                        <p className="text-[10px] font-black text-[#002B7F] uppercase tracking-widest mb-2 flex items-center gap-2">
                             <Sparkles size={12} /> Mode Assistant Créatif
                         </p>
-                        <p className="text-xs text-indigo-900 leading-relaxed">
+                        <p className="text-xs text-slate-800 leading-relaxed">
                             Décrivez simplement le document que vous souhaitez créer. L'IA s'occupera de la mise en forme et du contenu juridique.
                         </p>
                     </div>
@@ -266,7 +266,7 @@ export function AIDocumentModal({ isOpen, onClose, onGenerate, isGenerating, tok
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-100 flex flex-col max-h-full"
             >
-                <div className="p-6 bg-gradient-to-r from-blue-600 to-indigo-700 flex justify-between items-center shrink-0">
+                <div className="p-6 bg-gradient-to-r from-[#002B7F] to-blue-800 flex justify-between items-center shrink-0">
                     <h3 className="text-xl font-bold text-white flex items-center gap-2">
                         {isGenerating ? <Loader2 className="animate-spin" /> : <Sparkles />}
                         Génération IA de Document
@@ -382,7 +382,7 @@ export function AIDocumentModal({ isOpen, onClose, onGenerate, isGenerating, tok
                             <Button variant="outline" onClick={handleClose} disabled={isGenerating}>Annuler</Button>
                             <Button
                                 onClick={handleGenerate}
-                                className="bg-indigo-600 hover:bg-indigo-700 text-white min-w-[150px] shadow-md hover:shadow-lg transition-all"
+                                className="bg-[#002B7F] hover:bg-[#001F5C] text-white min-w-[150px] shadow-md hover:shadow-lg transition-all"
                                 disabled={isGenerating}
                             >
                                 {isGenerating ? <><Loader2 size={16} className="animate-spin mr-2" /> Rédaction...</> : <><Sparkles size={16} className="mr-2 relative -top-[1px]" />Générer le Document</>}

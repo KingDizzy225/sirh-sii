@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useEffectif, nomDe } from '../lib/effectif.js';
 import { getAllNavItems } from './layout/Sidebar';
+import { prefetchRoute } from '../lib/routePrefetch';
 
 const normalizeText = (str = '') =>
     String(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -14,9 +15,11 @@ const normalizeText = (str = '') =>
 export function CommandCenter() {
     const [isOpen, setIsOpen] = useState(false);
     const [query, setQuery] = useState('');
+    const [scope, setScope] = useState('ALL'); // 'ALL' | 'MODULES' | 'EMPLOYEES'
     const [selectedIndex, setSelectedIndex] = useState(0);
     const navigate = useNavigate();
     const inputRef = useRef(null);
+    const itemRefs = useRef([]);
     const { t } = useTranslation();
 
     const { salaries } = useEffectif();
@@ -65,15 +68,21 @@ export function CommandCenter() {
     useEffect(() => {
         if (isOpen) {
             setQuery('');
+            setScope('ALL');
             setSelectedIndex(0);
             setTimeout(() => inputRef.current?.focus(), 60);
         }
     }, [isOpen]);
 
     const filteredItems = useMemo(() => {
+        const scoped = scope === 'MODULES'
+            ? allItems.filter((i) => !i.isEmployee)
+            : scope === 'EMPLOYEES'
+            ? allItems.filter((i) => i.isEmployee)
+            : allItems;
         const q = normalizeText(query.trim());
-        if (!q) return allItems.slice(0, 18);
-        return allItems
+        if (!q) return scoped.slice(0, 18);
+        return scoped
             .filter((item) => {
                 const hay = normalizeText(
                     `${item.title} ${item.category} ${item.path} ${item.data?.department || ''} ${item.data?.positionTitle || ''} ${item.data?.email || ''}`
@@ -81,11 +90,18 @@ export function CommandCenter() {
                 return hay.includes(q);
             })
             .slice(0, 30);
-    }, [allItems, query]);
+    }, [allItems, query, scope]);
 
     useEffect(() => {
         setSelectedIndex(0);
-    }, [query]);
+    }, [query, scope]);
+
+    useEffect(() => {
+        if (!isOpen) return;
+        const activeItem = filteredItems[selectedIndex];
+        if (activeItem?.path) prefetchRoute(activeItem.path);
+        itemRefs.current[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+    }, [selectedIndex, filteredItems, isOpen]);
 
     const handleSelect = (item) => {
         if (!item) return;
@@ -94,6 +110,12 @@ export function CommandCenter() {
     };
 
     const onKeyDown = (e) => {
+        if (e.key === 'Tab') {
+            e.preventDefault();
+            const order = ['ALL', 'MODULES', 'EMPLOYEES'];
+            setScope((prev) => order[(order.indexOf(prev) + 1) % order.length]);
+            return;
+        }
         if (!filteredItems.length) return;
         if (e.key === 'ArrowDown') {
             e.preventDefault();
@@ -152,6 +174,34 @@ export function CommandCenter() {
                             </button>
                         </div>
 
+                        {/* Onglets de filtre rapide (Tab) */}
+                        <div className="flex items-center justify-between px-4 py-2 bg-slate-50/70 border-b border-slate-100">
+                            <div className="flex items-center gap-1.5">
+                                {[
+                                    { id: 'ALL', label: 'Tout' },
+                                    { id: 'MODULES', label: 'Modules RH' },
+                                    { id: 'EMPLOYEES', label: 'Collaborateurs' }
+                                ].map((tab) => (
+                                    <button
+                                        key={tab.id}
+                                        type="button"
+                                        onClick={() => setScope(tab.id)}
+                                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                                            scope === tab.id
+                                                ? 'bg-[#002B7F] text-white shadow-xs'
+                                                : 'text-slate-600 hover:bg-slate-200/60'
+                                        }`}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                ))}
+                            </div>
+                            <span className="hidden sm:inline text-[10px] text-slate-400 font-medium">
+                                <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-[9px] mr-1">TAB</kbd>
+                                Changer de filtre
+                            </span>
+                        </div>
+
                         {/* Résultats */}
                         <div className="overflow-y-auto p-2 flex-1 divide-y divide-slate-50">
                             {filteredItems.length === 0 ? (
@@ -167,8 +217,12 @@ export function CommandCenter() {
                                     return (
                                         <button
                                             key={item.id}
+                                            ref={(el) => { itemRefs.current[index] = el; }}
                                             type="button"
-                                            onMouseEnter={() => setSelectedIndex(index)}
+                                            onMouseEnter={() => {
+                                                setSelectedIndex(index);
+                                                prefetchRoute(item.path);
+                                            }}
                                             onClick={() => handleSelect(item)}
                                             className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left transition-all ${
                                                 isSelected

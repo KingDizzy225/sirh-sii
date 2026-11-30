@@ -18,20 +18,20 @@ import { calculer } from '../lib/indicateurs.js';
  * n'est pas la même information qu'une pyramide des âges vide.
  */
 
-const PALETTE = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#06b6d4', '#8b5cf6', '#ef4444', '#84cc16'];
+const PALETTE = ['#002B7F', '#008000', '#f59e0b', '#0284c7', '#06b6d4', '#0f766e', '#ef4444', '#84cc16'];
 const nombre = (n) => (n === null || n === undefined ? '—' : new Intl.NumberFormat('fr-FR').format(n));
 
-function Vignette({ icone: Icone, libelle, valeur, unite, precision, ton = 'indigo', alerte = false }) {
+function Vignette({ icone: Icone, libelle, valeur, unite, precision, ton = 'navy', alerte = false }) {
     const tons = {
-        indigo: 'from-indigo-50 to-white text-indigo-600 border-indigo-100',
-        emerald: 'from-emerald-50 to-white text-emerald-600 border-emerald-100',
+        navy: 'from-blue-50 to-white text-[#002B7F] border-blue-100',
+        emerald: 'from-emerald-50 to-white text-[#008000] border-emerald-100',
         amber: 'from-amber-50 to-white text-amber-600 border-amber-100',
         rose: 'from-rose-50 to-white text-rose-600 border-rose-100',
         sky: 'from-sky-50 to-white text-sky-600 border-sky-100',
-        violet: 'from-violet-50 to-white text-violet-600 border-violet-100'
+        teal: 'from-teal-50 to-white text-teal-700 border-teal-100'
     };
     return (
-        <div className={`rounded-2xl border bg-gradient-to-br p-4 transition-shadow hover:shadow-md ${tons[ton] || tons.indigo}`}>
+        <div className={`rounded-2xl border bg-gradient-to-br p-4 transition-shadow hover:shadow-md ${tons[ton] || tons.navy}`}>
             <div className="flex items-start justify-between gap-2">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{libelle}</p>
                 <Icone className="w-4 h-4 shrink-0" />
@@ -100,7 +100,7 @@ export function IndicateursRH({ salaries }) {
                 <Vignette icone={Clock} libelle="Ancienneté médiane" valeur={k.ancienneteMediane ?? '—'} unite="ans" ton="sky"
                     precision={k.sansDateEmbauche > 0 ? `${k.sansDateEmbauche} fiche(s) sans date d'embauche` : 'sur toutes les fiches'}
                     alerte={k.sansDateEmbauche > 0} />
-                <Vignette icone={CalendarDays} libelle="Congés dus" valeur={nombre(k.conges.joursDus)} unite="j" ton="violet"
+                <Vignette icone={CalendarDays} libelle="Congés dus" valeur={nombre(k.conges.joursDus)} unite="j" ton="teal"
                     precision={`${k.conges.moyenne ?? '—'} jour(s) par salarié`} />
                 <Vignette icone={AlertTriangle} libelle="Risque de départ élevé" valeur={nombre(k.talents.risqueEleve)}
                     ton={k.talents.risqueEleve > 0 ? 'rose' : 'emerald'}
@@ -201,7 +201,7 @@ export function IndicateursRH({ salaries }) {
                                     <span className="text-xs text-slate-500 mb-1.5">de femmes</span>
                                 </div>
                                 <div className="mt-3 h-2.5 w-full rounded-full bg-slate-100 overflow-hidden flex">
-                                    <div className="bg-pink-400 h-full" style={{ width: `${k.parite.partFemmesPct || 0}%` }} />
+                                    <div className="bg-[#008000] h-full" style={{ width: `${k.parite.partFemmesPct || 0}%` }} />
                                     <div className="bg-sky-400 h-full flex-1" />
                                 </div>
                                 <div className="mt-2 flex justify-between text-[11px] text-slate-500">
@@ -249,7 +249,7 @@ export function IndicateursRH({ salaries }) {
                     precision="prêts à prendre un poste" />
                 <Vignette icone={Layers} libelle="Postes distincts" valeur={nombre(k.parPoste.length)}
                     precision={`pour ${nombre(k.parDepartement.length)} département(s)`} />
-                <Vignette icone={Award} libelle="Compétences relevées" valeur={nombre(k.competences.relevees)} ton="violet"
+                <Vignette icone={Award} libelle="Compétences relevées" valeur={nombre(k.competences.relevees)} ton="teal"
                     precision={`${nombre(k.competences.distinctes)} distinctes`} />
                 <Vignette icone={UserPlus} libelle="Intégrations en cours" valeur={nombre(k.talents.integrationEnCours)} ton="sky"
                     precision="parcours d'accueil non terminé" />
