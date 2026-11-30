@@ -12,7 +12,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 const CATEGORY_CONFIG = {
     'Info':          { color: 'bg-blue-100 text-blue-700',   dot: 'bg-blue-500' },
     'Urgent':        { color: 'bg-red-100 text-red-700',     dot: 'bg-red-500' },
-    'Événement':     { color: 'bg-purple-100 text-purple-700', dot: 'bg-purple-500' },
+    'Événement':     { color: 'bg-sky-100 text-sky-700', dot: 'bg-sky-500' },
     'Félicitations': { color: 'bg-amber-100 text-amber-700', dot: 'bg-amber-500' },
 };
 
@@ -92,7 +92,7 @@ export function Announcements() {
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
                             className="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden">
-                            <div className="px-6 py-4 border-b flex items-center justify-between bg-gradient-to-r from-blue-600 to-indigo-600">
+                            <div className="px-6 py-4 border-b flex items-center justify-between bg-gradient-to-r from-blue-600 to-blue-600">
                                 <h3 className="text-lg font-bold text-white">Nouvelle Annonce</h3>
                                 <button onClick={() => setShowForm(false)} className="text-white/80 hover:text-white bg-transparent border-0 cursor-pointer"><X size={20} /></button>
                             </div>

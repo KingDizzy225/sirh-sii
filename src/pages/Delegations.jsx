@@ -81,7 +81,7 @@ export function Delegations() {
         <div className="space-y-8 pb-12">
             <div className="border-b border-slate-200 pb-5">
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                    <UserCheck className="text-indigo-600" /> Délégations de validation
+                    <UserCheck className="text-blue-600" /> Délégations de validation
                 </h1>
                 <p className="text-slate-500 text-sm mt-1">
                     Pour que les demandes ne s'arrêtent pas quand celui qui valide est absent.

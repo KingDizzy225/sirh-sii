@@ -162,7 +162,7 @@ export function DoleancesDelegues() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
-                        <Scale className="text-indigo-600 h-8 w-8" />
+                        <Scale className="text-blue-600 h-8 w-8" />
                         Cahier des Doléances &amp; Réponses Légal (Code du Travail CI)
                     </h2>
                     <p className="text-slate-500 text-sm mt-1">
@@ -179,7 +179,7 @@ export function DoleancesDelegues() {
                     </Button>
                     <Button 
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2 font-bold shadow-md shadow-indigo-100"
+                        className="bg-blue-600 hover:bg-blue-700 text-white gap-2 font-bold shadow-md shadow-blue-100"
                     >
                         <Plus size={16} /> Consigner une Doléance
                     </Button>
@@ -209,8 +209,8 @@ export function DoleancesDelegues() {
                 </div>
                 <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Réponses Apportées</span>
-                    <div className="text-2xl font-black text-indigo-600 mt-1">{stats.replied}</div>
-                    <span className="text-[10px] text-indigo-600 font-bold">Transmises aux délégués</span>
+                    <div className="text-2xl font-black text-blue-600 mt-1">{stats.replied}</div>
+                    <span className="text-[10px] text-blue-600 font-bold">Transmises aux délégués</span>
                 </div>
                 <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Doléances Closes</span>
@@ -240,7 +240,7 @@ export function DoleancesDelegues() {
                                     onClick={() => setSelectedDoleance(d)}
                                     className={`p-4 cursor-pointer transition-all border-l-4 ${
                                         selectedDoleance?.id === d.id 
-                                            ? 'bg-indigo-50/50 border-l-indigo-600' 
+                                            ? 'bg-blue-50/50 border-l-indigo-600' 
                                             : 'border-l-transparent hover:bg-slate-50'
                                     }`}
                                 >
@@ -248,7 +248,7 @@ export function DoleancesDelegues() {
                                         <span className="font-mono text-[10px] font-black text-slate-400">{d.id}</span>
                                         <Badge className={`text-[9px] font-bold ${
                                             d.status === 'WAITING_REPLY' ? 'bg-amber-100 text-amber-800 border-amber-200' :
-                                            d.status === 'REPLIED' ? 'bg-indigo-100 text-indigo-800 border-indigo-200' :
+                                            d.status === 'REPLIED' ? 'bg-blue-100 text-blue-800 border-blue-200' :
                                             'bg-emerald-100 text-emerald-800 border-emerald-200'
                                         }`}>
                                             {d.status === 'WAITING_REPLY' ? `⏳ Délai : ${d.legalDeadlineDaysRemaining}j restants` :
@@ -276,7 +276,7 @@ export function DoleancesDelegues() {
                                     <Badge className="bg-slate-100 text-slate-700 font-mono text-[10px]">
                                         {selectedDoleance.id} • Déposée le {selectedDoleance.depositedAt}
                                     </Badge>
-                                    <Badge className="bg-indigo-50 text-indigo-700 font-bold text-[10px]">
+                                    <Badge className="bg-blue-50 text-blue-700 font-bold text-[10px]">
                                         Collège {selectedDoleance.college}
                                     </Badge>
                                 </div>
@@ -326,12 +326,12 @@ export function DoleancesDelegues() {
                                                 value={replyText}
                                                 onChange={e => setReplyText(e.target.value)}
                                                 placeholder="Rédigez ici la réponse motivée de la Direction (mesures prises, calendrier d'exécution ou motifs de refus)..."
-                                                className="w-full p-3 rounded-xl border border-slate-200 text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                                                className="w-full p-3 rounded-xl border border-slate-200 text-xs font-medium outline-none focus:ring-2 focus:ring-blue-500 bg-white"
                                             />
                                             <div className="flex justify-end">
                                                 <Button
                                                     onClick={() => handleSendReply(selectedDoleance.id)}
-                                                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs gap-1.5"
+                                                    className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs gap-1.5"
                                                 >
                                                     <Send size={14} /> Consigner la Réponse Officielle
                                                 </Button>
@@ -351,7 +351,7 @@ export function DoleancesDelegues() {
                     <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4">
                         <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                             <h3 className="text-base font-extrabold text-slate-800 flex items-center gap-2">
-                                <Plus size={18} className="text-indigo-600" /> Inscription d'une Réclamation Délégués
+                                <Plus size={18} className="text-blue-600" /> Inscription d'une Réclamation Délégués
                             </h3>
                             <button onClick={() => setIsCreateModalOpen(false)} className="text-slate-400 hover:text-slate-600">
                                 <X size={20} />
@@ -397,13 +397,13 @@ export function DoleancesDelegues() {
                                     rows={4}
                                     required
                                     placeholder="Décrivez précisément la réclamation formulée par les salariés..."
-                                    className="w-full p-2.5 border border-slate-200 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full p-2.5 border border-slate-200 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-blue-500"
                                 />
                             </div>
 
                             <div className="pt-3 border-t border-slate-100 flex justify-end gap-2">
                                 <Button type="button" variant="outline" onClick={() => setIsCreateModalOpen(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 text-white font-bold">Consigner au Cahier</Button>
+                                <Button type="submit" className="bg-blue-600 text-white font-bold">Consigner au Cahier</Button>
                             </div>
                         </form>
                     </div>
@@ -416,10 +416,10 @@ export function DoleancesDelegues() {
                     <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-8 space-y-6 my-8 border border-slate-200 text-xs">
                         <div className="flex justify-between items-center pb-4 border-b border-slate-200 print:hidden">
                             <h3 className="text-base font-extrabold text-slate-800 flex items-center gap-2">
-                                <FileText className="text-indigo-600" /> Procès-Verbal de la Réunion Mensuelle des Délégués
+                                <FileText className="text-blue-600" /> Procès-Verbal de la Réunion Mensuelle des Délégués
                             </h3>
                             <div className="flex gap-2">
-                                <Button size="sm" onClick={() => window.print()} className="bg-indigo-600 text-white gap-1.5 font-bold">
+                                <Button size="sm" onClick={() => window.print()} className="bg-blue-600 text-white gap-1.5 font-bold">
                                     <Printer size={14} /> Imprimer le PV Officiel
                                 </Button>
                                 <Button size="sm" variant="ghost" onClick={() => setIsPvModalOpen(false)}>
@@ -459,7 +459,7 @@ export function DoleancesDelegues() {
                                     <div key={d.id} className="p-3 rounded-lg border border-slate-200 space-y-1.5">
                                         <div className="flex justify-between font-bold text-slate-900">
                                             <span>Point {i+1} : {d.title}</span>
-                                            <span className="text-indigo-600 font-mono text-[10px]">{d.id}</span>
+                                            <span className="text-blue-600 font-mono text-[10px]">{d.id}</span>
                                         </div>
                                         <p className="text-slate-600 italic">"{d.description}"</p>
                                         <div className="pt-1 text-slate-800 font-medium">

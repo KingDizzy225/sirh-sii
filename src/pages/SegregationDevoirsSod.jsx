@@ -98,14 +98,14 @@ export function SegregationDevoirsSod() {
     return (
         <div className="space-y-6 max-w-7xl mx-auto p-4 md:p-6">
             {/* Entête ergonomique */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 rounded-2xl shadow-xl border border-indigo-900/40">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-6 rounded-2xl shadow-xl border border-blue-900/40">
                 <div>
                     <div className="flex items-center gap-3">
-                        <span className="p-2.5 bg-indigo-500/20 text-indigo-400 rounded-xl border border-indigo-500/30">
+                        <span className="p-2.5 bg-blue-500/20 text-blue-400 rounded-xl border border-blue-500/30">
                             <ShieldCheck className="h-6 w-6" />
                         </span>
                         <div>
-                            <span className="text-xs uppercase tracking-wider text-indigo-400 font-semibold">Audit, Risques & Contrôle Interne</span>
+                            <span className="text-xs uppercase tracking-wider text-blue-400 font-semibold">Audit, Risques & Contrôle Interne</span>
                             <h1 className="text-2xl font-bold">Ségrégation des Devoirs & Matrice SoD</h1>
                         </div>
                     </div>
@@ -139,7 +139,7 @@ export function SegregationDevoirsSod() {
 
             {/* Cartes KPI ergonomiques */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card className="border-indigo-100 shadow-sm hover:shadow transition-shadow">
+                <Card className="border-blue-100 shadow-sm hover:shadow transition-shadow">
                     <CardContent className="p-5 flex items-center justify-between">
                         <div>
                             <p className="text-xs font-medium text-slate-500 uppercase">Score Santé SoD</p>
@@ -148,7 +148,7 @@ export function SegregationDevoirsSod() {
                                 <CheckCircle2 className="h-3.5 w-3.5" /> 0 anomalie critique
                             </p>
                         </div>
-                        <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
+                        <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
                             <ShieldCheck className="h-6 w-6" />
                         </div>
                     </CardContent>
@@ -317,7 +317,7 @@ export function SegregationDevoirsSod() {
                                 ) : (
                                     reglesFiltrees.map((r) => (
                                         <tr key={r.codeRegle} className="hover:bg-slate-50/70 transition-colors">
-                                            <td className="py-3 px-4 font-mono font-bold text-xs text-indigo-700 whitespace-nowrap">
+                                            <td className="py-3 px-4 font-mono font-bold text-xs text-blue-700 whitespace-nowrap">
                                                 {r.codeRegle}
                                             </td>
                                             <td className="py-3 px-4 max-w-md">
@@ -360,12 +360,12 @@ export function SegregationDevoirsSod() {
 
             {/* Section 3 : Campagne de Recertification Trimestrielle */}
             {campagne && (
-                <Card className="border-indigo-100 bg-gradient-to-br from-white via-indigo-50/20 to-white">
+                <Card className="border-blue-100 bg-gradient-to-br from-white via-blue-50/20 to-white">
                     <CardHeader className="pb-3">
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <Clock className="h-4 w-4 text-indigo-600" />
+                                    <Clock className="h-4 w-4 text-blue-600" />
                                     <CardTitle className="text-base font-bold text-slate-900">
                                         Campagne de Recertification Périodique ({campagne.periode})
                                     </CardTitle>
@@ -376,7 +376,7 @@ export function SegregationDevoirsSod() {
                             </div>
                             <div className="flex items-center gap-2">
                                 <Badge variant="outline" className="text-xs bg-white">Échéance : {campagne.echeance}</Badge>
-                                <Badge className="bg-indigo-600 text-white text-xs">{campagne.statut}</Badge>
+                                <Badge className="bg-blue-600 text-white text-xs">{campagne.statut}</Badge>
                             </div>
                         </div>
                     </CardHeader>
@@ -384,11 +384,11 @@ export function SegregationDevoirsSod() {
                         <div className="space-y-1.5">
                             <div className="flex justify-between text-xs font-semibold text-slate-700">
                                 <span>Progression globale de la campagne</span>
-                                <span className="text-indigo-600">{campagne.tauxProgression} ({campagne.comptesRecertifies} / {campagne.totalComptesActifs} comptes audités)</span>
+                                <span className="text-blue-600">{campagne.tauxProgression} ({campagne.comptesRecertifies} / {campagne.totalComptesActifs} comptes audités)</span>
                             </div>
                             <div className="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
                                 <div 
-                                    className="bg-indigo-600 h-3 rounded-full transition-all duration-500" 
+                                    className="bg-blue-600 h-3 rounded-full transition-all duration-500" 
                                     style={{ width: campagne.tauxProgression }}
                                 />
                             </div>

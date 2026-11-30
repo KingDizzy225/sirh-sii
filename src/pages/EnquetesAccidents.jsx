@@ -261,10 +261,10 @@ export function EnquetesAccidents() {
         {/* Taux de Gravité (TG) */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
               Taux de Gravité (TG)
             </span>
-            <div className="p-2 bg-purple-500/10 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 rounded-lg">
+            <div className="p-2 bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 rounded-lg">
               <AlertTriangle className="w-5 h-5" />
             </div>
           </div>
@@ -536,7 +536,7 @@ export function EnquetesAccidents() {
                                 setActiveTab('arbre_causes');
                               }}
                               title="Analyser l'Arbre des Causes & 5 Pourquoi"
-                              className="p-1.5 text-slate-600 hover:text-purple-600 dark:text-slate-400 dark:hover:text-purple-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                              className="p-1.5 text-slate-600 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
                             >
                               <HelpCircle className="w-4 h-4" />
                             </button>
@@ -621,12 +621,12 @@ export function EnquetesAccidents() {
                     
                     {/* Colonne 4 : Causes Profondes / Organisation */}
                     <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
-                      <div className="text-[11px] font-extrabold uppercase text-purple-600 dark:text-purple-400 tracking-wider">
+                      <div className="text-[11px] font-extrabold uppercase text-sky-600 dark:text-sky-400 tracking-wider">
                         4. Facteurs Organisationnels
                       </div>
                       <div className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                         {arbre.causesProfondes.map((c, i) => (
-                          <div key={i} className="p-2.5 bg-white dark:bg-slate-900 rounded-lg shadow-2xs border border-purple-200 dark:border-purple-900/50">
+                          <div key={i} className="p-2.5 bg-white dark:bg-slate-900 rounded-lg shadow-2xs border border-sky-200 dark:border-sky-900/50">
                             • {c}
                           </div>
                         ))}
@@ -681,14 +681,14 @@ export function EnquetesAccidents() {
                 {/* 2. Analyse des "5 Pourquoi" (Root Cause) */}
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm space-y-4">
                   <h4 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
-                    <HelpCircle className="w-4 h-4 text-purple-600" />
+                    <HelpCircle className="w-4 h-4 text-sky-600" />
                     Enchaînement Causal : Les "5 Pourquoi" de l'Incident
                   </h4>
 
                   <div className="space-y-3">
                     {arbre.cinqPourquoi.map((item, idx) => (
                       <div key={idx} className="flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
-                        <div className="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center font-bold flex-shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center font-bold flex-shrink-0">
                           P{idx + 1}
                         </div>
                         <div className="flex-1 space-y-1">
@@ -696,7 +696,7 @@ export function EnquetesAccidents() {
                             {item.p}
                           </div>
                           <div className="text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-                            <ArrowRight className="w-3.5 h-3.5 text-purple-500 flex-shrink-0" />
+                            <ArrowRight className="w-3.5 h-3.5 text-sky-500 flex-shrink-0" />
                             <span>{item.r}</span>
                           </div>
                         </div>

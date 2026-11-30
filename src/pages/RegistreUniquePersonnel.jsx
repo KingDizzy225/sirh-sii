@@ -169,11 +169,11 @@ export function RegistreUniquePersonnel() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Effectifs CDI Actifs
             </span>
-            <div className="p-2 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-lg">
+            <div className="p-2 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-lg">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-2">{cdiActifs}</p>
+          <p className="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-2">{cdiActifs}</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Stabilité contractuelle de l'entreprise</p>
         </div>
       </div>

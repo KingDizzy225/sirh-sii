@@ -15,7 +15,7 @@ import { donneesDemo, DEMO } from '../data/demoData';
 const STATUS_CONFIG = {
     SUBMITTED: { label: 'Reçu', color: 'bg-blue-100 text-blue-700 border-blue-200', icon: Clock, step: 1 },
     SCREENING: { label: 'Évaluation RH', color: 'bg-amber-100 text-amber-700 border-amber-200', icon: Users, step: 2 },
-    INTERVIEW: { label: 'En Entretien', color: 'bg-purple-100 text-purple-700 border-purple-200', icon: Sparkles, step: 3 },
+    INTERVIEW: { label: 'En Entretien', color: 'bg-sky-100 text-sky-700 border-sky-200', icon: Sparkles, step: 3 },
     HIRED: { label: 'Recruté ! 🎉', color: 'bg-emerald-100 text-emerald-700 border-emerald-300 font-semibold', icon: CheckCircle2, step: 4 },
     REJECTED: { label: 'Non Retenu', color: 'bg-rose-100 text-rose-700 border-rose-200', icon: XCircle, step: 0 }
 };
@@ -150,18 +150,18 @@ export function Referrals() {
     return (
         <div className="space-y-8 pb-12">
             {/* Top Hero Banner */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 p-8 text-white shadow-xl">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-sky-700 to-emerald-600 p-8 text-white shadow-xl">
                 <div className="absolute right-0 top-0 opacity-10 pointer-events-none transform translate-x-12 -translate-y-8">
                     <UserPlus size={320} />
                 </div>
                 <div className="relative z-10 max-w-3xl space-y-4">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 backdrop-blur-md border border-white/20 text-xs font-semibold uppercase tracking-wider text-pink-200">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 backdrop-blur-md border border-white/20 text-xs font-semibold uppercase tracking-wider text-emerald-200">
                         <Sparkles size={14} className="text-yellow-300" /> Programme Cooptation SII 2026
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
                         Transformez votre réseau en talents & gagnez des primes
                     </h1>
-                    <p className="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                    <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
                         Recommandez des professionnels qualifiés de votre réseau pour nos postes ouverts. 
                         Gagnez **100 points de récompense** par candidature qualifiée et jusqu'à **300 000 FCFA de prime** lors de l'embauche effective !
                     </p>
@@ -172,9 +172,9 @@ export function Referrals() {
                                 setForm(f => ({ ...f, jobOfferId: jobOffers[0]?.id || '' }));
                                 setIsReferralModalOpen(true);
                             }}
-                            className="bg-white text-indigo-800 hover:bg-slate-100 font-bold shadow-lg transition-transform active:scale-95"
+                            className="bg-white text-blue-800 hover:bg-slate-100 font-bold shadow-lg transition-transform active:scale-95"
                         >
-                            <UserPlus size={18} className="mr-2 text-indigo-600" />
+                            <UserPlus size={18} className="mr-2 text-blue-600" />
                             Coopter un candidat maintenant
                         </Button>
                         <Button 
@@ -211,15 +211,15 @@ export function Referrals() {
 
             {/* Key Performance Indicators */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <Card className="border border-slate-200/80 shadow-sm hover:shadow-md transition-all bg-gradient-to-br from-white to-indigo-50/30">
+                <Card className="border border-slate-200/80 shadow-sm hover:shadow-md transition-all bg-gradient-to-br from-white to-blue-50/30">
                     <CardContent className="p-5 flex items-center gap-4">
-                        <div className="p-3.5 rounded-xl bg-indigo-500/10 text-indigo-600 shrink-0">
+                        <div className="p-3.5 rounded-xl bg-blue-500/10 text-blue-600 shrink-0">
                             <Users size={26} />
                         </div>
                         <div>
                             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Cooptations Totales</p>
                             <h3 className="text-2xl font-bold text-slate-800">{stats.totalReferrals}</h3>
-                            <p className="text-xs text-indigo-600 font-medium mt-0.5">{stats.pendingReferrals} en cours d'étude</p>
+                            <p className="text-xs text-blue-600 font-medium mt-0.5">{stats.pendingReferrals} en cours d'étude</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -237,9 +237,9 @@ export function Referrals() {
                     </CardContent>
                 </Card>
 
-                <Card className="border border-slate-200/80 shadow-sm hover:shadow-md transition-all bg-gradient-to-br from-white to-purple-50/30">
+                <Card className="border border-slate-200/80 shadow-sm hover:shadow-md transition-all bg-gradient-to-br from-white to-sky-50/30">
                     <CardContent className="p-5 flex items-center gap-4">
-                        <div className="p-3.5 rounded-xl bg-purple-500/10 text-purple-600 shrink-0">
+                        <div className="p-3.5 rounded-xl bg-sky-500/10 text-sky-600 shrink-0">
                             <Gift size={26} />
                         </div>
                         <div>
@@ -247,7 +247,7 @@ export function Referrals() {
                             <h3 className="text-2xl font-bold text-slate-800">
                                 {stats.totalBonusPaid ? stats.totalBonusPaid.toLocaleString() : 0} <span className="text-xs font-normal">FCFA</span>
                             </h3>
-                            <p className="text-xs text-purple-600 font-medium mt-0.5">Distribués aux salariés</p>
+                            <p className="text-xs text-sky-600 font-medium mt-0.5">Distribués aux salariés</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -275,7 +275,7 @@ export function Referrals() {
                 <button
                     onClick={() => setActiveTab('referrals')}
                     className={`pb-3 text-sm font-semibold transition-all relative flex items-center gap-2 ${
-                        activeTab === 'referrals' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
+                        activeTab === 'referrals' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                     <UserPlus size={16} />
@@ -284,7 +284,7 @@ export function Referrals() {
                 <button
                     onClick={() => setActiveTab('jobs')}
                     className={`pb-3 text-sm font-semibold transition-all relative flex items-center gap-2 ${
-                        activeTab === 'jobs' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
+                        activeTab === 'jobs' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                     <Briefcase size={16} />
@@ -293,7 +293,7 @@ export function Referrals() {
                 <button
                     onClick={() => setActiveTab('leaderboard')}
                     className={`pb-3 text-sm font-semibold transition-all relative flex items-center gap-2 ${
-                        activeTab === 'leaderboard' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
+                        activeTab === 'leaderboard' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                     <Trophy size={16} />
@@ -306,14 +306,14 @@ export function Referrals() {
                 <div className="space-y-6">
                     {referrals.length === 0 ? (
                         <Card className="p-12 text-center border-dashed border-2 border-slate-200">
-                            <div className="mx-auto w-16 h-16 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                            <div className="mx-auto w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
                                 <UserPlus size={32} />
                             </div>
                             <h3 className="text-lg font-bold text-slate-800">Aucune cooptation enregistrée</h3>
                             <p className="text-slate-500 text-sm max-w-md mx-auto mt-1 mb-6">
                                 Vous n'avez pas encore recommandé de candidat. Parcourez nos offres d'emploi actuelles et obtenez jusqu'à 300 000 FCFA de prime !
                             </p>
-                            <Button onClick={() => setActiveTab('jobs')} className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium">
+                            <Button onClick={() => setActiveTab('jobs')} className="bg-blue-600 hover:bg-blue-700 text-white font-medium">
                                 Parcourir les offres d'emploi
                             </Button>
                         </Card>
@@ -324,12 +324,12 @@ export function Referrals() {
                                 const StatusIcon = statusCfg.icon;
 
                                 return (
-                                    <Card key={ref.id} className="overflow-hidden border border-slate-200 hover:border-indigo-200 hover:shadow-md transition-all bg-white">
+                                    <Card key={ref.id} className="overflow-hidden border border-slate-200 hover:border-blue-200 hover:shadow-md transition-all bg-white">
                                         <CardContent className="p-6">
                                             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                                                 {/* Candidate Info */}
                                                 <div className="flex items-start gap-4 min-w-[260px]">
-                                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 text-white font-bold flex items-center justify-center text-lg shadow-md shrink-0">
+                                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-500 to-sky-600 text-white font-bold flex items-center justify-center text-lg shadow-md shrink-0">
                                                         {ref.candidateFirstName[0]}{ref.candidateLastName[0]}
                                                     </div>
                                                     <div>
@@ -383,14 +383,14 @@ export function Referrals() {
                                                                 <div className="flex flex-col items-center">
                                                                     <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                                                                         isCurrent 
-                                                                            ? 'bg-indigo-600 text-white ring-4 ring-indigo-100'
+                                                                            ? 'bg-blue-600 text-white ring-4 ring-blue-100'
                                                                             : isPassed 
                                                                                 ? 'bg-emerald-500 text-white' 
                                                                                 : 'bg-slate-100 text-slate-400'
                                                                     }`}>
                                                                         {isPassed && !isCurrent ? <CheckCircle2 size={14} /> : idx + 1}
                                                                     </div>
-                                                                    <span className={`text-[10px] font-medium mt-1 ${isCurrent ? 'text-indigo-600 font-bold' : 'text-slate-400'}`}>
+                                                                    <span className={`text-[10px] font-medium mt-1 ${isCurrent ? 'text-blue-600 font-bold' : 'text-slate-400'}`}>
                                                                         {step.label}
                                                                     </span>
                                                                 </div>
@@ -427,15 +427,15 @@ export function Referrals() {
             {activeTab === 'jobs' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {jobOffers.map(job => (
-                        <Card key={job.id} className="border border-slate-200 hover:border-indigo-300 hover:shadow-lg transition-all flex flex-col justify-between bg-white group">
+                        <Card key={job.id} className="border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all flex flex-col justify-between bg-white group">
                             <CardHeader className="p-6 pb-3">
                                 <div className="flex items-center justify-between mb-2">
-                                    <Badge className="bg-indigo-50 text-indigo-700 border-indigo-200 text-xs font-semibold">
+                                    <Badge className="bg-blue-50 text-blue-700 border-blue-200 text-xs font-semibold">
                                         {job.department}
                                     </Badge>
                                     <span className="text-xs text-slate-400">{job.type} • {job.location}</span>
                                 </div>
-                                <CardTitle className="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                                <CardTitle className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                                     {job.title}
                                 </CardTitle>
                                 <CardDescription className="text-xs text-slate-500 line-clamp-2 mt-1">
@@ -453,7 +453,7 @@ export function Referrals() {
 
                                 <Button 
                                     onClick={() => handleOpenModalForJob(job)}
-                                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md"
+                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md"
                                 >
                                     <UserPlus size={16} className="mr-2" />
                                     Recommander quelqu'un
@@ -501,7 +501,7 @@ export function Referrals() {
                                                     <span className="text-2xl font-bold w-8 text-center">
                                                         {index < 3 ? medals[index] : `#${index + 1}`}
                                                     </span>
-                                                    <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm shadow-sm">
+                                                    <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm shadow-sm">
                                                         {emp.firstName?.[0]}{emp.lastName?.[0]}
                                                     </div>
                                                     <div>
@@ -512,7 +512,7 @@ export function Referrals() {
 
                                                 <div className="flex items-center gap-6">
                                                     <div className="text-right">
-                                                        <span className="text-base font-extrabold text-indigo-600">{item.totalCount}</span>
+                                                        <span className="text-base font-extrabold text-blue-600">{item.totalCount}</span>
                                                         <p className="text-[11px] text-slate-400 font-medium">Recommandations</p>
                                                     </div>
                                                     <Badge className="bg-amber-100 text-amber-800 border-amber-200 text-xs px-3 py-1 font-semibold">
@@ -540,13 +540,13 @@ export function Referrals() {
                             exit={{ opacity: 0, scale: 0.95 }}
                             className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200"
                         >
-                            <div className="bg-gradient-to-r from-indigo-700 to-purple-700 p-6 text-white flex items-center justify-between">
+                            <div className="bg-gradient-to-r from-blue-700 to-sky-700 p-6 text-white flex items-center justify-between">
                                 <div>
                                     <h3 className="text-lg font-bold flex items-center gap-2">
                                         <UserPlus size={20} />
                                         Coopter un candidat
                                     </h3>
-                                    <p className="text-xs text-indigo-200 mt-0.5">
+                                    <p className="text-xs text-blue-200 mt-0.5">
                                         {selectedJob ? `Poste : ${selectedJob.title}` : 'Sélectionnez une offre'}
                                     </p>
                                 </div>
@@ -561,7 +561,7 @@ export function Referrals() {
                                     <select 
                                         value={form.jobOfferId} 
                                         onChange={e => setForm({ ...form, jobOfferId: e.target.value })}
-                                        className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-indigo-500 font-medium"
+                                        className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 font-medium"
                                         required
                                     >
                                         <option value="">-- Choisir un poste ouvert --</option>
@@ -618,7 +618,7 @@ export function Referrals() {
                                     <select 
                                         value={form.relationship} 
                                         onChange={e => setForm({ ...form, relationship: e.target.value })}
-                                        className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500"
                                     >
                                         <option value="Ancien collègue">Ancien collègue</option>
                                         <option value="Camarade de promotion / Université">Camarade d'école / Université</option>
@@ -634,11 +634,11 @@ export function Referrals() {
                                         value={form.notes} 
                                         onChange={e => setForm({ ...form, notes: e.target.value })}
                                         placeholder="Synthèse des compétences, points forts du profil..."
-                                        className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500"
                                     />
                                 </div>
 
-                                <div className="bg-indigo-50 p-3 rounded-xl border border-indigo-100 flex items-center justify-between text-xs text-indigo-800">
+                                <div className="bg-blue-50 p-3 rounded-xl border border-blue-100 flex items-center justify-between text-xs text-blue-800">
                                     <span className="flex items-center gap-1 font-semibold">
                                         <Sparkles size={14} className="text-amber-500" /> Gain immédiat : +100 Points RH
                                     </span>
@@ -649,7 +649,7 @@ export function Referrals() {
                                     <Button type="button" variant="outline" onClick={() => setIsReferralModalOpen(false)}>
                                         Annuler
                                     </Button>
-                                    <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold">
+                                    <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-bold">
                                         Envoyer la cooptation
                                     </Button>
                                 </div>
@@ -685,7 +685,7 @@ export function Referrals() {
                                     <select 
                                         value={statusForm.status} 
                                         onChange={e => setStatusForm({ ...statusForm, status: e.target.value })}
-                                        className="w-full rounded-lg border border-slate-300 p-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full rounded-lg border border-slate-300 p-2.5 text-sm font-semibold focus:ring-2 focus:ring-blue-500"
                                     >
                                         <option value="SUBMITTED">Reçu (Soumis)</option>
                                         <option value="SCREENING">Évaluation RH / Validation CV</option>
@@ -720,7 +720,7 @@ export function Referrals() {
                                     <Button type="button" variant="outline" onClick={() => setIsStatusModalOpen(false)}>
                                         Fermer
                                     </Button>
-                                    <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold">
+                                    <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-bold">
                                         Mettre à jour
                                     </Button>
                                 </div>

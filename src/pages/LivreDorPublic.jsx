@@ -9,7 +9,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
  * Livre d'or : la page où l'on écrit, et celle où la personne lit.
  */
 
-const TEINTES = ['bg-amber-100', 'bg-rose-100', 'bg-sky-100', 'bg-emerald-100', 'bg-violet-100', 'bg-orange-100'];
+const TEINTES = ['bg-amber-100', 'bg-rose-100', 'bg-sky-100', 'bg-emerald-100', 'bg-sky-100', 'bg-orange-100'];
 
 export function LivreDorEcrire() {
     const { jeton } = useParams();
@@ -122,7 +122,7 @@ export function LivreDorRemise() {
     if (!livre) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="w-10 h-10 animate-spin text-amber-500" /></div>;
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-amber-50 via-rose-50 to-violet-50 px-4 py-10">
+        <div className="min-h-screen bg-gradient-to-b from-amber-50 via-rose-50 to-sky-50 px-4 py-10">
             <motion.header initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-2xl mx-auto mb-10">
                 <BookHeart className="w-14 h-14 text-amber-500 mx-auto" />
                 <p className="text-sm text-amber-700 mt-3 uppercase tracking-widest">{livre.organisation}</p>

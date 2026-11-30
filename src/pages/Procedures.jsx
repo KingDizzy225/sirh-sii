@@ -165,7 +165,7 @@ export function Procedures() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
                 <div>
                     <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                        <Scale className="text-indigo-600" /> Procédures disciplinaires et de rupture
+                        <Scale className="text-blue-600" /> Procédures disciplinaires et de rupture
                     </h1>
                     <p className="text-slate-500 text-sm mt-1">
                         Chaque étape, sa date et sa preuve. Ce n'est pas le motif qui se conteste, c'est la forme.
@@ -186,8 +186,8 @@ export function Procedures() {
             )}
 
             {formOuvert && (
-                <Card className="border border-indigo-200 shadow-sm bg-white">
-                    <CardHeader className="p-5 border-b border-slate-100 bg-indigo-50/40">
+                <Card className="border border-blue-200 shadow-sm bg-white">
+                    <CardHeader className="p-5 border-b border-slate-100 bg-blue-50/40">
                         <CardTitle className="text-base font-bold text-slate-900 flex items-center justify-between">
                             <span>Nouvelle procédure</span>
                             <button onClick={() => setFormOuvert(false)} className="text-slate-400 hover:text-slate-700 bg-transparent border-0 cursor-pointer">
@@ -288,7 +288,7 @@ export function Procedures() {
                                         key={p.id}
                                         onClick={() => setOuverte(p)}
                                         className={`w-full text-left p-4 hover:bg-slate-50 transition-colors border-0 bg-transparent cursor-pointer ${
-                                            ouverte?.id === p.id ? 'bg-indigo-50/60' : ''}`}
+                                            ouverte?.id === p.id ? 'bg-blue-50/60' : ''}`}
                                     >
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="min-w-0">

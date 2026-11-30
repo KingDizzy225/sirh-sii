@@ -149,11 +149,11 @@ export function MutuelleSante() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Ayants Droit Déclarés
             </span>
-            <div className="p-2 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-lg">
+            <div className="p-2 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-lg">
               <Baby className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-2">{totalAyantsDroit}</p>
+          <p className="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-2">{totalAyantsDroit}</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Conjoints et enfants à charge (-21 ans)</p>
         </div>
 
@@ -447,7 +447,7 @@ export function MutuelleSante() {
                       </span>
                     </div>
                     <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                      <div className={`h-1.5 rounded-full ${a.consommationAnnuelle.optique >= 85 ? 'bg-rose-500' : 'bg-indigo-500'}`} style={{ width: `${a.consommationAnnuelle.optique}%` }} />
+                      <div className={`h-1.5 rounded-full ${a.consommationAnnuelle.optique >= 85 ? 'bg-rose-500' : 'bg-blue-500'}`} style={{ width: `${a.consommationAnnuelle.optique}%` }} />
                     </div>
                   </div>
 

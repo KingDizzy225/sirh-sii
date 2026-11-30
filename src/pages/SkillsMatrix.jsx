@@ -30,7 +30,7 @@ const LEVEL_COLOR = (avg) => {
 
 const BOX_LABELS = {
     'High-Low': { title: 'L\'Énigme', bg: 'bg-amber-50/90 hover:bg-amber-100/90', border: 'border-amber-200 hover:border-amber-300', text: 'text-amber-800' },
-    'High-Medium': { title: 'Haut Potentiel', bg: 'bg-indigo-50/90 hover:bg-indigo-100/90', border: 'border-indigo-200 hover:border-indigo-300', text: 'text-indigo-800' },
+    'High-Medium': { title: 'Haut Potentiel', bg: 'bg-blue-50/90 hover:bg-blue-100/90', border: 'border-blue-200 hover:border-blue-300', text: 'text-blue-800' },
     'High-High': { title: 'Futur Leader', bg: 'bg-emerald-100/90 hover:bg-emerald-200/90', border: 'border-emerald-300 hover:border-emerald-400', text: 'text-emerald-900 font-extrabold' },
     
     'Medium-Low': { title: 'Joueur Inconstant', bg: 'bg-orange-50/90 hover:bg-orange-100/90', border: 'border-orange-200 hover:border-orange-300', text: 'text-orange-800' },
@@ -39,7 +39,7 @@ const BOX_LABELS = {
     
     'Low-Low': { title: 'Sous-performant', bg: 'bg-rose-50/90 hover:bg-rose-100/90', border: 'border-rose-200 hover:border-rose-300', text: 'text-rose-800' },
     'Low-Medium': { title: 'Efficace', bg: 'bg-slate-50/90 hover:bg-slate-100/90', border: 'border-slate-200 hover:border-slate-300', text: 'text-slate-800' },
-    'Low-High': { title: 'Expert Local', bg: 'bg-violet-50/90 hover:bg-violet-100/90', border: 'border-violet-200 hover:border-violet-300', text: 'text-violet-800' },
+    'Low-High': { title: 'Expert Local', bg: 'bg-sky-50/90 hover:bg-sky-100/90', border: 'border-sky-200 hover:border-sky-300', text: 'text-sky-800' },
 };
 
 const TARGET_ROLES = [
@@ -568,7 +568,7 @@ export function SkillsMatrix() {
         return 'bg-slate-100 text-slate-800 border-slate-200';
     };
 
-    const catColor = { 'Technique': 'bg-indigo-100 text-indigo-700 border-indigo-200', 'Managérial': 'bg-purple-100 text-purple-700 border-purple-200', 'Transversal': 'bg-teal-100 text-teal-700 border-teal-200' };
+    const catColor = { 'Technique': 'bg-blue-100 text-blue-700 border-blue-200', 'Managérial': 'bg-sky-100 text-sky-700 border-sky-200', 'Transversal': 'bg-teal-100 text-teal-700 border-teal-200' };
     const critColor = { 'Critique': 'bg-red-100 text-red-700 border-red-200', 'Important': 'bg-amber-100 text-amber-700 border-amber-200', 'Normal': 'bg-slate-100 text-slate-600 border-slate-200' };
 
     return (
@@ -580,9 +580,9 @@ export function SkillsMatrix() {
                         initial={{ opacity: 0, y: -20, x: '-50%' }} 
                         animate={{ opacity: 1, y: 0, x: '-50%' }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-indigo-300 border border-indigo-500/20 px-6 py-3.5 rounded-xl shadow-[0_10px_30px_rgba(99,102,241,0.2)] flex items-center gap-2.5 backdrop-blur-md"
+                        className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-blue-300 border border-blue-500/20 px-6 py-3.5 rounded-xl shadow-[0_10px_30px_rgba(99,102,241,0.2)] flex items-center gap-2.5 backdrop-blur-md"
                     >
-                        <Sparkles size={16} className="text-indigo-400 animate-pulse" />
+                        <Sparkles size={16} className="text-blue-400 animate-pulse" />
                         <span className="text-sm font-bold text-white tracking-wide">{notification}</span>
                     </motion.div>
                 )}
@@ -592,7 +592,7 @@ export function SkillsMatrix() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <div>
                     <h2 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-                        <Award className="text-indigo-600 h-9 w-9" />
+                        <Award className="text-blue-600 h-9 w-9" />
                         Talents, GPEC & Succession
                     </h2>
                     <p className="text-slate-500 mt-1 font-medium">Un portail RH unifié d'exploration de carrière, cartographie des compétences et pilotage de la relève.</p>
@@ -601,7 +601,7 @@ export function SkillsMatrix() {
                 {/* Stats overview in header */}
                 <div className="flex gap-4 shrink-0 overflow-x-auto pb-1">
                     <div className="bg-white/80 border border-slate-100 rounded-xl p-3 shadow-sm flex items-center gap-3 min-w-[140px]">
-                        <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600"><Target size={18} /></div>
+                        <div className="p-2 rounded-lg bg-blue-50 text-blue-600"><Target size={18} /></div>
                         <div>
                             <div className="text-xs font-semibold text-slate-400 uppercase">GPEC Gaps</div>
                             <div className="text-lg font-black text-slate-800">{gpecGaps.length}</div>
@@ -615,7 +615,7 @@ export function SkillsMatrix() {
                         </div>
                     </div>
                     <div className="bg-white/80 border border-slate-100 rounded-xl p-3 shadow-sm flex items-center gap-3 min-w-[140px]">
-                        <div className="p-2 rounded-lg bg-violet-50 text-violet-600"><UserCheck size={18} /></div>
+                        <div className="p-2 rounded-lg bg-sky-50 text-sky-600"><UserCheck size={18} /></div>
                         <div>
                             <div className="text-xs font-semibold text-slate-400 uppercase">Plans Actifs</div>
                             <div className="text-lg font-black text-slate-800">{successionPlans.length}</div>
@@ -646,7 +646,7 @@ export function SkillsMatrix() {
                                     : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/50"
                             )}
                         >
-                            <Icon size={18} className={isActive ? "text-indigo-400" : "text-slate-400"} />
+                            <Icon size={18} className={isActive ? "text-blue-400" : "text-slate-400"} />
                             {tab.label}
                         </button>
                     );
@@ -658,7 +658,7 @@ export function SkillsMatrix() {
                 {isLoading ? (
                     <div className="h-full flex items-center justify-center p-12 text-slate-500">
                         <div className="flex flex-col items-center gap-3">
-                            <span className="animate-spin h-10 w-10 border-4 border-indigo-600 border-t-transparent rounded-full"></span>
+                            <span className="animate-spin h-10 w-10 border-4 border-blue-600 border-t-transparent rounded-full"></span>
                             <span className="text-sm font-semibold">Synchronisation des données talents...</span>
                         </div>
                     </div>
@@ -688,10 +688,10 @@ export function SkillsMatrix() {
 
                                             <div className="bg-white p-3 rounded-lg border border-slate-200/80 space-y-2.5">
                                                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                                                    <Filter size={14} className="text-indigo-600" /> Filtre de Compétence
+                                                    <Filter size={14} className="text-blue-600" /> Filtre de Compétence
                                                 </div>
                                                 <select
-                                                    className="w-full text-xs font-semibold border-slate-200 rounded-md bg-slate-50 p-2 outline-none focus:ring-1 focus:ring-indigo-500"
+                                                    className="w-full text-xs font-semibold border-slate-200 rounded-md bg-slate-50 p-2 outline-none focus:ring-1 focus:ring-blue-500"
                                                     value={selectedSkillFilter}
                                                     onChange={(e) => setSelectedSkillFilter(e.target.value)}
                                                 >
@@ -713,7 +713,7 @@ export function SkillsMatrix() {
                                                             min="1" max="4"
                                                             value={minLevelFilter}
                                                             onChange={(e) => setMinLevelFilter(parseInt(e.target.value))}
-                                                            className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                                                            className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                                                         />
                                                     </div>
                                                 )}
@@ -736,7 +736,7 @@ export function SkillsMatrix() {
                                                         className={cn(
                                                             "p-4 cursor-pointer hover:bg-slate-50/50 transition-all border-l-4",
                                                             selectedEmployee?.id === emp.id 
-                                                                ? 'bg-indigo-50/30 border-l-indigo-600' 
+                                                                ? 'bg-blue-50/30 border-l-indigo-600' 
                                                                 : 'border-l-transparent'
                                                         )}
                                                     >
@@ -761,7 +761,7 @@ export function SkillsMatrix() {
                                         <>
                                             <CardHeader className="border-b bg-white pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                                                 <div className="flex gap-4 items-center">
-                                                    <div className="h-14 w-14 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xl font-black shadow-lg shadow-indigo-200">
+                                                    <div className="h-14 w-14 bg-gradient-to-tr from-blue-500 to-sky-600 rounded-full flex items-center justify-center text-white text-xl font-black shadow-lg shadow-blue-200">
                                                         {selectedEmployeeDetails.firstName[0]}{selectedEmployeeDetails.lastName[0]}
                                                     </div>
                                                     <div>
@@ -776,7 +776,7 @@ export function SkillsMatrix() {
                                                 <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 min-w-[260px] self-start sm:self-center">
                                                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Rôle Cible pour Écart</label>
                                                     <select
-                                                        className="w-full text-xs font-bold bg-white border-slate-200 rounded p-1.5 text-slate-700 outline-none focus:ring-1 focus:ring-indigo-500"
+                                                        className="w-full text-xs font-bold bg-white border-slate-200 rounded p-1.5 text-slate-700 outline-none focus:ring-1 focus:ring-blue-500"
                                                         value={compareRole}
                                                         onChange={(e) => setCompareRole(e.target.value)}
                                                     >
@@ -823,7 +823,7 @@ export function SkillsMatrix() {
                                                                 <Radar
                                                                     name="Collaborateur"
                                                                     dataKey="Actuel"
-                                                                    stroke="#6366f1"
+                                                                    stroke="#002B7F"
                                                                     fill="#818cf8"
                                                                     fillOpacity={0.4}
                                                                     activeDot={{ r: 5 }}
@@ -850,7 +850,7 @@ export function SkillsMatrix() {
                                                             <Award size={140} className="text-white" />
                                                         </div>
                                                         <div className="relative z-10">
-                                                            <span className="text-[10px] font-black tracking-widest text-indigo-400 uppercase">Indice de matching de rôle</span>
+                                                            <span className="text-[10px] font-black tracking-widest text-blue-400 uppercase">Indice de matching de rôle</span>
                                                             <div className="flex items-baseline gap-2 mt-2">
                                                                 <span className="text-5xl font-black text-white">{targetCompatibility}%</span>
                                                                 <span className="text-xs text-slate-400 font-bold">d'adéquation</span>
@@ -864,7 +864,7 @@ export function SkillsMatrix() {
                                                         <div className="mt-4 relative z-10">
                                                             <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
                                                                 <div 
-                                                                    className="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full rounded-full transition-all duration-500" 
+                                                                    className="bg-gradient-to-r from-blue-500 to-emerald-500 h-full rounded-full transition-all duration-500" 
                                                                     style={{ width: `${targetCompatibility}%` }}
                                                                 />
                                                             </div>
@@ -875,7 +875,7 @@ export function SkillsMatrix() {
                                                                 <div className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Poste Cible</div>
                                                                 <div className="text-xs font-bold text-white truncate max-w-[150px]">{compareRole}</div>
                                                             </div>
-                                                            <Badge className="bg-indigo-500/20 text-indigo-300 border-indigo-500/30 text-[10px] uppercase font-bold py-1 px-2">Analyse par Claude</Badge>
+                                                            <Badge className="bg-blue-500/20 text-blue-300 border-blue-500/30 text-[10px] uppercase font-bold py-1 px-2">Analyse par Claude</Badge>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -904,7 +904,7 @@ export function SkillsMatrix() {
                                                                             </div>
                                                                             <div className="text-[10px] text-slate-400 font-bold uppercase mt-1">Niveau Cible Requis : {targetLevelVal || 'Non requis'}</div>
                                                                         </div>
-                                                                        <Badge className={cn("font-bold text-xs uppercase py-1 px-2.5", isGap ? "bg-amber-200 text-amber-900" : "bg-indigo-50 text-indigo-700")}>
+                                                                        <Badge className={cn("font-bold text-xs uppercase py-1 px-2.5", isGap ? "bg-amber-200 text-amber-900" : "bg-blue-50 text-blue-700")}>
                                                                             {s.proficiencyLevel}
                                                                         </Badge>
                                                                     </div>
@@ -920,8 +920,8 @@ export function SkillsMatrix() {
 
                                                 {/* Training Recommendations Module */}
                                                 {compareRole && (
-                                                    <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-md border border-slate-800">
-                                                        <h4 className="text-xs font-bold text-indigo-400 uppercase tracking-widest flex items-center gap-2 mb-4">
+                                                    <div className="bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl p-6 shadow-md border border-slate-800">
+                                                        <h4 className="text-xs font-bold text-blue-400 uppercase tracking-widest flex items-center gap-2 mb-4">
                                                             <Sparkles size={16} /> Recommandations IA de Développement de Carrière
                                                         </h4>
                                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -948,7 +948,7 @@ export function SkillsMatrix() {
                                                             <div className="bg-white/5 rounded-xl p-4 border border-white/5 flex flex-col justify-between">
                                                                 <div>
                                                                     <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Potentiel Impact de matching</div>
-                                                                    <div className="text-3xl font-black text-indigo-400 mt-1">
+                                                                    <div className="text-3xl font-black text-blue-400 mt-1">
                                                                         {selectedEmployeeDetails.id === 'julie-konan-demo' ? '100%' : '+35%'}
                                                                     </div>
                                                                     <p className="text-[10px] text-slate-400 font-bold mt-1">
@@ -957,7 +957,7 @@ export function SkillsMatrix() {
                                                                             : "Si les formations préconisées sont validées."}
                                                                     </p>
                                                                 </div>
-                                                                <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2 mt-4 rounded-lg border border-indigo-500/20">
+                                                                <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2 mt-4 rounded-lg border border-blue-500/20">
                                                                     Inscrire au plan de formation
                                                                 </Button>
                                                             </div>
@@ -1008,13 +1008,13 @@ export function SkillsMatrix() {
                                         <Button 
                                             onClick={() => setShowAssignForm(true)} 
                                             variant="outline" 
-                                            className="text-indigo-700 border-indigo-200 bg-indigo-50 hover:bg-indigo-100 gap-1.5 text-xs font-bold"
+                                            className="text-blue-700 border-blue-200 bg-blue-50 hover:bg-blue-100 gap-1.5 text-xs font-bold"
                                         >
                                             <UserCheck size={14} /> Assigner Compétence
                                         </Button>
                                         <Button 
                                             onClick={() => setShowSkillForm(true)} 
-                                            className="bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 text-xs font-bold"
+                                            className="bg-blue-600 hover:bg-blue-700 text-white gap-1.5 text-xs font-bold"
                                         >
                                             <Plus size={14} /> Référencer Compétence
                                         </Button>
@@ -1217,7 +1217,7 @@ export function SkillsMatrix() {
                                 </Card>
 
                                 <div className="p-4 bg-slate-900 text-slate-400 rounded-xl border border-slate-800 flex items-center gap-3 text-xs">
-                                    <Sparkles size={16} className="text-indigo-400 shrink-0" />
+                                    <Sparkles size={16} className="text-blue-400 shrink-0" />
                                     <span>
                                         <strong>Interface interactive</strong> : Glissez-déposez un collaborateur entre les quadrants pour ajuster en temps réel son profil d'évaluation de talent.
                                     </span>
@@ -1233,7 +1233,7 @@ export function SkillsMatrix() {
                                     <Card className="lg:col-span-1 shadow-sm border-slate-200/80 bg-white/70 backdrop-blur-md h-fit sticky top-6">
                                         <CardHeader>
                                             <CardTitle className="text-base font-bold flex items-center gap-2">
-                                                <Target size={18} className="text-indigo-600" /> Nouveau Poste Critique
+                                                <Target size={18} className="text-blue-600" /> Nouveau Poste Critique
                                             </CardTitle>
                                             <CardDescription>Définir un poste clé à risques</CardDescription>
                                         </CardHeader>
@@ -1262,7 +1262,7 @@ export function SkillsMatrix() {
                                                 <div>
                                                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Niveau de Criticité</label>
                                                     <select 
-                                                        className="w-full text-xs font-bold border-slate-200 rounded-md p-2.5 mt-1 bg-white outline-none focus:ring-1 focus:ring-indigo-500" 
+                                                        className="w-full text-xs font-bold border-slate-200 rounded-md p-2.5 mt-1 bg-white outline-none focus:ring-1 focus:ring-blue-500" 
                                                         value={newPlanCrit} 
                                                         onChange={e => setNewPlanCrit(e.target.value)}
                                                     >
@@ -1272,7 +1272,7 @@ export function SkillsMatrix() {
                                                         <option value="Critical">Critique</option>
                                                     </select>
                                                 </div>
-                                                <Button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 rounded-lg shadow-md shadow-indigo-600/10">
+                                                <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 rounded-lg shadow-md shadow-blue-600/10">
                                                     Activer le Plan
                                                 </Button>
                                             </form>
@@ -1402,7 +1402,7 @@ export function SkillsMatrix() {
                                                         <div className="text-[10px] text-slate-400 uppercase tracking-wide mt-0.5">{emp.department}</div>
                                                     </td>
                                                     <td className="p-4 text-xs font-bold text-slate-700">
-                                                        Perf: <span className="text-indigo-600">{emp.performance}</span> | Pot: <span className="text-violet-600">{emp.potential}</span>
+                                                        Perf: <span className="text-blue-600">{emp.performance}</span> | Pot: <span className="text-sky-600">{emp.potential}</span>
                                                     </td>
                                                     <td className="p-4">
                                                         <select
@@ -1447,7 +1447,7 @@ export function SkillsMatrix() {
                         animate={{ opacity: 1, scale: 1 }}
                         className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-100"
                     >
-                        <div className="px-6 py-4 border-b bg-gradient-to-r from-slate-900 to-indigo-950 flex justify-between items-center">
+                        <div className="px-6 py-4 border-b bg-gradient-to-r from-slate-900 to-blue-950 flex justify-between items-center">
                             <h3 className="text-sm font-bold uppercase tracking-wider text-white">Créer une compétence GPEC</h3>
                             <button onClick={() => setShowSkillForm(false)} className="text-white hover:text-slate-200 bg-transparent border-0 cursor-pointer"><X size={16} /></button>
                         </div>
@@ -1501,7 +1501,7 @@ export function SkillsMatrix() {
                             </div>
                             <div className="flex justify-end gap-3 mt-4">
                                 <Button type="button" variant="outline" onClick={() => setShowSkillForm(false)} className="text-xs font-bold">Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Confirmer</Button>
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Confirmer</Button>
                             </div>
                         </form>
                     </motion.div>
@@ -1516,7 +1516,7 @@ export function SkillsMatrix() {
                         animate={{ opacity: 1, scale: 1 }}
                         className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-100"
                     >
-                        <div className="px-6 py-4 border-b bg-gradient-to-r from-slate-900 to-indigo-950 flex justify-between items-center">
+                        <div className="px-6 py-4 border-b bg-gradient-to-r from-slate-900 to-blue-950 flex justify-between items-center">
                             <h3 className="text-sm font-bold uppercase tracking-wider text-white">Assigner compétence collaborateur</h3>
                             <button onClick={() => setShowAssignForm(false)} className="text-white hover:text-slate-200 bg-transparent border-0 cursor-pointer"><X size={16} /></button>
                         </div>
@@ -1550,7 +1550,7 @@ export function SkillsMatrix() {
                             </div>
                             <div className="flex justify-end gap-3 mt-6">
                                 <Button type="button" variant="outline" onClick={() => setShowAssignForm(false)} className="text-xs font-bold">Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Confirmer l'assignation</Button>
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Confirmer l'assignation</Button>
                             </div>
                         </form>
                     </motion.div>
@@ -1565,7 +1565,7 @@ function DroppableSuccessionCategory({ id, title, icon, successors, onRemove, re
     const { setNodeRef, isOver } = useDroppable({ id });
 
     return (
-        <div ref={setNodeRef} className={cn("p-4 transition-colors flex flex-col min-h-[220px]", isOver ? "bg-indigo-50/40" : "bg-transparent")}>
+        <div ref={setNodeRef} className={cn("p-4 transition-colors flex flex-col min-h-[220px]", isOver ? "bg-blue-50/40" : "bg-transparent")}>
             <div className="flex items-center gap-2 mb-4 border-b border-slate-100 pb-2">
                 {icon}
                 <h4 className="font-extrabold text-slate-700 text-xs uppercase tracking-wider">{title}</h4>
@@ -1604,7 +1604,7 @@ function DraggableSuccessorCard({ successor, onRemove }) {
             style={style} 
             className={cn(
                 "bg-white border border-slate-200/80 rounded-xl p-3 flex justify-between items-center group shadow-sm hover:shadow-md transition-all",
-                isDragging ? "opacity-50 border-indigo-500 shadow-xl cursor-grabbing" : "cursor-default"
+                isDragging ? "opacity-50 border-blue-500 shadow-xl cursor-grabbing" : "cursor-default"
             )}
         >
             <div className="flex items-center gap-2.5 truncate">
@@ -1642,7 +1642,7 @@ function AddSuccessorMenu({ planId, readiness, employees, currentSuccessors, onA
         return (
             <button 
                 onClick={() => setIsAdding(true)} 
-                className="w-full border-2 border-dashed border-slate-200 rounded-xl p-2.5 text-[10px] font-bold text-slate-400 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50/50 transition-all flex items-center justify-center gap-1 cursor-pointer"
+                className="w-full border-2 border-dashed border-slate-200 rounded-xl p-2.5 text-[10px] font-bold text-slate-400 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/50 transition-all flex items-center justify-center gap-1 cursor-pointer"
             >
                 <Plus size={13} /> Sélectionner candidat
             </button>
@@ -1664,7 +1664,7 @@ function AddSuccessorMenu({ planId, readiness, employees, currentSuccessors, onA
             <div className="flex gap-2">
                 <Button 
                     size="sm" 
-                    className="flex-1 h-7 text-[10px] bg-indigo-600 hover:bg-indigo-700 font-bold" 
+                    className="flex-1 h-7 text-[10px] bg-blue-600 hover:bg-blue-700 font-bold" 
                     onClick={() => {
                         if (selectedEmp) {
                             onAdd(planId, selectedEmp, readiness);

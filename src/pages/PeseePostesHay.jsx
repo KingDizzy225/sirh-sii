@@ -71,7 +71,7 @@ export function PeseePostesHay() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <Scale className="w-7 h-7 text-indigo-700" />
+                        <Scale className="w-7 h-7 text-blue-700" />
                         Pesée des Postes & Classification Hay / Mercer
                     </h1>
                     <p className="text-slate-500 text-sm">
@@ -83,7 +83,7 @@ export function PeseePostesHay() {
                         <RefreshCw className="w-4 h-4" />
                         Actualiser
                     </Button>
-                    <Button onClick={() => setModalOuvert(true)} className="bg-indigo-700 hover:bg-indigo-800 text-white flex items-center gap-2 shadow-sm">
+                    <Button onClick={() => setModalOuvert(true)} className="bg-blue-700 hover:bg-blue-800 text-white flex items-center gap-2 shadow-sm">
                         <PlusCircle className="w-4 h-4" />
                         Nouvelle Pesée de Poste
                     </Button>
@@ -92,14 +92,14 @@ export function PeseePostesHay() {
 
             {/* KPI Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="bg-gradient-to-br from-indigo-50 to-white border-indigo-200">
+                <Card className="bg-gradient-to-br from-blue-50 to-white border-blue-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-indigo-100 text-indigo-700 rounded-xl">
+                        <div className="p-3 bg-blue-100 text-blue-700 rounded-xl">
                             <Briefcase className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Fonctions Évaluées Hay</p>
-                            <p className="text-2xl font-bold text-indigo-700">{stats.totalPostesEvalues || postes.length} postes</p>
+                            <p className="text-2xl font-bold text-blue-700">{stats.totalPostesEvalues || postes.length} postes</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -145,7 +145,7 @@ export function PeseePostesHay() {
             <Card className="border-slate-200 shadow-sm">
                 <CardHeader className="pb-3 border-b border-slate-100">
                     <CardTitle className="text-lg flex items-center gap-2">
-                        <Scale className="w-5 h-5 text-indigo-700" />
+                        <Scale className="w-5 h-5 text-blue-700" />
                         Matrice de Pesée des Fonctions & Fourchettes Conventionnelles
                     </CardTitle>
                 </CardHeader>
@@ -168,13 +168,13 @@ export function PeseePostesHay() {
                                     <td className="px-4 py-3 font-semibold text-slate-900">{p.intitule}</td>
                                     <td className="px-4 py-3 text-slate-600">{p.departement}</td>
                                     <td className="px-4 py-3">
-                                        <span className="font-mono font-bold text-indigo-700 text-base">{p.pointsHay.totalPointsHay} pts</span>
+                                        <span className="font-mono font-bold text-blue-700 text-base">{p.pointsHay.totalPointsHay} pts</span>
                                         <span className="text-[11px] text-slate-400 block font-mono">
                                             ({p.pointsHay.competencesPoints} + {p.pointsHay.resolutionProblemesPoints} + {p.pointsHay.finalitePoints})
                                         </span>
                                     </td>
                                     <td className="px-4 py-3">
-                                        <Badge className="bg-indigo-50 text-indigo-800 border-indigo-200 border text-xs">
+                                        <Badge className="bg-blue-50 text-blue-800 border-blue-200 border text-xs">
                                             {p.classificationCcni}
                                         </Badge>
                                     </td>
@@ -202,7 +202,7 @@ export function PeseePostesHay() {
                     <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
                         <div className="flex justify-between items-center border-b pb-3">
                             <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
-                                <Scale className="w-5 h-5 text-indigo-700" /> Évaluation selon la Méthode Hay
+                                <Scale className="w-5 h-5 text-blue-700" /> Évaluation selon la Méthode Hay
                             </h3>
                             <button onClick={() => setModalOuvert(false)} className="text-slate-400 hover:text-slate-600 font-bold">✕</button>
                         </div>
@@ -225,12 +225,12 @@ export function PeseePostesHay() {
                                 />
                             </div>
                             
-                            <div className="p-3 bg-indigo-50/50 rounded-lg border border-indigo-100 space-y-3">
-                                <h4 className="text-xs font-bold text-indigo-900 uppercase">Facteurs d'Évaluation Hay</h4>
+                            <div className="p-3 bg-blue-50/50 rounded-lg border border-blue-100 space-y-3">
+                                <h4 className="text-xs font-bold text-blue-900 uppercase">Facteurs d'Évaluation Hay</h4>
                                 <div>
                                     <label className="text-xs text-slate-600 flex justify-between">
                                         <span>1. Compétences & Savoir-Faire (Know-How)</span>
-                                        <strong className="text-indigo-700">{nouveauPoste.competencesPoints} pts</strong>
+                                        <strong className="text-blue-700">{nouveauPoste.competencesPoints} pts</strong>
                                     </label>
                                     <input 
                                         type="range" min="80" max="400" step="10"
@@ -242,7 +242,7 @@ export function PeseePostesHay() {
                                 <div>
                                     <label className="text-xs text-slate-600 flex justify-between">
                                         <span>2. Résolution de Problèmes (Problem Solving)</span>
-                                        <strong className="text-indigo-700">{nouveauPoste.resolutionProblemesPoints} pts</strong>
+                                        <strong className="text-blue-700">{nouveauPoste.resolutionProblemesPoints} pts</strong>
                                     </label>
                                     <input 
                                         type="range" min="20" max="200" step="5"
@@ -254,7 +254,7 @@ export function PeseePostesHay() {
                                 <div>
                                     <label className="text-xs text-slate-600 flex justify-between">
                                         <span>3. Finalité & Responsabilité (Accountability)</span>
-                                        <strong className="text-indigo-700">{nouveauPoste.finalitePoints} pts</strong>
+                                        <strong className="text-blue-700">{nouveauPoste.finalitePoints} pts</strong>
                                     </label>
                                     <input 
                                         type="range" min="30" max="250" step="5"
@@ -263,9 +263,9 @@ export function PeseePostesHay() {
                                         onChange={e => setNouveauPoste({...nouveauPoste, finalitePoints: parseInt(e.target.value)})}
                                     />
                                 </div>
-                                <div className="pt-2 border-t border-indigo-100 flex justify-between text-xs font-bold text-slate-900">
+                                <div className="pt-2 border-t border-blue-100 flex justify-between text-xs font-bold text-slate-900">
                                     <span>Score Total Estimé :</span>
-                                    <span className="text-indigo-700 text-sm">
+                                    <span className="text-blue-700 text-sm">
                                         {nouveauPoste.competencesPoints + nouveauPoste.resolutionProblemesPoints + nouveauPoste.finalitePoints} Points Hay
                                     </span>
                                 </div>
@@ -282,7 +282,7 @@ export function PeseePostesHay() {
 
                             <div className="flex justify-end gap-2 pt-3 border-t">
                                 <Button type="button" variant="outline" onClick={() => setModalOuvert(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-700 hover:bg-indigo-800 text-white flex items-center gap-1">
+                                <Button type="submit" className="bg-blue-700 hover:bg-blue-800 text-white flex items-center gap-1">
                                     Enregistrer la Pesée
                                 </Button>
                             </div>

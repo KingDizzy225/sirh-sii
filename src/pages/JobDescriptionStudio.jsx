@@ -93,7 +93,7 @@ export function JobDescriptionStudio() {
             {/* Header (Hidden in Print) */}
             <div className="px-8 py-6 print:hidden shrink-0">
                 <h2 className="text-3xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-                    <Sparkles className="text-fuchsia-600" /> AI Job Studio
+                    <Sparkles className="text-emerald-600" /> AI Job Studio
                 </h2>
                 <p className="text-slate-500 mt-1">Générez des fiches de poste complètes et attractives grâce à l'Intelligence Artificielle.</p>
             </div>
@@ -109,7 +109,7 @@ export function JobDescriptionStudio() {
                             <div>
                                 <Input required value={newDept} onChange={e => setNewDept(e.target.value)} placeholder="Département (ex: IT)" className="text-sm bg-white" />
                             </div>
-                            <Button type="submit" disabled={generating} className="w-full bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-700 hover:to-indigo-700 text-white shadow-md">
+                            <Button type="submit" disabled={generating} className="w-full bg-gradient-to-r from-emerald-600 to-blue-600 hover:from-emerald-700 hover:to-blue-700 text-white shadow-md">
                                 {generating ? <Bot className="animate-spin mr-2" size={16} /> : <Sparkles className="mr-2" size={16} />}
                                 {generating ? "Génération en cours..." : "Générer avec l'IA"}
                             </Button>
@@ -123,7 +123,7 @@ export function JobDescriptionStudio() {
                                 onClick={() => setActiveJob(job)}
                                 className={cn(
                                     "p-3 rounded-lg cursor-pointer transition-colors group flex items-start justify-between",
-                                    activeJob?.id === job.id ? "bg-fuchsia-50 border border-fuchsia-200" : "hover:bg-slate-50 border border-transparent"
+                                    activeJob?.id === job.id ? "bg-emerald-50 border border-emerald-200" : "hover:bg-slate-50 border border-transparent"
                                 )}
                             >
                                 <div>
@@ -165,7 +165,7 @@ export function JobDescriptionStudio() {
                                 <div className="mb-8 border-b-2 border-slate-900 pb-4 flex justify-between items-end">
                                     <div>
                                         <h1 className="text-4xl font-black text-slate-900 mb-2 uppercase tracking-tight">Fiche de Poste</h1>
-                                        <div className="text-xl text-fuchsia-700 font-bold">{activeJob.department}</div>
+                                        <div className="text-xl text-emerald-700 font-bold">{activeJob.department}</div>
                                     </div>
                                     <div className="text-right">
                                         <div className="text-sm text-slate-500">Généré le {activeJob.createdAt ? new Date(activeJob.createdAt).toLocaleDateString() : new Date().toLocaleDateString()}</div>
@@ -178,7 +178,7 @@ export function JobDescriptionStudio() {
                                     ref={editorRef}
                                     contentEditable
                                     suppressContentEditableWarning
-                                    className="prose prose-slate max-w-none prose-headings:text-slate-900 prose-h2:border-b prose-h2:pb-2 prose-h2:mt-8 prose-h3:text-fuchsia-800 prose-ul:my-4 prose-li:my-1 focus:outline-none focus:ring-2 focus:ring-fuchsia-100 focus:rounded-lg p-2 transition-all"
+                                    className="prose prose-slate max-w-none prose-headings:text-slate-900 prose-h2:border-b prose-h2:pb-2 prose-h2:mt-8 prose-h3:text-emerald-800 prose-ul:my-4 prose-li:my-1 focus:outline-none focus:ring-2 focus:ring-emerald-100 focus:rounded-lg p-2 transition-all"
                                     dangerouslySetInnerHTML={{ __html: activeJob.content }}
                                 />
                             </div>

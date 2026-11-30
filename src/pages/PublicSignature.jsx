@@ -76,7 +76,7 @@ export function PublicSignature() {
     if (loading) {
         return (
             <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-                <span className="animate-spin h-10 w-10 border-4 border-indigo-600 border-t-transparent rounded-full"></span>
+                <span className="animate-spin h-10 w-10 border-4 border-blue-600 border-t-transparent rounded-full"></span>
             </div>
         );
     }
@@ -123,10 +123,10 @@ export function PublicSignature() {
             <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
                 <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <div className="bg-indigo-600 p-2 rounded-lg text-white">
+                        <div className="bg-blue-600 p-2 rounded-lg text-white">
                             <Building size={20} />
                         </div>
-                        <span className="font-bold text-xl text-slate-900 tracking-tight">SIRH<span className="text-indigo-600">-SII</span></span>
+                        <span className="font-bold text-xl text-slate-900 tracking-tight">SIRH<span className="text-blue-600">-SII</span></span>
                     </div>
                     <div className="flex items-center gap-2 text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full text-sm font-medium border border-emerald-100">
                         <ShieldCheck size={16} /> Connexion Sécurisée
@@ -146,7 +146,7 @@ export function PublicSignature() {
                     <Card className="shadow-lg border-0 overflow-hidden">
                         <CardHeader className="bg-slate-100 border-b border-slate-200">
                             <CardTitle className="text-lg flex items-center gap-2">
-                                <FileText size={20} className="text-indigo-600" /> 
+                                <FileText size={20} className="text-blue-600" /> 
                                 {document.titre}
                             </CardTitle>
                         </CardHeader>
@@ -160,7 +160,7 @@ export function PublicSignature() {
                                     href={`${API_URL}/api/documents/signature/${token}/fichier`} 
                                     target="_blank" 
                                     rel="noreferrer"
-                                    className="text-indigo-600 hover:text-indigo-700 hover:underline font-medium text-sm flex items-center justify-center gap-1"
+                                    className="text-blue-600 hover:text-blue-700 hover:underline font-medium text-sm flex items-center justify-center gap-1"
                                 >
                                     Télécharger le document PDF original
                                 </a>
@@ -170,9 +170,9 @@ export function PublicSignature() {
 
                     {/* Colonne Droite: Espace Signature */}
                     <Card className="shadow-lg border-0">
-                        <CardHeader className="bg-indigo-50 border-b border-indigo-100">
-                            <CardTitle className="text-lg flex items-center gap-2 text-indigo-900">
-                                <PenTool size={20} className="text-indigo-600" />
+                        <CardHeader className="bg-blue-50 border-b border-blue-100">
+                            <CardTitle className="text-lg flex items-center gap-2 text-blue-900">
+                                <PenTool size={20} className="text-blue-600" />
                                 Votre Signature
                             </CardTitle>
                         </CardHeader>
@@ -191,7 +191,7 @@ export function PublicSignature() {
                                     </button>
                                 </div>
                                 
-                                <div className="border-2 border-dashed border-indigo-200 rounded-xl bg-white overflow-hidden shadow-inner p-2">
+                                <div className="border-2 border-dashed border-blue-200 rounded-xl bg-white overflow-hidden shadow-inner p-2">
                                     <SignaturePad onSign={setSignatureDataUrl} />
                                 </div>
                                 <p className="text-xs text-slate-400">

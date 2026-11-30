@@ -15,7 +15,7 @@ const COULEUR_CATEGORIE = {
     'Horaires': 'bg-sky-100 text-sky-800 border-sky-200',
     'Rémunération': 'bg-amber-100 text-amber-800 border-amber-200',
     'Discipline': 'bg-rose-100 text-rose-800 border-rose-200',
-    'Santé': 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
+    'Santé': 'bg-emerald-100 text-emerald-800 border-emerald-200',
     'Autre': 'bg-slate-100 text-slate-700 border-slate-200'
 };
 
@@ -165,7 +165,7 @@ export function PolicyRules() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-                        <BookOpen className="h-8 w-8 text-indigo-600" />
+                        <BookOpen className="h-8 w-8 text-blue-600" />
                         Règles internes
                     </h2>
                     <p className="text-slate-500 mt-1">
@@ -383,7 +383,7 @@ export function PolicyRules() {
                                     <div className="space-y-2">
                                         {propositions.map((p, i) => (
                                             <label key={i} className={cn('flex items-start gap-3 rounded-lg border p-3 cursor-pointer',
-                                                retenues[i] ? 'border-indigo-300 bg-indigo-50' : 'border-slate-200')}>
+                                                retenues[i] ? 'border-blue-300 bg-blue-50' : 'border-slate-200')}>
                                                 <input type="checkbox" checked={!!retenues[i]} className="mt-1 rounded border-slate-300"
                                                     onChange={(e) => setRetenues(r => ({ ...r, [i]: e.target.checked }))} />
                                                 <div className="flex-1 min-w-0">

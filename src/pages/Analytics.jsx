@@ -18,7 +18,7 @@ import { useEffectif } from '../lib/effectif.js';
 import jsPDF from 'jspdf';
 
 // Palette pastel & moderne harmonisée avec le Dashboard
-const PASTEL_COLORS = ['#3B82F6', '#10B981', '#8B5CF6', '#F43F5E', '#F59E0B', '#06B6D4'];
+const PASTEL_COLORS = ['#3B82F6', '#10B981', '#0284C7', '#F43F5E', '#F59E0B', '#06B6D4'];
 
 export function Analytics() {
     const [activeTab, setActiveTab] = useState('overview'); // overview, payroll, demographics, predictive
@@ -309,7 +309,7 @@ export function Analytics() {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: 'auto' }}
                             exit={{ opacity: 0, height: 0 }}
-                            className="mt-3 p-4 bg-gradient-to-r from-blue-50/70 to-indigo-50/70 border border-blue-100/80 rounded-xl text-xs text-slate-700 leading-relaxed relative"
+                            className="mt-3 p-4 bg-gradient-to-r from-blue-50/70 to-blue-50/70 border border-blue-100/80 rounded-xl text-xs text-slate-700 leading-relaxed relative"
                         >
                             <button
                                 onClick={() => setNlqResponse(null)}
@@ -395,7 +395,7 @@ export function Analytics() {
                     transition={{ delay: 0.2 }}
                     className="bg-[#F5F3FF] border border-[#EDE9FE] rounded-2xl p-5 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
                 >
-                    <div className="w-10 h-10 rounded-xl bg-purple-500 text-white flex items-center justify-center shadow-xs">
+                    <div className="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center shadow-xs">
                         <Calendar size={20} />
                     </div>
                     <div className="mt-4">
@@ -477,7 +477,7 @@ export function Analytics() {
                                     <PieChart>
                                         <Pie
                                             data={[
-                                                { name: 'Femmes', value: stats.females, color: '#EC4899' },
+                                                { name: 'Femmes', value: stats.females, color: '#008000' },
                                                 { name: 'Hommes', value: stats.males, color: '#3B82F6' }
                                             ]}
                                             cx="50%"
@@ -487,7 +487,7 @@ export function Analytics() {
                                             paddingAngle={4}
                                             dataKey="value"
                                         >
-                                            <Cell fill="#EC4899" />
+                                            <Cell fill="#008000" />
                                             <Cell fill="#3B82F6" />
                                         </Pie>
                                         <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }} />
@@ -502,8 +502,8 @@ export function Analytics() {
                             </div>
 
                             <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-50 text-xs">
-                                <div className="flex items-center gap-2 p-2 bg-pink-50/60 rounded-xl border border-pink-100">
-                                    <span className="w-3 h-3 rounded-full bg-pink-500" />
+                                <div className="flex items-center gap-2 p-2 bg-emerald-50/60 rounded-xl border border-emerald-100">
+                                    <span className="w-3 h-3 rounded-full bg-emerald-500" />
                                     <div>
                                         <p className="font-bold text-slate-800">{stats.females} Femmes</p>
                                         <p className="text-[10px] text-slate-500">{stats.femaleRatio}% de l'effectif</p>
@@ -544,7 +544,7 @@ export function Analytics() {
                                         <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }} />
                                         <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
                                         <Bar dataKey="male" name="Hommes" fill="#3B82F6" radius={[4, 4, 0, 0]} />
-                                        <Bar dataKey="female" name="Femmes" fill="#EC4899" radius={[4, 4, 0, 0]} />
+                                        <Bar dataKey="female" name="Femmes" fill="#008000" radius={[4, 4, 0, 0]} />
                                     </BarChart>
                                 </ResponsiveContainer>
                             </div>
@@ -581,7 +581,7 @@ export function Analytics() {
                                         <span className="text-slate-900">23% (44 salariés)</span>
                                     </div>
                                     <div className="w-full bg-slate-100 rounded-full h-2">
-                                        <div className="bg-purple-500 h-2 rounded-full" style={{ width: '23%' }} />
+                                        <div className="bg-sky-500 h-2 rounded-full" style={{ width: '23%' }} />
                                     </div>
                                 </div>
                                 <div>
@@ -624,7 +624,7 @@ export function Analytics() {
                                         <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }} />
                                         <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
                                         <Area type="monotone" dataKey="masse" name="Masse Salariale Brute" stroke="#3B82F6" fill="#EFF6FF" strokeWidth={2.5} />
-                                        <Area type="monotone" dataKey="charges" name="Charges Patronales" stroke="#8B5CF6" fill="#F5F3FF" strokeWidth={2.5} />
+                                        <Area type="monotone" dataKey="charges" name="Charges Patronales" stroke="#0284C7" fill="#F5F3FF" strokeWidth={2.5} />
                                     </AreaChart>
                                 </ResponsiveContainer>
                             </div>
@@ -645,7 +645,7 @@ export function Analytics() {
                                         <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }} />
                                         <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '5px' }} />
                                         <Bar dataKey="male" name="Hommes" fill="#3B82F6" radius={[0, 4, 4, 0]} />
-                                        <Bar dataKey="female" name="Femmes" fill="#EC4899" radius={[0, 4, 4, 0]} />
+                                        <Bar dataKey="female" name="Femmes" fill="#008000" radius={[0, 4, 4, 0]} />
                                     </BarChart>
                                 </ResponsiveContainer>
                             </div>
@@ -661,7 +661,7 @@ export function Analytics() {
                         exit={{ opacity: 0, y: -10 }}
                         className="space-y-6"
                     >
-                        <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-md border border-slate-800">
+                        <div className="bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl p-6 shadow-md border border-slate-800">
                             <div className="flex items-center gap-3 mb-2">
                                 <BrainCircuit className="text-amber-400" size={24} />
                                 <h3 className="text-lg font-bold">Sentinelle IA : Détection Précoce d'Attrition</h3>

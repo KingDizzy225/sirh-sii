@@ -58,7 +58,7 @@ export function HeuresSupLegales() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <Clock className="w-7 h-7 text-indigo-700" />
+                        <Clock className="w-7 h-7 text-blue-700" />
                         Moteur Légal des Heures Supplémentaires & Repos Compensateur (Code CI)
                     </h1>
                     <p className="text-slate-500 text-sm">
@@ -73,14 +73,14 @@ export function HeuresSupLegales() {
 
             {/* KPI Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="bg-gradient-to-br from-indigo-50 to-white border-indigo-200">
+                <Card className="bg-gradient-to-br from-blue-50 to-white border-blue-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-indigo-100 text-indigo-700 rounded-xl">
+                        <div className="p-3 bg-blue-100 text-blue-700 rounded-xl">
                             <Clock className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Volume Heures Sup du Mois</p>
-                            <p className="text-2xl font-bold text-indigo-800">{stats.totalHeuresSupMois?.toFixed(1) || '67.5'} h</p>
+                            <p className="text-2xl font-bold text-blue-800">{stats.totalHeuresSupMois?.toFixed(1) || '67.5'} h</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -109,35 +109,35 @@ export function HeuresSupLegales() {
                     </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-purple-50 to-white border-purple-200">
+                <Card className="bg-gradient-to-br from-sky-50 to-white border-sky-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-purple-100 text-purple-600 rounded-xl">
+                        <div className="p-3 bg-sky-100 text-sky-600 rounded-xl">
                             <ShieldCheck className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Heures RCO Disponibles</p>
-                            <p className="text-2xl font-bold text-purple-700">{stats.heuresRcoEnAttente?.toFixed(1) || '10.5'} h repos</p>
+                            <p className="text-2xl font-bold text-sky-700">{stats.heuresRcoEnAttente?.toFixed(1) || '10.5'} h repos</p>
                         </div>
                     </CardContent>
                 </Card>
             </div>
 
             {/* Rappel du Barème Légal Ivoirien */}
-            <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+            <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
                 <div>
-                    <h4 className="font-bold text-indigo-900 text-sm flex items-center gap-1.5">
-                        <Scale className="w-4 h-4 text-indigo-700" />
+                    <h4 className="font-bold text-blue-900 text-sm flex items-center gap-1.5">
+                        <Scale className="w-4 h-4 text-blue-700" />
                         Barème Légal en Vigueur (Décret N° 96-203 du Code du Travail CI)
                     </h4>
-                    <p className="text-indigo-800 mt-0.5">
+                    <p className="text-blue-800 mt-0.5">
                         Contingent annuel légal : <strong>75 heures max par an</strong>. Au-delà, autorisation préalable de l'Inspection du Travail obligatoire.
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                    <Badge variant="outline" className="bg-white border-indigo-300 text-indigo-900">41e-46e h : +15%</Badge>
-                    <Badge variant="outline" className="bg-white border-indigo-300 text-indigo-900">&gt; 46e h : +50%</Badge>
-                    <Badge variant="outline" className="bg-white border-indigo-300 text-indigo-900">Nuit : +75%</Badge>
-                    <Badge variant="outline" className="bg-white border-indigo-300 text-indigo-900">Dimanche : +75% / +100%</Badge>
+                    <Badge variant="outline" className="bg-white border-blue-300 text-blue-900">41e-46e h : +15%</Badge>
+                    <Badge variant="outline" className="bg-white border-blue-300 text-blue-900">&gt; 46e h : +50%</Badge>
+                    <Badge variant="outline" className="bg-white border-blue-300 text-blue-900">Nuit : +75%</Badge>
+                    <Badge variant="outline" className="bg-white border-blue-300 text-blue-900">Dimanche : +75% / +100%</Badge>
                 </div>
             </div>
 
@@ -145,7 +145,7 @@ export function HeuresSupLegales() {
             <Card className="border-slate-200 shadow-sm">
                 <CardHeader className="pb-3 border-b border-slate-100">
                     <CardTitle className="text-lg flex items-center gap-2">
-                        <Clock className="w-5 h-5 text-indigo-700" />
+                        <Clock className="w-5 h-5 text-blue-700" />
                         Ventilation Individuelle des Heures & Statut du Contingent Annuel
                     </CardTitle>
                 </CardHeader>
@@ -177,11 +177,11 @@ export function HeuresSupLegales() {
                                         <span className="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded font-mono mr-1">
                                             {d.repartitionLegaleCi.majoration15}h (+15%)
                                         </span>
-                                        <span className="bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded font-mono mr-1">
+                                        <span className="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded font-mono mr-1">
                                             {d.repartitionLegaleCi.majoration50}h (+50%)
                                         </span>
                                         {d.repartitionLegaleCi.majoration75Nuit > 0 && (
-                                            <span className="bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded font-mono mr-1">
+                                            <span className="bg-sky-50 text-sky-700 px-1.5 py-0.5 rounded font-mono mr-1">
                                                 {d.repartitionLegaleCi.majoration75Nuit}h (Nuit)
                                             </span>
                                         )}
@@ -205,7 +205,7 @@ export function HeuresSupLegales() {
                                         <span className="text-[11px] text-slate-500 block">Reste : {d.contingentAnnuel.soldeRestantAvantPlafond}h</span>
                                     </td>
                                     <td className="px-4 py-3">
-                                        <Badge variant="outline" className="text-purple-700 bg-purple-50 border-purple-200">
+                                        <Badge variant="outline" className="text-sky-700 bg-sky-50 border-sky-200">
                                             {d.reposCompensateur.soldeRcoDisponible}h disponibles
                                         </Badge>
                                     </td>
@@ -218,7 +218,7 @@ export function HeuresSupLegales() {
                                             variant="outline"
                                             disabled={actionEnCours}
                                             onClick={() => convertirEnRco(d.id)}
-                                            className="text-xs text-purple-700 border-purple-300 hover:bg-purple-50"
+                                            className="text-xs text-sky-700 border-sky-300 hover:bg-sky-50"
                                         >
                                             Convertir 2h en RCO
                                         </Button>

@@ -60,14 +60,14 @@ export function RequisitionsArtci() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <Scale className="w-7 h-7 text-indigo-700" />
+                        <Scale className="w-7 h-7 text-blue-700" />
                         Guichet Sécurisé des Réquisitions Judiciaires & ARTCI
                     </h1>
                     <p className="text-slate-500 text-sm">
                         Enregistrement chiffré des demandes des autorités (Police, Gendarmerie) avec protection pénale du personnel d'agence
                     </p>
                 </div>
-                <Button onClick={() => setModalOuverte(true)} className="bg-indigo-700 hover:bg-indigo-800 text-white flex items-center gap-2">
+                <Button onClick={() => setModalOuverte(true)} className="bg-blue-700 hover:bg-blue-800 text-white flex items-center gap-2">
                     <Plus className="w-4 h-4" /> Consigner une Réquisition Légale
                 </Button>
             </div>
@@ -79,10 +79,10 @@ export function RequisitionsArtci() {
                             <CardHeader className="pb-2">
                                 <div className="flex items-center justify-between">
                                     <CardTitle className="text-base font-bold text-slate-900 flex items-center gap-2">
-                                        <Lock className="w-4 h-4 text-indigo-700" />
+                                        <Lock className="w-4 h-4 text-blue-700" />
                                         {req.numeroDossierJudiciaire}
                                     </CardTitle>
-                                    <Badge className="bg-indigo-100 text-indigo-900 font-bold">
+                                    <Badge className="bg-blue-100 text-blue-900 font-bold">
                                         {req.statutConformiteLegale}
                                     </Badge>
                                 </div>
@@ -110,7 +110,7 @@ export function RequisitionsArtci() {
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
                         <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <Scale className="w-5 h-5 text-indigo-700" />
+                            <Scale className="w-5 h-5 text-blue-700" />
                             Consignation d'une Réquisition Judiciaire
                         </h3>
                         <form onSubmit={soumettreRequisition} className="space-y-3">
@@ -136,7 +136,7 @@ export function RequisitionsArtci() {
                             </div>
                             <div className="flex justify-end gap-2 pt-2">
                                 <Button type="button" variant="outline" onClick={() => setModalOuverte(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-700 hover:bg-indigo-800 text-white">Sceller la Réquisition</Button>
+                                <Button type="submit" className="bg-blue-700 hover:bg-blue-800 text-white">Sceller la Réquisition</Button>
                             </div>
                         </form>
                     </motion.div>

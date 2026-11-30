@@ -13,12 +13,12 @@ function ConfettisOverlay() {
         { c: 'bg-orange-400', l: '20%', d: 0.2, s: 16 },
         { c: 'bg-emerald-400', l: '28%', d: 0.7, s: 12 },
         { c: 'bg-sky-400', l: '35%', d: 0.1, s: 15 },
-        { c: 'bg-purple-400', l: '42%', d: 0.5, s: 14 },
-        { c: 'bg-pink-400', l: '50%', d: 0.3, s: 18 },
+        { c: 'bg-sky-400', l: '42%', d: 0.5, s: 14 },
+        { c: 'bg-emerald-400', l: '50%', d: 0.3, s: 18 },
         { c: 'bg-yellow-300', l: '58%', d: 0.8, s: 13 },
         { c: 'bg-orange-500', l: '65%', d: 0.2, s: 15 },
         { c: 'bg-teal-400', l: '72%', d: 0.6, s: 12 },
-        { c: 'bg-indigo-400', l: '80%', d: 0.4, s: 16 },
+        { c: 'bg-blue-400', l: '80%', d: 0.4, s: 16 },
         { c: 'bg-rose-400', l: '88%', d: 0.1, s: 14 },
         { c: 'bg-amber-300', l: '95%', d: 0.7, s: 15 },
     ];
@@ -250,7 +250,7 @@ export function MurAgence() {
 
                             {contenu.celebration.beneficiaire && (
                                 <div className="mt-8">
-                                    <span className="px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-orange-500 text-3xl font-bold shadow-2xl flex items-center gap-3">
+                                    <span className="px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-orange-500 text-3xl font-bold shadow-2xl flex items-center gap-3">
                                         <Sparkles className="w-8 h-8 text-amber-200" /> À l'honneur : {contenu.celebration.beneficiaire}
                                     </span>
                                 </div>
@@ -284,11 +284,11 @@ export function MurAgence() {
                     )}
 
                     {courant === 'anniversaires' && (
-                        <Panneau key="anniversaires" icone={Cake} titre="Anniversaires de la semaine" teinte="bg-pink-500/20 text-pink-300">
+                        <Panneau key="anniversaires" icone={Cake} titre="Anniversaires de la semaine" teinte="bg-emerald-500/20 text-emerald-300">
                             <div className="grid grid-cols-2 gap-6">
                                 {contenu.anniversaires.slice(0, 8).map((a, i) => (
                                     <motion.div key={a.prenom + a.jour} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }}
-                                        className={`rounded-3xl p-8 ${a.aujourdhui ? 'bg-gradient-to-r from-pink-500 to-orange-500' : 'bg-white/10'}`}>
+                                        className={`rounded-3xl p-8 ${a.aujourdhui ? 'bg-gradient-to-r from-emerald-500 to-orange-500' : 'bg-white/10'}`}>
                                         <p className="text-5xl font-bold">{a.aujourdhui ? `🎉 ${a.prenom}` : a.prenom}</p>
                                         <p className="text-2xl mt-2 opacity-80 first-letter:uppercase">{a.aujourdhui ? "C'est aujourd'hui !" : jourAnniversaire(a.jour)}</p>
                                     </motion.div>

@@ -103,7 +103,7 @@ export function Signataires() {
         <div className="space-y-8 pb-12">
             <div className="border-b border-slate-200 pb-5">
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                    <PenTool className="text-indigo-600" /> Signature des documents
+                    <PenTool className="text-blue-600" /> Signature des documents
                 </h1>
                 <p className="text-slate-500 text-sm mt-1">
                     Enregistrez votre signature une fois : les attestations et les courriers sortent signés,
@@ -242,7 +242,7 @@ export function Signataires() {
                                         <div className="min-w-0">
                                             <p className="text-sm font-bold text-slate-900 flex items-center gap-2">
                                                 {s.nom}
-                                                {s.parDefaut && <Badge className="bg-indigo-100 text-indigo-800 text-[10px]">Par défaut</Badge>}
+                                                {s.parDefaut && <Badge className="bg-blue-100 text-blue-800 text-[10px]">Par défaut</Badge>}
                                                 {!s.actif && <Badge className="bg-slate-200 text-slate-600 text-[10px]">Inactif</Badge>}
                                             </p>
                                             <p className="text-xs text-slate-500">{s.fonction}</p>
@@ -257,7 +257,7 @@ export function Signataires() {
                                                 <Eye size={15} />
                                             </button>
                                             <button onClick={() => basculer(s, 'parDefaut')} title="Signataire par défaut"
-                                                className={`bg-transparent border-0 cursor-pointer p-1 ${s.parDefaut ? 'text-indigo-600' : 'text-slate-300 hover:text-indigo-600'}`}>
+                                                className={`bg-transparent border-0 cursor-pointer p-1 ${s.parDefaut ? 'text-blue-600' : 'text-slate-300 hover:text-blue-600'}`}>
                                                 <Star size={15} />
                                             </button>
                                             <button onClick={() => basculer(s, 'actif')} title={s.actif ? 'Désactiver' : 'Réactiver'}

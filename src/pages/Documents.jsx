@@ -262,8 +262,8 @@ export function Documents() {
                     </h2>
                     <p className="text-slate-500 mt-1">Gérez et stockez de manière sécurisée les politiques et documents RH (PDF, Word).</p>
                 </div>
-                <Button onClick={() => setShowAIModal(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2 shadow-sm font-medium">
-                    <Sparkles size={16} className="text-indigo-200" /> Générer un Document IA
+                <Button onClick={() => setShowAIModal(true)} className="bg-blue-600 hover:bg-blue-700 text-white gap-2 shadow-sm font-medium">
+                    <Sparkles size={16} className="text-blue-200" /> Générer un Document IA
                 </Button>
             </div>
 
@@ -276,7 +276,7 @@ export function Documents() {
                             </TabsTrigger>
                         </RequirePermission>
                         <RequirePermission permission="documents:view_personal">
-                            <TabsTrigger value="personal" className="gap-2 data-[state=active]:bg-purple-50 data-[state=active]:text-purple-700">
+                            <TabsTrigger value="personal" className="gap-2 data-[state=active]:bg-sky-50 data-[state=active]:text-sky-700">
                                 <Shield size={16} /> Dossier Personnel
                             </TabsTrigger>
                         </RequirePermission>
@@ -359,7 +359,7 @@ export function Documents() {
                     <Card className="border-none shadow-none bg-transparent">
                         <CardHeader className="px-0 pt-0">
                             <CardTitle className="text-lg flex items-center gap-2">
-                                <Lock size={18} className="text-purple-600" /> Mes Fichiers Confidentiels
+                                <Lock size={18} className="text-sky-600" /> Mes Fichiers Confidentiels
                             </CardTitle>
                             <CardDescription>Documents privés appartenant spécifiquement à {user?.name}.</CardDescription>
                         </CardHeader>

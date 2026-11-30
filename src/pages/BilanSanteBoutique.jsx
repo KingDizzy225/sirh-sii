@@ -77,7 +77,7 @@ export function BilanSanteBoutique() {
                         <p className="text-xs text-teal-100 mt-1">Prise en charge intégrale monture + verres antireflet et anti-lumière bleue</p>
                     </CardContent>
                 </Card>
-                <Card className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow">
+                <Card className="bg-gradient-to-r from-blue-600 to-blue-600 text-white shadow">
                     <CardHeader className="pb-1">
                         <CardTitle className="text-sm font-semibold flex items-center gap-2 text-white">
                             <ShieldCheck className="w-4 h-4" /> Prise en Charge Mutuelle

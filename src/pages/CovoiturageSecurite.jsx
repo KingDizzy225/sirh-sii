@@ -91,7 +91,7 @@ export function CovoiturageSecurite() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
                 <div>
                     <div className="flex items-center gap-3">
-                        <span className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600">
+                        <span className="p-2.5 rounded-xl bg-blue-500/10 text-blue-600">
                             <Car className="w-6 h-6" />
                         </span>
                         <div>
@@ -108,7 +108,7 @@ export function CovoiturageSecurite() {
                         <Ticket className="w-4 h-4 text-amber-600" />
                         Demander un bon Taxi Nuit
                     </Button>
-                    <Button onClick={() => setModalTrajet(true)} className="gap-2 bg-indigo-600 hover:bg-indigo-700">
+                    <Button onClick={() => setModalTrajet(true)} className="gap-2 bg-blue-600 hover:bg-blue-700">
                         <Plus className="w-4 h-4" />
                         Proposer des places en voiture
                     </Button>
@@ -118,7 +118,7 @@ export function CovoiturageSecurite() {
             {/* Trajets disponibles */}
             <div>
                 <h2 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-                    <Car className="w-5 h-5 text-indigo-600" />
+                    <Car className="w-5 h-5 text-blue-600" />
                     Départs & Navettes collègues ce soir ({trajets.length})
                 </h2>
 
@@ -126,11 +126,11 @@ export function CovoiturageSecurite() {
                     {trajets.map((t) => {
                         const complet = t.placesOccupees.length >= t.placesDispos;
                         return (
-                            <Card key={t.id} className="border-slate-200/80 bg-white hover:border-indigo-200 transition-all">
+                            <Card key={t.id} className="border-slate-200/80 bg-white hover:border-blue-200 transition-all">
                                 <CardHeader className="p-5 pb-3">
                                     <div className="flex justify-between items-start">
                                         <div>
-                                            <p className="text-xs font-semibold text-indigo-600 uppercase tracking-wider">{t.chauffeurNom}</p>
+                                            <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider">{t.chauffeurNom}</p>
                                             <p className="text-xs text-slate-500">{t.vehicule}</p>
                                         </div>
                                         <Badge variant={complet ? 'secondary' : 'default'} className="px-2.5 py-1">
@@ -146,7 +146,7 @@ export function CovoiturageSecurite() {
                                             <span className="font-medium">Départ :</span> {t.departNom}
                                         </div>
                                         <div className="flex items-center gap-2 text-slate-700">
-                                            <ArrowRight className="w-4 h-4 text-indigo-500 shrink-0" />
+                                            <ArrowRight className="w-4 h-4 text-blue-500 shrink-0" />
                                             <span className="font-medium">Vers :</span> {t.arriveeZone}
                                         </div>
                                         <div className="flex items-center gap-2 text-slate-700 pt-1 border-t border-slate-200/60">
@@ -239,7 +239,7 @@ export function CovoiturageSecurite() {
                             </div>
                             <div className="flex justify-end gap-2 pt-3">
                                 <Button type="button" variant="outline" onClick={() => setModalTrajet(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700">Publier</Button>
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700">Publier</Button>
                             </div>
                         </form>
                     </motion.div>

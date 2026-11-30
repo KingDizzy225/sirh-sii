@@ -60,10 +60,10 @@ export function Learning() {
             // Load courses/sessions
             const { data } = await api.get('/trainings');
             const colors = [
-                'from-blue-600 to-indigo-700', 
+                'from-blue-600 to-blue-700', 
                 'from-emerald-600 to-teal-700', 
-                'from-indigo-600 to-violet-700', 
-                'from-rose-600 to-pink-700', 
+                'from-blue-600 to-sky-700', 
+                'from-rose-600 to-emerald-700', 
                 'from-amber-500 to-orange-600'
             ];
             
@@ -374,7 +374,7 @@ export function Learning() {
                         <div className="flex flex-wrap items-center gap-2">
                             <Button
                                 onClick={() => setIsAIGeneratorModalOpen(true)}
-                                className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-sm font-semibold gap-2 rounded-xl"
+                                className="bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white shadow-sm font-semibold gap-2 rounded-xl"
                             >
                                 ✨ Assistant Claude
                             </Button>
@@ -456,7 +456,7 @@ export function Learning() {
                                                          {course.title}
                                                      </h4>
                                                      {course.targetSkill && (
-                                                         <div className="inline-flex items-center gap-1.5 mb-3 bg-indigo-50 border border-indigo-100 text-indigo-700 px-2.5 py-1 rounded-lg">
+                                                         <div className="inline-flex items-center gap-1.5 mb-3 bg-blue-50 border border-blue-100 text-blue-700 px-2.5 py-1 rounded-lg">
                                                              <Award size={13} className="shrink-0" />
                                                              <span className="text-[11px] font-bold">
                                                                  Cible : {course.targetSkill} ({course.targetLevel || 'Intermédiaire'})
@@ -539,7 +539,7 @@ export function Learning() {
                                                 <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
                                                     <div className="space-y-2">
                                                         <div className="flex flex-wrap items-center gap-2">
-                                                            <Badge className={session.modules?.length > 0 ? "bg-blue-50 text-blue-700 border-blue-100 hover:bg-blue-50" : "bg-purple-50 text-purple-700 border-purple-100 hover:bg-purple-50"}>
+                                                            <Badge className={session.modules?.length > 0 ? "bg-blue-50 text-blue-700 border-blue-100 hover:bg-blue-50" : "bg-sky-50 text-sky-700 border-sky-100 hover:bg-sky-50"}>
                                                                 {session.category}
                                                             </Badge>
                                                             <span className="text-xs text-slate-400 font-medium">Enregistré le {new Date(session.createdAt).toLocaleDateString('fr-FR')}</span>
@@ -799,7 +799,7 @@ export function Learning() {
                                         {activeCourse.modules[activeModuleIndex].mediaUrl === 'quiz' ? (
                                             <div className="bg-slate-950/60 rounded-2xl border border-slate-800 p-6 md:p-8 space-y-6">
                                                 <div className="flex items-center gap-2 border-b border-slate-800 pb-4">
-                                                    <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-sm">
+                                                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-sm">
                                                         QCM
                                                     </div>
                                                     <div>
@@ -1032,10 +1032,10 @@ export function Learning() {
             <AnimatePresence>
                 {isAIGeneratorModalOpen && (
                     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-                        <Card className="w-full max-w-lg border-2 border-indigo-200 bg-white rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-                            <CardHeader className="flex flex-row items-center justify-between border-b py-4 px-6 bg-indigo-50/40">
+                        <Card className="w-full max-w-lg border-2 border-blue-200 bg-white rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+                            <CardHeader className="flex flex-row items-center justify-between border-b py-4 px-6 bg-blue-50/40">
                                 <div>
-                                    <CardTitle className="text-indigo-900 flex items-center gap-2">
+                                    <CardTitle className="text-blue-900 flex items-center gap-2">
                                         ✨ Assistant pédagogique (Claude)
                                     </CardTitle>
                                     <CardDescription>Générez un cours complet structuré avec quiz de validation.</CardDescription>
@@ -1048,7 +1048,7 @@ export function Learning() {
                                         <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Thème ou sujet de formation</label>
                                         <textarea 
                                             required 
-                                            className="w-full min-h-[100px] border border-indigo-150 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm resize-none transition-all" 
+                                            className="w-full min-h-[100px] border border-blue-150 rounded-xl p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm resize-none transition-all" 
                                             placeholder="Ex: Les bases de la communication interpersonnelle, ou l'utilisation d'outils collaboratifs." 
                                             value={aiTopic} 
                                             onChange={e => setAiTopic(e.target.value)}
@@ -1056,8 +1056,8 @@ export function Learning() {
                                         />
                                     </div>
                                     {isGenerating && (
-                                        <div className="text-xs text-indigo-700 flex flex-col items-center justify-center py-4 bg-indigo-50/50 rounded-xl border border-indigo-100">
-                                            <div className="w-7 h-7 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mb-2" />
+                                        <div className="text-xs text-blue-700 flex flex-col items-center justify-center py-4 bg-blue-50/50 rounded-xl border border-blue-100">
+                                            <div className="w-7 h-7 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mb-2" />
                                             Claude rédige le programme de formation et crée le QCM interactif…
                                         </div>
                                     )}
@@ -1065,7 +1065,7 @@ export function Learning() {
                             </CardContent>
                             <CardFooter className="bg-slate-50 border-t justify-end p-4 gap-2">
                                 <Button type="button" variant="outline" className="rounded-lg" onClick={() => setIsAIGeneratorModalOpen(false)} disabled={isGenerating}>Annuler</Button>
-                                <Button type="submit" form="ai-generator-form" disabled={isGenerating || !aiTopic} className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg">
+                                <Button type="submit" form="ai-generator-form" disabled={isGenerating || !aiTopic} className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
                                     {isGenerating ? 'Création en cours...' : 'Générer le cours complet'}
                                 </Button>
                             </CardFooter>

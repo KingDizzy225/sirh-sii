@@ -105,14 +105,14 @@ export function ClimateSurveys() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
                 <div>
                     <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                        <BarChart className="text-indigo-600" /> Studio Baromètre Social & eNPS
+                        <BarChart className="text-blue-600" /> Studio Baromètre Social & eNPS
                     </h1>
                     <p className="text-slate-500 text-sm mt-1">
                         Mesure anonyme du bien-être, de l'engagement des collaborateurs et analyse prédictive par IA.
                     </p>
                 </div>
 
-                <Button onClick={() => setIsCreateModalOpen(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md gap-2">
+                <Button onClick={() => setIsCreateModalOpen(true)} className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md gap-2">
                     <Plus size={16} /> Lancer un Baromètre
                 </Button>
             </div>
@@ -127,13 +127,13 @@ export function ClimateSurveys() {
             {/* Top eNPS Gauge & Active Survey Card */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 {/* eNPS Gauge Banner */}
-                <Card className="lg:col-span-5 border border-slate-200 shadow-md bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-900 text-white overflow-hidden flex flex-col justify-between">
+                <Card className="lg:col-span-5 border border-slate-200 shadow-md bg-gradient-to-br from-blue-900 via-slate-900 to-sky-900 text-white overflow-hidden flex flex-col justify-between">
                     <CardContent className="p-8 space-y-6">
                         <div className="flex justify-between items-center">
-                            <span className="text-xs font-bold uppercase tracking-wider text-indigo-300 bg-white/10 px-3 py-1 rounded-full border border-white/10">
+                            <span className="text-xs font-bold uppercase tracking-wider text-blue-300 bg-white/10 px-3 py-1 rounded-full border border-white/10">
                                 Score eNPS Global
                             </span>
-                            <span className="text-xs text-indigo-200">Plage : -100 à +100</span>
+                            <span className="text-xs text-blue-200">Plage : -100 à +100</span>
                         </div>
 
                         <div className="text-center py-4">
@@ -184,7 +184,7 @@ export function ClimateSurveys() {
                                             onClick={() => setScore(val)}
                                             className={`w-10 h-10 rounded-xl text-sm font-bold transition-all ${
                                                 score === val
-                                                    ? 'bg-indigo-600 text-white shadow-lg scale-110'
+                                                    ? 'bg-blue-600 text-white shadow-lg scale-110'
                                                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                                             }`}
                                         >
@@ -203,11 +203,11 @@ export function ClimateSurveys() {
                                     value={feedback}
                                     onChange={e => setFeedback(e.target.value)}
                                     placeholder="Ex: J'apprécie la politique RH et l'ambiance au sein de l'équipe..."
-                                    className="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                                    className="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
                                 />
                             </div>
 
-                            <Button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md">
+                            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md">
                                 <Send size={16} className="mr-2" /> Valider mon avis anonyme
                             </Button>
                         </form>
@@ -216,18 +216,18 @@ export function ClimateSurveys() {
             </div>
 
             {/* AI Sentiment Analysis Card */}
-            <Card className="border border-indigo-200 shadow-lg bg-gradient-to-r from-indigo-50 via-purple-50 to-white">
-                <CardHeader className="p-6 border-b border-indigo-100 flex flex-row items-center justify-between">
+            <Card className="border border-blue-200 shadow-lg bg-gradient-to-r from-blue-50 via-sky-50 to-white">
+                <CardHeader className="p-6 border-b border-blue-100 flex flex-row items-center justify-between">
                     <div>
-                        <CardTitle className="text-lg font-bold text-indigo-950 flex items-center gap-2">
-                            <BrainCircuit className="text-indigo-600" /> Synthèse & recommandations par Claude
+                        <CardTitle className="text-lg font-bold text-blue-950 flex items-center gap-2">
+                            <BrainCircuit className="text-blue-600" /> Synthèse & recommandations par Claude
                         </CardTitle>
-                        <CardDescription className="text-indigo-700 text-xs">
+                        <CardDescription className="text-blue-700 text-xs">
                             Analyse automatique des sentiments exprimés par les collaborateurs.
                         </CardDescription>
                     </div>
 
-                    <Button onClick={handleAiAnalysis} disabled={loadingAi} className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs gap-2">
+                    <Button onClick={handleAiAnalysis} disabled={loadingAi} className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs gap-2">
                         <Sparkles size={14} /> {loadingAi ? 'Analyse en cours...' : 'Analyser les commentaires IA'}
                     </Button>
                 </CardHeader>
@@ -235,17 +235,17 @@ export function ClimateSurveys() {
                 <CardContent className="p-6">
                     {aiAnalysis ? (
                         <div className="space-y-4">
-                            <div className="p-4 bg-white rounded-xl border border-indigo-100 shadow-sm">
-                                <p className="text-xs font-bold uppercase text-indigo-500 tracking-wider">Synthèse globale IA</p>
+                            <div className="p-4 bg-white rounded-xl border border-blue-100 shadow-sm">
+                                <p className="text-xs font-bold uppercase text-blue-500 tracking-wider">Synthèse globale IA</p>
                                 <p className="text-sm font-semibold text-slate-800 mt-1">{aiAnalysis.summary}</p>
                             </div>
 
                             <div>
-                                <p className="text-xs font-bold uppercase text-indigo-500 tracking-wider mb-2">Initiatives RH Recommandées</p>
+                                <p className="text-xs font-bold uppercase text-blue-500 tracking-wider mb-2">Initiatives RH Recommandées</p>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                     {aiAnalysis.initiatives?.map((item, idx) => (
-                                        <div key={idx} className="p-4 bg-white rounded-xl border border-indigo-100 shadow-sm flex items-start gap-3">
-                                            <div className="w-6 h-6 rounded-full bg-indigo-100 text-indigo-600 font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                                        <div key={idx} className="p-4 bg-white rounded-xl border border-blue-100 shadow-sm flex items-start gap-3">
+                                            <div className="w-6 h-6 rounded-full bg-blue-100 text-blue-600 font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
                                                 {idx + 1}
                                             </div>
                                             <p className="text-xs font-medium text-slate-700">{item}</p>
@@ -268,7 +268,7 @@ export function ClimateSurveys() {
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
                             className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
-                            <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 text-white flex justify-between items-center">
+                            <div className="bg-gradient-to-r from-blue-600 to-sky-600 p-6 text-white flex justify-between items-center">
                                 <h3 className="text-lg font-bold">Lancer un nouveau Baromètre Social</h3>
                                 <button onClick={() => setIsCreateModalOpen(false)} className="text-white/80 hover:text-white"><X size={20} /></button>
                             </div>
@@ -288,7 +288,7 @@ export function ClimateSurveys() {
 
                                 <div className="flex justify-end gap-3 pt-2">
                                     <Button type="button" variant="outline" onClick={() => setIsCreateModalOpen(false)}>Annuler</Button>
-                                    <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Lancer le Sondage</Button>
+                                    <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-bold">Lancer le Sondage</Button>
                                 </div>
                             </form>
                         </motion.div>

@@ -432,7 +432,7 @@ export function Timesheet() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
                 <div>
                     <h2 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-                        <Clock className="text-indigo-600 h-9 w-9" />
+                        <Clock className="text-blue-600 h-9 w-9" />
                         Temps, Absences & Requêtes
                     </h2>
                     <p className="text-slate-500 mt-1 font-medium">Portail unique de pilotage du temps de travail, suivi des absences et validation des demandes.</p>
@@ -461,7 +461,7 @@ export function Timesheet() {
                                     : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/50"
                             )}
                         >
-                            <Icon size={18} className={isActive ? "text-indigo-400" : "text-slate-400"} />
+                            <Icon size={18} className={isActive ? "text-blue-400" : "text-slate-400"} />
                             {tab.label}
                         </button>
                     );
@@ -494,7 +494,7 @@ export function Timesheet() {
                                     </Badge>
                                 </div>
                                 {timesheetStatus === 'DRAFT' && (
-                                    <Button onClick={handleTimesheetSubmit} className="bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 shadow-sm rounded-lg text-xs font-bold py-2">
+                                    <Button onClick={handleTimesheetSubmit} className="bg-blue-600 hover:bg-blue-700 text-white gap-1.5 shadow-sm rounded-lg text-xs font-bold py-2">
                                         <Save size={14} /> Transmettre
                                     </Button>
                                 )}
@@ -532,7 +532,7 @@ export function Timesheet() {
                                                         <select
                                                             value={row.projectId}
                                                             onChange={(e) => updateTimesheetRow(row.id, 'projectId', e.target.value)}
-                                                            className="w-full h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs focus:ring-1 focus:ring-indigo-500 outline-none disabled:bg-slate-50"
+                                                            className="w-full h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs focus:ring-1 focus:ring-blue-500 outline-none disabled:bg-slate-50"
                                                             disabled={isFrozen}
                                                         >
                                                             <option value="" disabled>-- Projet --</option>
@@ -547,7 +547,7 @@ export function Timesheet() {
                                                             checked={row.isNightShift}
                                                             onChange={(e) => updateTimesheetRow(row.id, 'isNightShift', e.target.checked)}
                                                             disabled={isFrozen}
-                                                            className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                                                            className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 w-4 h-4 cursor-pointer"
                                                         />
                                                     </td>
                                                     {['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((dayKey, idx) => (
@@ -559,9 +559,9 @@ export function Timesheet() {
                                                                 onChange={(e) => updateTimesheetRow(row.id, dayKey, e.target.value)}
                                                                 disabled={isFrozen}
                                                                 className={cn(
-                                                                    "w-full h-9 text-center rounded-lg border border-slate-200 bg-white focus:ring-1 focus:ring-indigo-500 outline-none transition-all font-bold",
+                                                                    "w-full h-9 text-center rounded-lg border border-slate-200 bg-white focus:ring-1 focus:ring-blue-500 outline-none transition-all font-bold",
                                                                     row[dayKey] > 0 
-                                                                        ? (row.isNightShift ? 'text-indigo-700 bg-indigo-50 border-indigo-200' : 'text-blue-700 bg-blue-50 border-blue-200') 
+                                                                        ? (row.isNightShift ? 'text-blue-700 bg-blue-50 border-blue-200' : 'text-blue-700 bg-blue-50 border-blue-200') 
                                                                         : ''
                                                                 )}
                                                                 placeholder="0"
@@ -584,7 +584,7 @@ export function Timesheet() {
                                         <tfoot>
                                             <tr>
                                                 <td colSpan="11" className="px-5 py-3.5 bg-slate-50/50 border-t border-slate-200">
-                                                    <Button variant="outline" onClick={addTimesheetRow} className="text-indigo-600 border-indigo-200 hover:bg-indigo-50 h-8 text-[11px] font-bold gap-1.5 shadow-sm rounded-lg">
+                                                    <Button variant="outline" onClick={addTimesheetRow} className="text-blue-600 border-blue-200 hover:bg-blue-50 h-8 text-[11px] font-bold gap-1.5 shadow-sm rounded-lg">
                                                         <Plus size={14} /> Ajouter une imputation
                                                     </Button>
                                                 </td>
@@ -610,7 +610,7 @@ export function Timesheet() {
                                         <div className="text-[10px] font-bold uppercase mb-1">Heures Sup</div>
                                         <div className="text-xl font-black">{timesheetTotals.overtime}h</div>
                                     </div>
-                                    <div className={cn("p-3 rounded-xl border text-center flex flex-col justify-center", timesheetTotals.night > 0 ? "bg-indigo-50 border-indigo-100 text-indigo-700" : "bg-slate-50 border-slate-100 text-slate-800")}>
+                                    <div className={cn("p-3 rounded-xl border text-center flex flex-col justify-center", timesheetTotals.night > 0 ? "bg-blue-50 border-blue-100 text-blue-700" : "bg-slate-50 border-slate-100 text-slate-800")}>
                                         <div className="text-[10px] font-bold uppercase mb-1">Nuit</div>
                                         <div className="text-xl font-black">{timesheetTotals.night}h</div>
                                     </div>
@@ -623,7 +623,7 @@ export function Timesheet() {
 
                             <Card className={cn(
                                 "border-0 p-6 flex flex-col items-center justify-center text-center shadow-sm rounded-2xl text-white",
-                                timesheetTotals.grandTotal > 0 ? "bg-gradient-to-br from-indigo-600 to-indigo-800 shadow-md" : "bg-slate-100 text-slate-400"
+                                timesheetTotals.grandTotal > 0 ? "bg-gradient-to-br from-blue-600 to-blue-800 shadow-md" : "bg-slate-100 text-slate-400"
                             )}>
                                 <div className="text-[10px] font-bold uppercase tracking-wider opacity-85 mb-1.5">Cumul Hebdomadaire</div>
                                 <div className="text-5xl font-black tracking-tight">{timesheetTotals.grandTotal}h</div>
@@ -770,12 +770,12 @@ export function Timesheet() {
                                                     </td>
                                                     <td className="p-4 text-right">
                                                         {abs.justificatifPath ? (
-                                                            <a href={`${API_URL}${abs.justificatifPath}`} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline font-bold flex items-center justify-end gap-1">
+                                                            <a href={`${API_URL}${abs.justificatifPath}`} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline font-bold flex items-center justify-end gap-1">
                                                                 <FileText size={14} /> Voir
                                                             </a>
                                                         ) : (
                                                             abs.status === 'Non justifié' || abs.status === 'En attente de validation' ? (
-                                                                <label className="cursor-pointer flex items-center justify-end gap-1 text-indigo-600 hover:text-indigo-700 font-bold">
+                                                                <label className="cursor-pointer flex items-center justify-end gap-1 text-blue-600 hover:text-blue-700 font-bold">
                                                                     <input
                                                                         type="file"
                                                                         className="hidden"
@@ -783,7 +783,7 @@ export function Timesheet() {
                                                                         onChange={e => handleUploadJustificatif(abs.id, e.target.files[0])}
                                                                     />
                                                                     {absenceUploadingId === abs.id ? (
-                                                                        <span className="animate-spin border-2 border-indigo-600 border-t-transparent rounded-full w-4 h-4" />
+                                                                        <span className="animate-spin border-2 border-blue-600 border-t-transparent rounded-full w-4 h-4" />
                                                                     ) : (
                                                                         <><Upload size={14} /> Téléverser</>
                                                                     )}
@@ -841,7 +841,7 @@ export function Timesheet() {
                                                         <td className="p-4 text-slate-500 font-semibold">{abs.durationMinutes ? `${abs.durationMinutes} min` : '—'}</td>
                                                         <td className="p-4">
                                                             {abs.justificatifPath ? (
-                                                                <a href={`${API_URL}${abs.justificatifPath}`} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline font-bold flex items-center gap-1">
+                                                                <a href={`${API_URL}${abs.justificatifPath}`} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline font-bold flex items-center gap-1">
                                                                     <FileText size={14} /> Voir
                                                                 </a>
                                                             ) : <span className="text-slate-400">Non fourni</span>}
@@ -914,7 +914,7 @@ export function Timesheet() {
                                             className={cn(
                                                 "p-4 rounded-xl border cursor-pointer transition-all bg-white",
                                                 activeTicket?.id === t.id 
-                                                    ? "border-indigo-500 shadow-sm ring-2 ring-indigo-50" 
+                                                    ? "border-blue-500 shadow-sm ring-2 ring-blue-50" 
                                                     : "border-slate-200 hover:bg-slate-50"
                                             )}
                                         >
@@ -924,7 +924,7 @@ export function Timesheet() {
                                             </div>
                                             <h4 className="font-bold text-slate-800 text-xs line-clamp-1">{t.title}</h4>
                                             <p className="text-[10px] text-slate-400 font-semibold mt-1 line-clamp-2">{t.description}</p>
-                                            <div className="flex items-center gap-1.5 mt-3 text-[9px] text-indigo-600 font-bold uppercase tracking-wider">
+                                            <div className="flex items-center gap-1.5 mt-3 text-[9px] text-blue-600 font-bold uppercase tracking-wider">
                                                 {t.status} <ArrowRight size={10} />
                                             </div>
                                         </div>
@@ -955,7 +955,7 @@ export function Timesheet() {
                                                         className={cn(
                                                             "max-w-[75%] p-3 rounded-2xl text-xs shadow-sm", 
                                                             m.sender.includes('RH') || m.sender.includes('Service')
-                                                                ? "ml-auto bg-indigo-600 text-white" 
+                                                                ? "ml-auto bg-blue-600 text-white" 
                                                                 : "mr-auto bg-white border border-slate-100 text-slate-800"
                                                         )}
                                                     >
@@ -972,7 +972,7 @@ export function Timesheet() {
                                                         placeholder="Saisir votre réponse..." 
                                                         className="text-xs bg-slate-50 border-slate-200"
                                                     />
-                                                    <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg px-4">
+                                                    <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4">
                                                         <Send size={14} />
                                                     </Button>
                                                 </form>
@@ -993,10 +993,10 @@ export function Timesheet() {
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {leaves.map(l => (
                                     <Card key={l.id} className="overflow-hidden border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
-                                        <div className="bg-indigo-500 h-1" />
+                                        <div className="bg-blue-500 h-1" />
                                         <CardHeader className="p-4 pb-2">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-sm">
+                                                <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-sm">
                                                     {l.employee?.firstName?.[0]}{l.employee?.lastName?.[0]}
                                                 </div>
                                                 <div>
@@ -1013,7 +1013,7 @@ export function Timesheet() {
                                                 </div>
                                                 <div className="flex justify-between font-semibold">
                                                     <span className="text-slate-400 uppercase text-[9px] font-bold">Durée</span>
-                                                    <span className="text-indigo-600">{l.durationDays} jours</span>
+                                                    <span className="text-blue-600">{l.durationDays} jours</span>
                                                 </div>
                                                 {l.reason && (
                                                     <div className="text-[10px] text-slate-500 italic mt-2 border-t pt-1 border-slate-200">
@@ -1050,9 +1050,9 @@ export function Timesheet() {
                                                 <div>
                                                     <div className="font-bold text-slate-800 text-xs">{a.employee?.firstName} {a.employee?.lastName}</div>
                                                     <div className="text-[10px] text-slate-400 font-bold uppercase mt-0.5">{a.employee?.department}</div>
-                                                    <div className="text-xs font-black text-indigo-600 mt-2">Montant demandé : {a.amount.toLocaleString()} FCFA</div>
+                                                    <div className="text-xs font-black text-blue-600 mt-2">Montant demandé : {a.amount.toLocaleString()} FCFA</div>
                                                 </div>
-                                                <Badge className="bg-indigo-50 text-indigo-700 border border-indigo-100 text-[9px] font-bold uppercase">{a.type}</Badge>
+                                                <Badge className="bg-blue-50 text-blue-700 border border-blue-100 text-[9px] font-bold uppercase">{a.type}</Badge>
                                             </div>
                                             {a.reason && <p className="text-[10px] text-slate-500 bg-slate-50 p-2.5 rounded-lg mb-4 italic">"{a.reason}"</p>}
                                             <div className="flex gap-2">
@@ -1081,7 +1081,7 @@ export function Timesheet() {
                                                     <div className="text-xs text-slate-500 font-semibold mt-1">{e.title}</div>
                                                 </div>
                                                 <div className="text-right">
-                                                    <div className="font-black text-indigo-600 text-xs">{e.amount.toLocaleString()} FCFA</div>
+                                                    <div className="font-black text-blue-600 text-xs">{e.amount.toLocaleString()} FCFA</div>
                                                     <Badge className="bg-teal-50 text-teal-700 border border-teal-100 text-[9px] font-bold uppercase mt-1">{e.category}</Badge>
                                                 </div>
                                             </div>
@@ -1115,7 +1115,7 @@ export function Timesheet() {
                                 <input
                                     type="text"
                                     placeholder="Rechercher un collaborateur..."
-                                    className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 w-56 text-xs font-bold"
+                                    className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 w-56 text-xs font-bold"
                                     value={qrSearch}
                                     onChange={(e) => setQrSearch(e.target.value)}
                                 />
@@ -1125,10 +1125,10 @@ export function Timesheet() {
                         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                             {filteredQREmployees.map(emp => (
                                 <Card key={emp.id} className="border-none shadow-sm hover:shadow-md transition-all bg-white group overflow-hidden flex flex-col justify-between">
-                                    <div className="h-1 bg-indigo-500" />
+                                    <div className="h-1 bg-blue-500" />
                                     <CardContent className="p-5 flex flex-col items-center flex-1 justify-between min-h-[220px]">
                                         <div className="flex flex-col items-center">
-                                            <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-black text-sm mb-3">
+                                            <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-black text-sm mb-3">
                                                 {emp.firstName[0]}{emp.lastName[0]}
                                             </div>
                                             <h3 className="font-bold text-slate-800 text-xs text-center">{emp.firstName} {emp.lastName}</h3>
@@ -1142,7 +1142,7 @@ export function Timesheet() {
                                                     <Button 
                                                         variant="outline" 
                                                         size="sm" 
-                                                        className="w-full gap-1.5 hover:bg-indigo-50 text-[10px] font-bold h-8 rounded-lg"
+                                                        className="w-full gap-1.5 hover:bg-blue-50 text-[10px] font-bold h-8 rounded-lg"
                                                         onClick={() => downloadQR(qrCodes[emp.id], `${emp.firstName} ${emp.lastName}`)}
                                                     >
                                                         <Download size={13} /> Télécharger
@@ -1181,7 +1181,7 @@ export function Timesheet() {
                             exit={{ opacity: 0, scale: 0.95 }}
                             className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-100"
                         >
-                            <div className="px-6 py-4 border-b bg-gradient-to-r from-slate-900 to-indigo-950 flex justify-between items-center">
+                            <div className="px-6 py-4 border-b bg-gradient-to-r from-slate-900 to-blue-950 flex justify-between items-center">
                                 <h3 className="text-sm font-bold uppercase tracking-wider text-white">Déclarer un incident d'absence</h3>
                                 <button onClick={() => setIsAbsenceModalOpen(false)} className="text-white hover:text-slate-200 bg-transparent border-0 cursor-pointer"><X size={16} /></button>
                             </div>
@@ -1189,7 +1189,7 @@ export function Timesheet() {
                                 <div className="space-y-1">
                                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Employé *</label>
                                     <select
-                                        className="w-full border border-slate-200 rounded-lg p-2.5 text-xs font-bold bg-white outline-none focus:ring-1 focus:ring-indigo-500"
+                                        className="w-full border border-slate-200 rounded-lg p-2.5 text-xs font-bold bg-white outline-none focus:ring-1 focus:ring-blue-500"
                                         value={absenceForm.employeeId}
                                         onChange={e => setAbsenceForm(f => ({ ...f, employeeId: e.target.value }))}
                                         required

@@ -261,7 +261,7 @@ export function CapaciteChargeAgences() {
                                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wide">
                                     3. Renfort Conseillers Déployés
                                 </label>
-                                <span className="text-sm font-extrabold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md">
+                                <span className="text-sm font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">
                                     +{renfortEtp} ETP
                                 </span>
                             </div>
@@ -272,7 +272,7 @@ export function CapaciteChargeAgences() {
                                 step="1"
                                 value={renfortEtp}
                                 onChange={(e) => setRenfortEtp(parseInt(e.target.value))}
-                                className="w-full accent-indigo-600 cursor-pointer"
+                                className="w-full accent-blue-600 cursor-pointer"
                             />
                             <div className="flex justify-between text-[11px] text-slate-400 font-medium">
                                 <span>0 renfort</span>

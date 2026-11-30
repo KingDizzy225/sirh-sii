@@ -99,7 +99,7 @@ export function Feedback360() {
                         exit={{ opacity: 0, y: -20 }}
                         className="fixed top-20 right-8 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2"
                     >
-                        <Sparkles size={18} className="text-indigo-400" />
+                        <Sparkles size={18} className="text-blue-400" />
                         {notification}
                     </motion.div>
                 )}
@@ -109,7 +109,7 @@ export function Feedback360() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
-                        <Users className="text-indigo-600 h-8 w-8" />
+                        <Users className="text-blue-600 h-8 w-8" />
                         Évaluation Feedback 360° &amp; Avis des Pairs
                     </h2>
                     <p className="text-slate-500 text-sm mt-1">
@@ -119,7 +119,7 @@ export function Feedback360() {
                 <div className="flex gap-2">
                     <Button 
                         onClick={() => setIsSubmitModalOpen(true)}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold gap-2 shadow-md shadow-indigo-100"
+                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold gap-2 shadow-md shadow-blue-100"
                     >
                         <Plus size={16} /> Donner mon Avis 360°
                     </Button>
@@ -128,9 +128,9 @@ export function Feedback360() {
 
             {/* Carte Profil Démo Collaborateur */}
             <Card className="border-slate-200/80 shadow-sm bg-white overflow-hidden">
-                <div className="bg-gradient-to-r from-slate-900 to-indigo-950 p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="bg-gradient-to-r from-slate-900 to-blue-950 p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div className="flex items-center gap-4">
-                        <div className="h-16 w-16 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl font-black shadow-lg">
+                        <div className="h-16 w-16 rounded-full bg-gradient-to-tr from-blue-500 to-sky-600 flex items-center justify-center text-white text-2xl font-black shadow-lg">
                             JK
                         </div>
                         <div>
@@ -140,7 +140,7 @@ export function Feedback360() {
                                     Campagne Q3 2026
                                 </Badge>
                             </div>
-                            <div className="text-xs text-indigo-300 font-semibold mt-1">
+                            <div className="text-xs text-blue-300 font-semibold mt-1">
                                 {campaignData.position} • {campaignData.department}
                             </div>
                         </div>
@@ -168,7 +168,7 @@ export function Feedback360() {
                     <Card className="border-slate-200/80 shadow-sm bg-white">
                         <CardHeader className="border-b pb-3">
                             <CardTitle className="text-base font-bold text-slate-900 flex items-center gap-2">
-                                <TrendingUp size={18} className="text-indigo-600" /> Comparaison Croisée des Perceptions
+                                <TrendingUp size={18} className="text-blue-600" /> Comparaison Croisée des Perceptions
                             </CardTitle>
                             <CardDescription>Auto-évaluation (Violet) vs Moyenne des Pairs (Émeraude) vs Manager (Ambre)</CardDescription>
                         </CardHeader>
@@ -181,7 +181,7 @@ export function Feedback360() {
                                         <PolarAngleAxis dataKey="subject" tick={{ fill: '#475569', fontSize: 10, fontWeight: 700 }} />
                                         <PolarRadiusAxis angle={30} domain={[0, 5]} tick={{ fill: '#94a3b8', fontSize: 9 }} tickCount={6} />
                                         
-                                        <Radar name="Auto-évaluation Julie" dataKey="auto" stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.2} />
+                                        <Radar name="Auto-évaluation Julie" dataKey="auto" stroke="#0284C7" fill="#0284C7" fillOpacity={0.2} />
                                         <Radar name="Avis des Pairs (Collègues)" dataKey="pairs" stroke="#10b981" fill="#10b981" fillOpacity={0.3} />
                                         <Radar name="Avis Manager (N+1)" dataKey="manager" stroke="#f59e0b" fill="#f59e0b" fillOpacity={0.15} />
 
@@ -205,7 +205,7 @@ export function Feedback360() {
                         <CardHeader className="border-b pb-4">
                             <CardTitle className="text-base font-bold text-slate-900 flex items-center justify-between">
                                 <span>Retours Qualitatifs &amp; Verbatims</span>
-                                <Badge className="bg-indigo-50 text-indigo-700 font-bold border-indigo-200">
+                                <Badge className="bg-blue-50 text-blue-700 font-bold border-blue-200">
                                     {campaignData.verbatims.length} avis récents
                                 </Badge>
                             </CardTitle>
@@ -252,7 +252,7 @@ export function Feedback360() {
                     <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4">
                         <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                             <h3 className="text-base font-extrabold text-slate-800 flex items-center gap-2">
-                                <Star size={18} className="text-indigo-600" /> Rédiger un feedback 360°
+                                <Star size={18} className="text-blue-600" /> Rédiger un feedback 360°
                             </h3>
                             <button onClick={() => setIsSubmitModalOpen(false)} className="text-slate-400 hover:text-slate-600">
                                 <X size={20} />
@@ -277,7 +277,7 @@ export function Feedback360() {
                                     rows={3}
                                     required
                                     placeholder="Ce que vous appréciez particulièrement dans son travail, son attitude..."
-                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
+                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                                 />
                             </div>
 
@@ -289,13 +289,13 @@ export function Feedback360() {
                                     rows={2}
                                     required
                                     placeholder="Une suggestion bienveillante pour l'aider à grandir dans ses missions..."
-                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
+                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                                 />
                             </div>
 
                             <div className="pt-3 border-t border-slate-100 flex justify-end gap-2">
                                 <Button type="button" variant="outline" onClick={() => setIsSubmitModalOpen(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 text-white font-bold">Transmettre le Feedback</Button>
+                                <Button type="submit" className="bg-blue-600 text-white font-bold">Transmettre le Feedback</Button>
                             </div>
                         </form>
                     </div>

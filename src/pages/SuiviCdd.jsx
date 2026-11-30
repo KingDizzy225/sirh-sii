@@ -87,7 +87,7 @@ export function SuiviCdd() {
         <div className="flex-1 space-y-6 p-8 pt-6 bg-slate-50 min-h-screen">
             <div>
                 <h2 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-                    <FileClock className="text-indigo-600 h-8 w-8" /> Suivi des CDD
+                    <FileClock className="text-blue-600 h-8 w-8" /> Suivi des CDD
                 </h2>
                 <p className="text-slate-500 mt-1 font-medium max-w-3xl">
                     Durée cumulée, renouvellements et plafond de {donnees?.regles?.dureeMaxMois ?? 24} mois

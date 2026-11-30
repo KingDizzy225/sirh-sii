@@ -91,7 +91,7 @@ export function KiosqueAttestations() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Attestations Émises (Mois)
             </span>
-            <div className="p-2 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-lg">
+            <div className="p-2 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-lg">
               <FileText className="w-5 h-5" />
             </div>
           </div>
@@ -104,11 +104,11 @@ export function KiosqueAttestations() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Modèles Normalisés
             </span>
-            <div className="p-2 bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-lg">
+            <div className="p-2 bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 rounded-lg">
               <Sparkles className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-purple-600 dark:text-purple-400 mt-2">4</p>
+          <p className="text-3xl font-extrabold text-sky-600 dark:text-sky-400 mt-2">4</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Travail, Visa, Banque, Quittance</p>
         </div>
 

@@ -105,14 +105,14 @@ export function EntraideMateriel() {
                     </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-purple-50 to-white border-purple-200">
+                <Card className="bg-gradient-to-br from-sky-50 to-white border-sky-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-purple-100 text-purple-600 rounded-xl">
+                        <div className="p-3 bg-sky-100 text-sky-600 rounded-xl">
                             <Bike className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Flotte de Coursiers Partenaires</p>
-                            <p className="text-sm font-bold text-purple-700">Yango Business & SII Moto</p>
+                            <p className="text-sm font-bold text-sky-700">Yango Business & SII Moto</p>
                         </div>
                     </CardContent>
                 </Card>

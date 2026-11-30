@@ -66,12 +66,12 @@ export function PayslipViewer() {
                         <ArrowLeft size={16} className="mr-2" /> Retour
                     </Button>
                     <div className="flex gap-3">
-                        <Button variant="outline" onClick={handleDownload} className="text-indigo-600 border-indigo-200 hover:bg-indigo-50">
+                        <Button variant="outline" onClick={handleDownload} className="text-blue-600 border-blue-200 hover:bg-blue-50">
                             <Download size={16} className="mr-2" />
                             Télécharger PDF
                         </Button>
                         {!payslip.signature && !isSigning && (
-                            <Button onClick={() => setIsSigning(true)} className="bg-indigo-600 text-white hover:bg-indigo-700">
+                            <Button onClick={() => setIsSigning(true)} className="bg-blue-600 text-white hover:bg-blue-700">
                                 <PenTool size={16} className="mr-2" />
                                 Signer le document
                             </Button>
@@ -87,10 +87,10 @@ export function PayslipViewer() {
 
                 {/* Zone de Signature Dynamique */}
                 {isSigning && (
-                    <Card className="border-indigo-200 shadow-md ring-1 ring-indigo-50 animate-in fade-in slide-in-from-top-4">
-                        <CardHeader className="bg-indigo-50/50 border-b border-indigo-100">
-                            <CardTitle className="text-indigo-900 flex items-center gap-2">
-                                <PenTool size={18} className="text-indigo-600" />
+                    <Card className="border-blue-200 shadow-md ring-1 ring-blue-50 animate-in fade-in slide-in-from-top-4">
+                        <CardHeader className="bg-blue-50/50 border-b border-blue-100">
+                            <CardTitle className="text-blue-900 flex items-center gap-2">
+                                <PenTool size={18} className="text-blue-600" />
                                 Signature Électronique
                             </CardTitle>
                         </CardHeader>
@@ -107,8 +107,8 @@ export function PayslipViewer() {
                 <Card className="border-slate-200 shadow-sm">
                     <CardContent className="p-12 space-y-8 bg-white text-slate-800">
                         <div className="text-center space-y-2 border-b border-slate-200 pb-8">
-                            <div className="inline-flex p-3 bg-indigo-50 rounded-full mb-2">
-                                <FileText size={32} className="text-indigo-600" />
+                            <div className="inline-flex p-3 bg-blue-50 rounded-full mb-2">
+                                <FileText size={32} className="text-blue-600" />
                             </div>
                             <h1 className="text-2xl font-bold tracking-tight">BULLETIN DE PAIE</h1>
                             <p className="text-slate-500 uppercase tracking-widest text-sm">

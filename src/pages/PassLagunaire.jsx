@@ -118,14 +118,14 @@ export function PassLagunaire() {
                     </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-indigo-50 to-white border-indigo-200">
+                <Card className="bg-gradient-to-br from-blue-50 to-white border-blue-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-indigo-100 text-indigo-600 rounded-xl">
+                        <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
                             <Waves className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Budget Subventionné</p>
-                            <p className="text-2xl font-bold text-indigo-700">12 600 FCFA / mois</p>
+                            <p className="text-2xl font-bold text-blue-700">12 600 FCFA / mois</p>
                         </div>
                     </CardContent>
                 </Card>

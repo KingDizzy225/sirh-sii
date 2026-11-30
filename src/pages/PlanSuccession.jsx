@@ -114,7 +114,7 @@ export function PlanSuccession() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-indigo-600 text-white rounded-lg shadow-sm">
+            <div className="p-2 bg-blue-600 text-white rounded-lg shadow-sm">
               <Award className="w-6 h-6" />
             </div>
             <div>
@@ -137,7 +137,7 @@ export function PlanSuccession() {
           </button>
           <button 
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition shadow-sm"
           >
             <Plus className="w-4 h-4" />
             Ajouter un Successeur
@@ -152,7 +152,7 @@ export function PlanSuccession() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Postes Clés Recensés
             </span>
-            <div className="p-2 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-lg">
+            <div className="p-2 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-lg">
               <Briefcase className="w-5 h-5" />
             </div>
           </div>
@@ -193,7 +193,7 @@ export function PlanSuccession() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Talents Vivier de Relève
             </span>
-            <div className="p-2 bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-lg">
+            <div className="p-2 bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 rounded-lg">
               <Users className="w-5 h-5" />
             </div>
           </div>
@@ -211,7 +211,7 @@ export function PlanSuccession() {
             placeholder="Rechercher un poste, titulaire ou département..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-900 dark:text-white placeholder-slate-400"
+            className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white placeholder-slate-400"
           />
         </div>
 
@@ -219,7 +219,7 @@ export function PlanSuccession() {
           <select 
             value={departmentFilter}
             onChange={(e) => setDepartmentFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="TOUS">Tous les Départements</option>
             <option value="Réseau Agences">Réseau Agences</option>
@@ -232,7 +232,7 @@ export function PlanSuccession() {
           <select 
             value={riskFilter}
             onChange={(e) => setRiskFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="TOUS">Tous les Niveaux de Couverture</option>
             <option value="SANS_RELEVE">⚠️ Postes Sans Relève (0%)</option>
@@ -303,7 +303,7 @@ export function PlanSuccession() {
 
               {/* Contexte & Alerte risque */}
               <div className="px-5 py-2.5 bg-slate-50/60 dark:bg-slate-900/40 border-b border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
-                <AlertCircle className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                <AlertCircle className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                 <span><strong className="text-slate-700 dark:text-slate-300">Analyse de vulnérabilité :</strong> {poste.motifRisque}</span>
               </div>
 
@@ -311,7 +311,7 @@ export function PlanSuccession() {
               <div className="p-5">
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                    <UserCheck className="w-4 h-4 text-indigo-500" />
+                    <UserCheck className="w-4 h-4 text-blue-500" />
                     Successeurs Identifiés ({poste.successeurs.length})
                   </h4>
                   <button 
@@ -319,7 +319,7 @@ export function PlanSuccession() {
                       setNewSuccessor(prev => ({ ...prev, posteId: poste.id }));
                       setShowAddModal(true);
                     }}
-                    className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-medium inline-flex items-center gap-1"
+                    className="text-xs text-blue-600 dark:text-blue-400 hover:underline font-medium inline-flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" /> Proposer un successeur pour ce poste
                   </button>
@@ -342,7 +342,7 @@ export function PlanSuccession() {
                     {poste.successeurs.map((succ) => (
                       <div 
                         key={succ.id}
-                        className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 hover:border-indigo-300 dark:hover:border-indigo-700 transition"
+                        className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 hover:border-blue-300 dark:hover:border-blue-700 transition"
                       >
                         <div className="flex items-start justify-between gap-2 mb-2">
                           <div>
@@ -358,12 +358,12 @@ export function PlanSuccession() {
                         <div className="mt-3">
                           <div className="flex items-center justify-between text-xs mb-1">
                             <span className="text-slate-500 dark:text-slate-400">Indice d'adéquation :</span>
-                            <span className="font-bold text-indigo-600 dark:text-indigo-400">{succ.adequation}%</span>
+                            <span className="font-bold text-blue-600 dark:text-blue-400">{succ.adequation}%</span>
                           </div>
                           <div className="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                             <div 
                               className={`h-1.5 rounded-full ${
-                                succ.adequation >= 90 ? 'bg-emerald-500' : succ.adequation >= 75 ? 'bg-indigo-500' : 'bg-amber-500'
+                                succ.adequation >= 90 ? 'bg-emerald-500' : succ.adequation >= 75 ? 'bg-blue-500' : 'bg-amber-500'
                               }`} 
                               style={{ width: `${succ.adequation}%` }}
                             />
@@ -394,7 +394,7 @@ export function PlanSuccession() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Plus className="w-5 h-5 text-indigo-600" />
+                <Plus className="w-5 h-5 text-blue-600" />
                 Rattacher un Successeur à un Poste Clé
               </h3>
               <button 
@@ -516,7 +516,7 @@ export function PlanSuccession() {
                 </button>
                 <button 
                   type="submit"
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium shadow-sm"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium shadow-sm"
                 >
                   Enregistrer dans le Vivier
                 </button>
@@ -532,7 +532,7 @@ export function PlanSuccession() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden p-6 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <FileSpreadsheet className="w-5 h-5 text-indigo-600" />
+                <FileSpreadsheet className="w-5 h-5 text-blue-600" />
                 <h3 className="font-bold text-slate-900 dark:text-white">
                   Synthèse de Continuité Opérationnelle - CODIR
                 </h3>
@@ -557,7 +557,7 @@ export function PlanSuccession() {
                 <li className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold">
                   <ShieldAlert className="w-4 h-4 shrink-0" /> Attention critique sur le poste de CTO / Architecte SI : absence totale de doublure interne prête.
                 </li>
-                <li className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-medium">
+                <li className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-medium">
                   <Sparkles className="w-4 h-4 shrink-0" /> Aucun profil de succession validé pour l'instant.
                 </li>
               </ul>
@@ -566,7 +566,7 @@ export function PlanSuccession() {
             <div className="flex justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
               <button 
                 onClick={() => window.print()}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium shadow-sm inline-flex items-center gap-2"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium shadow-sm inline-flex items-center gap-2"
               >
                 Imprimer le Rapport Officiel
               </button>

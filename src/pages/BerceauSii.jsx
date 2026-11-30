@@ -53,16 +53,16 @@ export function BerceauSii() {
     return (
         <div className="p-8 space-y-8 bg-slate-50 min-h-screen">
             {/* Header */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 text-white p-8 rounded-3xl shadow-xl">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-emerald-500 via-rose-500 to-sky-500 text-white p-8 rounded-3xl shadow-xl">
                 <div>
                     <div className="flex items-center gap-3">
                         <span className="p-3 rounded-2xl bg-white/20 backdrop-blur-md">
-                            <Baby className="w-8 h-8 text-pink-200 animate-bounce" />
+                            <Baby className="w-8 h-8 text-emerald-200 animate-bounce" />
                         </span>
                         <div>
-                            <span className="text-xs font-black uppercase tracking-widest text-pink-200">Parentalité & Famille SII</span>
+                            <span className="text-xs font-black uppercase tracking-widest text-emerald-200">Parentalité & Famille SII</span>
                             <h1 className="text-3xl font-black tracking-tight">Berceau SII : Coffret Naissance & Maternité</h1>
-                            <p className="text-pink-100 text-sm mt-1">
+                            <p className="text-emerald-100 text-sm mt-1">
                                 Prime Orange Money de bienvenue bébé, kit layette offert et parrainage d'accueil post-maternité
                             </p>
                         </div>
@@ -79,18 +79,18 @@ export function BerceauSii() {
             {/* Dossiers récents */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {dossiers.map((d) => (
-                    <Card key={d.id} className="border-pink-200 bg-linear-to-b from-white to-pink-50/20 shadow-xs">
-                        <CardHeader className="p-6 pb-3 border-b border-pink-100 flex flex-row items-start justify-between">
+                    <Card key={d.id} className="border-emerald-200 bg-linear-to-b from-white to-emerald-50/20 shadow-xs">
+                        <CardHeader className="p-6 pb-3 border-b border-emerald-100 flex flex-row items-start justify-between">
                             <div>
                                 <h3 className="font-bold text-slate-900 text-lg">{d.employeNom}</h3>
                                 <p className="text-xs text-slate-500">{d.matricule} • {d.siteNom}</p>
                             </div>
-                            <Badge className="bg-pink-600 text-white text-xs">{d.dateEvenement}</Badge>
+                            <Badge className="bg-emerald-600 text-white text-xs">{d.dateEvenement}</Badge>
                         </CardHeader>
 
                         <CardContent className="p-6 space-y-4">
-                            <div className="p-3 bg-white rounded-2xl border border-pink-100 space-y-1">
-                                <p className="text-xs font-semibold text-pink-800">🎉 Événement :</p>
+                            <div className="p-3 bg-white rounded-2xl border border-emerald-100 space-y-1">
+                                <p className="text-xs font-semibold text-emerald-800">🎉 Événement :</p>
                                 <p className="font-bold text-slate-900 text-sm">{d.evenement}</p>
                             </div>
 
@@ -102,13 +102,13 @@ export function BerceauSii() {
                                 </div>
                                 <div className="p-3 bg-white rounded-xl border border-slate-100">
                                     <span className="text-slate-500">Kit Layette Bébé SII :</span>
-                                    <p className="font-bold text-purple-700 text-base">🎁 Remis</p>
+                                    <p className="font-bold text-sky-700 text-base">🎁 Remis</p>
                                     <span className="text-[10px] text-slate-500">Aux couleurs SII</span>
                                 </div>
                             </div>
 
                             {d.parrainageMamanNom && (
-                                <div className="p-3 bg-purple-50 border border-purple-200 text-purple-900 rounded-xl text-xs flex items-center justify-between">
+                                <div className="p-3 bg-sky-50 border border-sky-200 text-sky-900 rounded-xl text-xs flex items-center justify-between">
                                     <span>Marraine de retour d'activité :</span>
                                     <span className="font-bold">{d.parrainageMamanNom}</span>
                                 </div>
@@ -154,7 +154,7 @@ export function BerceauSii() {
 
                             <div className="flex justify-end gap-2 pt-2">
                                 <Button type="button" variant="outline" onClick={() => setModalOuverte(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-pink-600 hover:bg-pink-700 text-white font-bold">Valider & Déclencher</Button>
+                                <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Valider & Déclencher</Button>
                             </div>
                         </form>
                     </motion.div>

@@ -114,7 +114,7 @@ export function TeamHealth() {
                                                     onClick={() => handleAnalyzeRisk(emp.id)}
                                                     disabled={isAnalyzing}
                                                     variant="outline"
-                                                    className="bg-white border-indigo-200 text-indigo-600 hover:bg-indigo-50 font-bold"
+                                                    className="bg-white border-blue-200 text-blue-600 hover:bg-blue-50 font-bold"
                                                 >
                                                     {isAnalyzing ? (
                                                         <><RefreshCw size={16} className="mr-2 animate-spin" /> Analyse IA...</>

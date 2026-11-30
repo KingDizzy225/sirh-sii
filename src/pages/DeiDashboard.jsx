@@ -7,7 +7,7 @@ import { api, listeSure } from '../lib/api';
 import { cn } from '@/lib/utils';
 
 const GENRES = {
-    F: { libelle: 'Femmes', classe: 'bg-fuchsia-500' },
+    F: { libelle: 'Femmes', classe: 'bg-emerald-500' },
     M: { libelle: 'Hommes', classe: 'bg-sky-500' },
     INCONNU: { libelle: 'Non renseigné', classe: 'bg-slate-300' }
 };
@@ -96,7 +96,7 @@ export function DeiDashboard() {
             <div className="flex items-start justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
-                        <HeartPulse className="h-8 w-8 text-fuchsia-600" />
+                        <HeartPulse className="h-8 w-8 text-emerald-600" />
                         Diversité, Équité &amp; Inclusion
                     </h2>
                     <p className="text-slate-500 mt-2">

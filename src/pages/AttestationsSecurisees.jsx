@@ -55,23 +55,23 @@ export function AttestationsSecurisees() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <FileCheck className="w-7 h-7 text-indigo-600" />
+                        <FileCheck className="w-7 h-7 text-blue-600" />
                         Générateur d'Attestations Sécurisées & Scellement QR
                     </h1>
                     <p className="text-slate-500 text-sm">
                         Certificats RH infalsifiables avec empreinte cryptographique SHA-256 pour banques ivoiriennes et ambassades
                     </p>
                 </div>
-                <Button onClick={() => setModalOuverte(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-2">
+                <Button onClick={() => setModalOuverte(true)} className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2">
                     <Plus className="w-4 h-4" /> Générer une Attestation Officielle
                 </Button>
             </div>
 
             {/* Statistiques */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="bg-gradient-to-br from-indigo-50 to-white border-indigo-200">
+                <Card className="bg-gradient-to-br from-blue-50 to-white border-blue-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-indigo-100 text-indigo-600 rounded-xl">
+                        <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
                             <Shield className="w-6 h-6" />
                         </div>
                         <div>
@@ -105,14 +105,14 @@ export function AttestationsSecurisees() {
                     </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-purple-50 to-white border-purple-200">
+                <Card className="bg-gradient-to-br from-sky-50 to-white border-sky-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-purple-100 text-purple-600 rounded-xl">
+                        <div className="p-3 bg-sky-100 text-sky-600 rounded-xl">
                             <KeyRound className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Algorithme de Scellement</p>
-                            <p className="text-sm font-bold text-purple-700">SHA-256 / RSA 2048</p>
+                            <p className="text-sm font-bold text-sky-700">SHA-256 / RSA 2048</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -125,10 +125,10 @@ export function AttestationsSecurisees() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {donnees.documents.map((doc) => (
                         <motion.div key={doc.id} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }}>
-                            <Card className="border-slate-200 shadow-sm flex flex-col justify-between h-full bg-white hover:border-indigo-300 transition-all">
+                            <Card className="border-slate-200 shadow-sm flex flex-col justify-between h-full bg-white hover:border-blue-300 transition-all">
                                 <CardHeader className="pb-3 border-b border-slate-100">
                                     <div className="flex items-center justify-between">
-                                        <Badge className="bg-indigo-50 text-indigo-700 border-indigo-200 text-xs font-semibold">
+                                        <Badge className="bg-blue-50 text-blue-700 border-blue-200 text-xs font-semibold">
                                             {doc.typeDocument.replace(/_/g, ' ')}
                                         </Badge>
                                         <span className="text-xs text-slate-400 font-mono">{doc.dateDelivrance}</span>
@@ -156,16 +156,16 @@ export function AttestationsSecurisees() {
                                     {/* Bloc Empreinte QR */}
                                     <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-1">
                                         <p className="text-[10px] uppercase font-bold text-slate-500 flex items-center gap-1">
-                                            <QrCode className="w-3 h-3 text-indigo-600" /> Empreinte Scellée
+                                            <QrCode className="w-3 h-3 text-blue-600" /> Empreinte Scellée
                                         </p>
                                         <p className="font-mono text-[10px] text-slate-500 truncate">{doc.empreinteSHA256}</p>
                                     </div>
 
                                     <div className="pt-2 flex items-center justify-between gap-2">
-                                        <Button size="sm" variant="outline" className="text-xs w-full flex items-center justify-center gap-1.5 border-indigo-200 text-indigo-700 hover:bg-indigo-50">
+                                        <Button size="sm" variant="outline" className="text-xs w-full flex items-center justify-center gap-1.5 border-blue-200 text-blue-700 hover:bg-blue-50">
                                             <Download className="w-3.5 h-3.5" /> Télécharger PDF
                                         </Button>
-                                        <Button size="sm" className="text-xs bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center gap-1">
+                                        <Button size="sm" className="text-xs bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-1">
                                             <ExternalLink className="w-3.5 h-3.5" /> Vérifier
                                         </Button>
                                     </div>
@@ -182,7 +182,7 @@ export function AttestationsSecurisees() {
                     <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4">
                         <div className="flex items-center justify-between border-b pb-3">
                             <h3 className="font-bold text-lg text-slate-900 flex items-center gap-2">
-                                <FileCheck className="w-5 h-5 text-indigo-600" />
+                                <FileCheck className="w-5 h-5 text-blue-600" />
                                 Délivrer une Attestation Sécurisée
                             </h3>
                             <button onClick={() => setModalOuverte(false)} className="text-slate-400 hover:text-slate-600">✕</button>
@@ -222,7 +222,7 @@ export function AttestationsSecurisees() {
                                 <select 
                                     value={formGen.typeDocument} 
                                     onChange={(e) => setFormGen({ ...formGen, typeDocument: e.target.value })}
-                                    className="w-full text-sm p-2 border rounded-md focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full text-sm p-2 border rounded-md focus:ring-2 focus:ring-blue-500"
                                 >
                                     <option value="ATTESTATION_TRAVAIL_PRET">Attestation de Travail pour Prêt Bancaire</option>
                                     <option value="ATTESTATION_NON_REDEVANCE">Attestation de Non-Redevance</option>
@@ -241,7 +241,7 @@ export function AttestationsSecurisees() {
                             </div>
                             <div className="flex justify-end gap-2 pt-2">
                                 <Button type="button" variant="outline" onClick={() => setModalOuverte(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white">Générer & Sceller</Button>
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white">Générer & Sceller</Button>
                             </div>
                         </form>
                     </div>

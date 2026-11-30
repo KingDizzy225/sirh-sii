@@ -83,7 +83,7 @@ export function PrevisionAbsences() {
         <div className="space-y-5 max-w-7xl mx-auto">
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2"><CalendarRange className="w-6 h-6 text-indigo-600" /> Prévision des absences</h1>
+                    <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2"><CalendarRange className="w-6 h-6 text-blue-600" /> Prévision des absences</h1>
                     <p className="text-slate-500 mt-1">Part de l'effectif habituel disponible, agence par agence, sur les semaines à venir.</p>
                 </div>
                 <select value={jours} onChange={(e) => setJours(Number(e.target.value))} className="rounded-lg border px-3 py-2 bg-white text-sm">

@@ -74,7 +74,7 @@ export function DroitAcces() {
     return (
         <div className="space-y-6 max-w-4xl mx-auto">
             <div>
-                <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2"><FileSearch className="w-6 h-6 text-indigo-600" /> Droit d'accès</h1>
+                <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2"><FileSearch className="w-6 h-6 text-blue-600" /> Droit d'accès</h1>
                 <p className="text-slate-500 mt-1">
                     Rassemble tout ce que le système détient sur une personne : dossier, contrat, bulletins, congés,
                     pointages, documents, formations, et la liste de ceux qui ont consulté son dossier.
@@ -111,7 +111,7 @@ export function DroitAcces() {
                     <ul className="divide-y">
                         {visibles.length === 0 && <li className="py-3 text-sm text-slate-500">Aucun salarié ne correspond.</li>}
                         {visibles.map((s) => (
-                            <li key={s.id} className={`py-3 flex flex-wrap items-center justify-between gap-3 ${choisi === s.id ? 'bg-indigo-50/50' : ''}`}>
+                            <li key={s.id} className={`py-3 flex flex-wrap items-center justify-between gap-3 ${choisi === s.id ? 'bg-blue-50/50' : ''}`}>
                                 <div>
                                     <p className="font-medium text-slate-800">{s.firstName} {s.lastName}</p>
                                     <p className="text-xs text-slate-500">

@@ -9,6 +9,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { Sidebar, getAllNavItems } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
 import { useAuth } from './context/AuthContext';
+import { prefetchCoreRoutesOnIdle } from './lib/routePrefetch';
 
 /**
  * Écrans chargés à la demande.
@@ -330,6 +331,13 @@ const AppContent = () => {
     const items = getAllNavItems(t);
     return items.find((i) => i.path === location.pathname) || null;
   }, [location.pathname, t]);
+
+  // Préchargement silencieux des 5 écrans les plus utilisés lorsque le navigateur est inactif
+  useEffect(() => {
+    if (user) {
+      prefetchCoreRoutesOnIdle();
+    }
+  }, [user]);
 
   // Titre d'onglet dynamique + Scroll-to-Top automatique à chaque changement de page
   useEffect(() => {

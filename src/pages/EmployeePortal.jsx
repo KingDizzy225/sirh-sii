@@ -1124,7 +1124,7 @@ export function EmployeePortal() {
                             onClick={() => setIsAbsenceModalOpen(true)} 
                             className="cursor-pointer flex flex-col items-center justify-center p-6 bg-white rounded-3xl shadow-sm border border-slate-100 hover:border-primary/30 hover:shadow-md transition-all group"
                         >
-                            <div className="w-14 h-14 rounded-full bg-indigo-50 flex items-center justify-center mb-4 group-hover:bg-indigo-500 group-hover:text-white text-indigo-500 transition-colors duration-300">
+                            <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mb-4 group-hover:bg-blue-500 group-hover:text-white text-blue-500 transition-colors duration-300">
                                 <Calendar size={28} />
                             </div>
                             <span className="font-semibold text-slate-700 text-center group-hover:text-slate-900">Je suis absent</span>
@@ -1297,13 +1297,13 @@ export function EmployeePortal() {
                                 </div>
                                 {/* Calcul automatique de la durée */}
                                 {absenceForm.dateStart && absenceForm.dateEnd && (
-                                    <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-xl flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-600">
+                                    <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl flex items-center gap-3">
+                                        <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
                                             <Clock size={20} />
                                         </div>
                                         <div>
-                                            <p className="text-xs text-indigo-500 font-medium">Durée de l'absence</p>
-                                            <p className="text-lg font-bold text-indigo-700 font-['Outfit']">
+                                            <p className="text-xs text-blue-500 font-medium">Durée de l'absence</p>
+                                            <p className="text-lg font-bold text-blue-700 font-['Outfit']">
                                                 {(() => {
                                                     const start = new Date(absenceForm.dateStart);
                                                     const end = new Date(absenceForm.dateEnd);
@@ -1315,8 +1315,8 @@ export function EmployeePortal() {
                                             </p>
                                         </div>
                                         <div className="ml-auto text-right">
-                                            <p className="text-xs text-indigo-400">Du {new Date(absenceForm.dateStart).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</p>
-                                            <p className="text-xs text-indigo-400">Au {new Date(absenceForm.dateEnd).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</p>
+                                            <p className="text-xs text-blue-400">Du {new Date(absenceForm.dateStart).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</p>
+                                            <p className="text-xs text-blue-400">Au {new Date(absenceForm.dateEnd).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</p>
                                         </div>
                                     </div>
                                 )}
@@ -1526,7 +1526,7 @@ export function EmployeePortal() {
                             exit={{ opacity: 0, y: 20, scale: 0.95 }}
                             className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-80 sm:w-96 mb-4 overflow-hidden flex flex-col"
                         >
-                            <div className="bg-gradient-to-r from-indigo-600 to-indigo-800 p-4 text-white flex justify-between items-center">
+                            <div className="bg-gradient-to-r from-blue-600 to-blue-800 p-4 text-white flex justify-between items-center">
                                 <div className="flex items-center gap-2">
                                     <Bot size={24} />
                                     <h3 className="font-bold">Assistant RH</h3>
@@ -1539,7 +1539,7 @@ export function EmployeePortal() {
                             <div className="flex-1 p-4 h-80 overflow-y-auto space-y-4 bg-slate-50">
                                 {chatMessages.map((msg, idx) => (
                                     <div key={idx} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                        <div className={`max-w-[85%] p-3 rounded-2xl text-sm ${msg.sender === 'user' ? 'bg-indigo-600 text-white rounded-br-sm' : 'bg-white text-slate-800 border border-slate-200 rounded-bl-sm'}`}>
+                                        <div className={`max-w-[85%] p-3 rounded-2xl text-sm ${msg.sender === 'user' ? 'bg-blue-600 text-white rounded-br-sm' : 'bg-white text-slate-800 border border-slate-200 rounded-bl-sm'}`}>
                                             {msg.text}
                                         </div>
                                     </div>
@@ -1559,13 +1559,13 @@ export function EmployeePortal() {
                                     value={currentMessage}
                                     onChange={(e) => setCurrentMessage(e.target.value)}
                                     placeholder="Posez votre question..."
-                                    className="flex-1 px-3 py-2 bg-slate-100 border-transparent focus:bg-white focus:ring-2 focus:ring-indigo-500 rounded-xl outline-none text-sm transition-all"
+                                    className="flex-1 px-3 py-2 bg-slate-100 border-transparent focus:bg-white focus:ring-2 focus:ring-blue-500 rounded-xl outline-none text-sm transition-all"
                                     disabled={isChatLoading}
                                 />
                                 <button
                                     type="submit"
                                     disabled={!currentMessage.trim() || isChatLoading}
-                                    className="w-10 h-10 bg-indigo-600 text-white rounded-xl flex items-center justify-center hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+                                    className="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center hover:bg-blue-700 disabled:opacity-50 transition-colors"
                                 >
                                     <Send size={18} />
                                 </button>
@@ -1579,7 +1579,7 @@ export function EmployeePortal() {
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                         onClick={() => setIsChatOpen(true)}
-                        className="w-16 h-16 bg-indigo-600 rounded-full text-white shadow-xl flex items-center justify-center hover:bg-indigo-700 transition-colors shadow-indigo-600/30 border-4 border-white"
+                        className="w-16 h-16 bg-blue-600 rounded-full text-white shadow-xl flex items-center justify-center hover:bg-blue-700 transition-colors shadow-blue-600/30 border-4 border-white"
                     >
                         <MessageCircle size={28} />
                     </motion.button>

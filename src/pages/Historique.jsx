@@ -58,7 +58,7 @@ export function Historique() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
                 <div>
                     <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                        <History className="text-violet-700" /> Historique daté
+                        <History className="text-sky-700" /> Historique daté
                     </h1>
                     <p className="text-slate-500 text-sm mt-1">
                         Qui était là, à quel poste, dans quel service — à la date de votre choix.
@@ -203,7 +203,7 @@ export function Historique() {
                                             {frise.evenements.map((e, i) => (
                                                 <li key={i} className="ml-4">
                                                     <span className={`absolute -left-1.5 w-3 h-3 rounded-full ${
-                                                        e.type === 'REMUNERATION' ? 'bg-emerald-500' : 'bg-violet-500'}`}></span>
+                                                        e.type === 'REMUNERATION' ? 'bg-emerald-500' : 'bg-sky-500'}`}></span>
                                                     <p className="text-xs text-slate-400">{dateFr(e.date)}</p>
                                                     {e.type === 'SITUATION' ? (
                                                         <>

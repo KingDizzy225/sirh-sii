@@ -150,7 +150,7 @@ export function RetentionCenter() {
         <div className="flex-1 space-y-8 p-4 md:p-8 bg-slate-50/50 min-h-[calc(100vh-4rem)] overflow-x-hidden relative">
             {/* Background Decorative Elements */}
             <div className="absolute top-0 left-[-10%] w-[500px] h-[500px] bg-rose-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
-            <div className="absolute top-[40%] right-[-5%] w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+            <div className="absolute top-[40%] right-[-5%] w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
 
             <motion.div variants={containerVariants} initial="hidden" animate="visible" className="max-w-7xl mx-auto space-y-8">
                 
@@ -179,7 +179,7 @@ export function RetentionCenter() {
                             </div>
                             <CardHeader className="bg-white/40 border-b border-white/50 pb-4">
                                 <CardTitle className="text-xl font-bold font-['Outfit'] flex items-center gap-2">
-                                    <Sparkles size={20} className="text-indigo-600" />
+                                    <Sparkles size={20} className="text-blue-600" />
                                     Nouvelle Alerte IA
                                 </CardTitle>
                                 <CardDescription className="text-slate-500 font-medium">Créer une recommandation manuelle ou assistée par IA.</CardDescription>
@@ -190,7 +190,7 @@ export function RetentionCenter() {
                                         <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Employé à Risque</label>
                                         <select 
                                             required 
-                                            className="w-full text-sm border border-slate-200 rounded-xl p-3 bg-white focus:ring-2 focus:ring-indigo-500/50 outline-none shadow-sm transition-all text-slate-700 font-medium" 
+                                            className="w-full text-sm border border-slate-200 rounded-xl p-3 bg-white focus:ring-2 focus:ring-blue-500/50 outline-none shadow-sm transition-all text-slate-700 font-medium" 
                                             value={newEmpId} 
                                             onChange={e => setNewEmpId(e.target.value)}
                                         >
@@ -201,7 +201,7 @@ export function RetentionCenter() {
                                     <div className="space-y-2">
                                         <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Niveau de Risque Prédit</label>
                                         <select 
-                                            className="w-full text-sm border border-slate-200 rounded-xl p-3 bg-white focus:ring-2 focus:ring-indigo-500/50 outline-none shadow-sm transition-all text-slate-700 font-medium" 
+                                            className="w-full text-sm border border-slate-200 rounded-xl p-3 bg-white focus:ring-2 focus:ring-blue-500/50 outline-none shadow-sm transition-all text-slate-700 font-medium" 
                                             value={newRisk} 
                                             onChange={e => setNewRisk(e.target.value)}
                                         >
@@ -217,14 +217,14 @@ export function RetentionCenter() {
                                                 type="button" 
                                                 onClick={handleGenerateAIAction}
                                                 disabled={isGeneratingAI}
-                                                className="text-[10px] font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-md flex items-center gap-1 hover:bg-indigo-200 transition-colors"
+                                                className="text-[10px] font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded-md flex items-center gap-1 hover:bg-blue-200 transition-colors"
                                             >
                                                 {isGeneratingAI ? <span className="animate-pulse">Génération...</span> : <><BrainCircuit size={12}/> Générer via IA</>}
                                             </button>
                                         </div>
                                         <textarea 
                                             required 
-                                            className="w-full text-sm border border-slate-200 rounded-xl p-3 min-h-[100px] bg-white focus:ring-2 focus:ring-indigo-500/50 outline-none shadow-sm transition-all text-slate-700 resize-none font-medium" 
+                                            className="w-full text-sm border border-slate-200 rounded-xl p-3 min-h-[100px] bg-white focus:ring-2 focus:ring-blue-500/50 outline-none shadow-sm transition-all text-slate-700 resize-none font-medium" 
                                             value={newAction} 
                                             onChange={e => setNewAction(e.target.value)} 
                                             placeholder="Décrivez la stratégie pour retenir ce talent..."
@@ -291,9 +291,9 @@ export function RetentionCenter() {
                                                         </div>
                                                         
                                                         <div className="ml-13 bg-white border border-slate-100 rounded-xl p-4 shadow-sm relative overflow-hidden">
-                                                            <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500" />
+                                                            <div className="absolute top-0 left-0 w-1 h-full bg-blue-500" />
                                                             <div className="flex items-start gap-2">
-                                                                <BrainCircuit size={16} className="text-indigo-500 shrink-0 mt-0.5" />
+                                                                <BrainCircuit size={16} className="text-blue-500 shrink-0 mt-0.5" />
                                                                 <p className="text-sm text-slate-700 font-medium leading-relaxed">
                                                                     {action.recommendedAction}
                                                                 </p>
@@ -354,7 +354,7 @@ export function RetentionCenter() {
                                     </div>
                                 ))}
                                 {completedActions.length > 5 && (
-                                    <button className="text-sm font-bold text-indigo-600 hover:underline text-center w-full py-2">Voir tout l'historique...</button>
+                                    <button className="text-sm font-bold text-blue-600 hover:underline text-center w-full py-2">Voir tout l'historique...</button>
                                 )}
                             </div>
                         </motion.div>

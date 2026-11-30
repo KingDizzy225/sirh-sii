@@ -9,7 +9,7 @@ import { useAuth } from '../context/AuthContext';
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 const BADGES = {
-    'Platine': { color: 'from-purple-500 to-indigo-600', icon: '💎' },
+    'Platine': { color: 'from-sky-500 to-blue-600', icon: '💎' },
     'Or':      { color: 'from-amber-400 to-orange-500',  icon: '🥇' },
     'Argent':  { color: 'from-slate-300 to-slate-400',   icon: '🥈' },
     'Bronze':  { color: 'from-orange-300 to-amber-400',  icon: '🥉' },
@@ -73,13 +73,13 @@ export function Rewards() {
 
             {/* My score banner */}
             {me && (
-                <Card className="mb-6 shadow-sm border-0 bg-gradient-to-r from-indigo-600 to-purple-700 text-white">
+                <Card className="mb-6 shadow-sm border-0 bg-gradient-to-r from-blue-600 to-sky-700 text-white">
                     <CardContent className="p-5 flex items-center gap-4">
                         <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl">{BADGES[me.badge]?.icon}</div>
                         <div>
-                            <p className="text-indigo-200 text-sm">Mon classement</p>
+                            <p className="text-blue-200 text-sm">Mon classement</p>
                             <p className="text-2xl font-bold">#{me.rank} — {me.name}</p>
-                            <p className="text-indigo-200 text-sm">{me.total} points · Badge {me.badge}</p>
+                            <p className="text-blue-200 text-sm">{me.total} points · Badge {me.badge}</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -120,12 +120,12 @@ export function Rewards() {
                                 </tr></thead>
                                 <tbody>
                                     {leaderboard.map(e => (
-                                        <tr key={e.employeeId} className={`border-b border-slate-50 hover:bg-slate-50 ${e.name === user?.name ? 'bg-indigo-50' : ''}`}>
+                                        <tr key={e.employeeId} className={`border-b border-slate-50 hover:bg-slate-50 ${e.name === user?.name ? 'bg-blue-50' : ''}`}>
                                             <td className="p-4 font-bold text-slate-500">#{e.rank}</td>
                                             <td className="p-4 font-medium">{e.name}</td>
                                             <td className="p-4 text-slate-500 text-sm">{e.department}</td>
                                             <td className="p-4"><span className={`text-xs px-2 py-1 rounded-full font-medium text-white bg-gradient-to-r ${BADGES[e.badge]?.color}`}>{BADGES[e.badge]?.icon} {e.badge}</span></td>
-                                            <td className="p-4 font-bold text-indigo-700">{e.total} pts</td>
+                                            <td className="p-4 font-bold text-blue-700">{e.total} pts</td>
                                         </tr>
                                     ))}
                                     {!leaderboard.length && <tr><td colSpan={5} className="p-10 text-center text-slate-400">Aucun point attribué.</td></tr>}

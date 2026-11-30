@@ -72,7 +72,7 @@ export function ConciergeriePapiers() {
             case 'en_cours_traitement':
                 return <Badge className="bg-blue-600">Traitement ONECI/SNEDAI</Badge>;
             case 'rdv_enrolement_fixe':
-                return <Badge className="bg-purple-600">RDV Coupe-File Fixé</Badge>;
+                return <Badge className="bg-sky-600">RDV Coupe-File Fixé</Badge>;
             case 'document_recupere':
                 return <Badge className="bg-emerald-600">Prêt à l'Accueil RH</Badge>;
             case 'remis_agent':
@@ -88,14 +88,14 @@ export function ConciergeriePapiers() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <FileText className="w-7 h-7 text-indigo-600" />
+                        <FileText className="w-7 h-7 text-blue-600" />
                         Conciergerie Administrative RH : CNI, Passeport & Permis Express
                     </h1>
                     <p className="text-slate-500 text-sm">
                         Prise en charge des démarches ONECI, SNEDAI & Quipux par la navette RH : zéro heure perdue dans les files d'attente
                     </p>
                 </div>
-                <Button onClick={() => setModalOuvert(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-2 shadow-sm">
+                <Button onClick={() => setModalOuvert(true)} className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2 shadow-sm">
                     <PlusCircle className="w-4 h-4" />
                     Nouvelle Démarche Employé
                 </Button>
@@ -103,14 +103,14 @@ export function ConciergeriePapiers() {
 
             {/* Statistiques Impact */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="bg-gradient-to-br from-indigo-50 to-white border-indigo-200">
+                <Card className="bg-gradient-to-br from-blue-50 to-white border-blue-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-indigo-100 text-indigo-600 rounded-xl">
+                        <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
                             <Clock className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Heures Économisées Salariés</p>
-                            <p className="text-2xl font-bold text-indigo-700">{stats.heuresEconomiseesSalaries || 42} heures</p>
+                            <p className="text-2xl font-bold text-blue-700">{stats.heuresEconomiseesSalaries || 42} heures</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -139,14 +139,14 @@ export function ConciergeriePapiers() {
                     </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-purple-50 to-white border-purple-200">
+                <Card className="bg-gradient-to-br from-sky-50 to-white border-sky-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-purple-100 text-purple-600 rounded-xl">
+                        <div className="p-3 bg-sky-100 text-sky-600 rounded-xl">
                             <ShieldCheck className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Coupe-File Officiel</p>
-                            <p className="text-2xl font-bold text-purple-700">Partenariat SII</p>
+                            <p className="text-2xl font-bold text-sky-700">Partenariat SII</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -155,11 +155,11 @@ export function ConciergeriePapiers() {
             {/* Catalogue des démarches */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {catalogue.slice(0, 3).map((cat, idx) => (
-                    <Card key={idx} className="border-indigo-100 bg-indigo-50/20">
+                    <Card key={idx} className="border-blue-100 bg-blue-50/20">
                         <CardContent className="p-4 space-y-2">
                             <div className="flex justify-between items-center">
                                 <h4 className="font-bold text-slate-900 text-sm">{cat.titre}</h4>
-                                <Badge variant="outline" className="text-xs text-indigo-700 bg-indigo-50 border-indigo-200">
+                                <Badge variant="outline" className="text-xs text-blue-700 bg-blue-50 border-blue-200">
                                     {cat.delaiMoyen}
                                 </Badge>
                             </div>
@@ -173,7 +173,7 @@ export function ConciergeriePapiers() {
             <Card className="border-slate-200 shadow-sm">
                 <CardHeader className="pb-3 border-b border-slate-100">
                     <CardTitle className="text-lg flex items-center gap-2">
-                        <FileText className="w-5 h-5 text-indigo-600" />
+                        <FileText className="w-5 h-5 text-blue-600" />
                         Suivi des Formalités Salariés en Cours
                     </CardTitle>
                 </CardHeader>
@@ -195,7 +195,7 @@ export function ConciergeriePapiers() {
                                 <tr key={d.id} className="hover:bg-slate-50/50 transition-colors">
                                     <td className="px-4 py-3 font-semibold text-slate-900">{d.nom}</td>
                                     <td className="px-4 py-3 text-slate-600">{d.departement}</td>
-                                    <td className="px-4 py-3 text-indigo-700 font-medium">{d.libelle}</td>
+                                    <td className="px-4 py-3 text-blue-700 font-medium">{d.libelle}</td>
                                     <td className="px-4 py-3 text-slate-600 text-xs">{d.lieuDepotOuRdv}</td>
                                     <td className="px-4 py-3 text-slate-600 font-mono text-xs">{d.dateRdv}</td>
                                     <td className="px-4 py-3 text-slate-600 text-xs">{d.coursierAssigne}</td>
@@ -213,7 +213,7 @@ export function ConciergeriePapiers() {
                     <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
                         <div className="flex justify-between items-center border-b pb-3">
                             <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
-                                <FileText className="w-5 h-5 text-indigo-600" /> Prise en Charge Démarche
+                                <FileText className="w-5 h-5 text-blue-600" /> Prise en Charge Démarche
                             </h3>
                             <button onClick={() => setModalOuvert(false)} className="text-slate-400 hover:text-slate-600 font-bold">✕</button>
                         </div>
@@ -247,12 +247,12 @@ export function ConciergeriePapiers() {
                                     onChange={e => setNouvelleDemande({...nouvelleDemande, commentaires: e.target.value})}
                                 />
                             </div>
-                            <div className="p-3 bg-indigo-50 rounded-lg text-xs text-indigo-800">
+                            <div className="p-3 bg-blue-50 rounded-lg text-xs text-blue-800">
                                 ℹ️ Le coursier RH pré-validera vos pièces et réservera votre créneau sans file d'attente.
                             </div>
                             <div className="flex justify-end gap-2 pt-3 border-t">
                                 <Button type="button" variant="outline" onClick={() => setModalOuvert(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1">
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1">
                                     <Send className="w-4 h-4" /> Enregistrer la Demande
                                 </Button>
                             </div>

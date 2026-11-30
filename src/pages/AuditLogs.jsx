@@ -82,7 +82,7 @@ export function AuditLogs() {
             <div className="flex justify-between items-center mb-6">
                 <div>
                     <h2 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-                        <Activity className="text-indigo-600" />
+                        <Activity className="text-blue-600" />
                         Piste d'Audit (Audit Trail)
                     </h2>
                     <p className="text-slate-500 text-sm mt-1">Journal chaîné : les modifications et les consultations, dans un ordre qu'on ne peut pas réécrire sans que cela se voie.</p>
@@ -162,7 +162,7 @@ export function AuditLogs() {
                                             </td>
                                             <td className="px-6 py-3 whitespace-nowrap">
                                                 <div className="flex items-center gap-2 text-slate-700">
-                                                    <User size={14} className="text-indigo-400" />
+                                                    <User size={14} className="text-blue-400" />
                                                     <span className="font-medium">{log.userId}</span>
                                                 </div>
                                             </td>

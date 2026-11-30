@@ -64,7 +64,7 @@ export function Stages() {
         <div className="space-y-6 max-w-5xl mx-auto">
             <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2"><GraduationCap className="w-6 h-6 text-violet-600" /> Stagiaires et apprentis</h1>
+                    <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2"><GraduationCap className="w-6 h-6 text-sky-600" /> Stagiaires et apprentis</h1>
                     <p className="text-slate-500 mt-1">Convention, tuteur, terme et gratification. Ils ne comptent pas dans l'effectif des délégués.</p>
                 </div>
                 <Button onClick={() => setSaisie({ employeeId: '', typeContrat: 'STAGE', ecole: '', niveau: '', tuteurId: '', debut: '', fin: '', gratificationMensuelle: '', objet: '' })}>

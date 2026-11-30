@@ -500,7 +500,7 @@ export function Performance() {
 
                             <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-3 sticky bottom-0">
                                 <Button type="button" variant="outline" onClick={() => setIsSend360ModalOpen(false)}>Annuler</Button>
-                                <Button type="submit" form="send-360-form" className="bg-purple-600 hover:bg-purple-700 text-white">Envoyer le Feedback</Button>
+                                <Button type="submit" form="send-360-form" className="bg-sky-600 hover:bg-sky-700 text-white">Envoyer le Feedback</Button>
                             </div>
                         </motion.div>
                     </div>
@@ -524,7 +524,7 @@ export function Performance() {
                             <Button onClick={() => setIsFeedbackModalOpen(true)} className="gap-2 bg-slate-900 hover:bg-slate-800 text-white shadow-xs rounded-xl">
                                 <MessageSquare size={18} /> Demander
                             </Button>
-                            <Button onClick={() => setIsSend360ModalOpen(true)} className="gap-2 bg-purple-600 hover:bg-purple-700 text-white shadow-xs rounded-xl">
+                            <Button onClick={() => setIsSend360ModalOpen(true)} className="gap-2 bg-sky-600 hover:bg-sky-700 text-white shadow-xs rounded-xl">
                                 <Star size={18} /> Donner un Feedback
                             </Button>
                         </>
@@ -562,16 +562,16 @@ export function Performance() {
                     <p className="mt-1 text-xs text-slate-500">Campagne annuelle 2026 en cours</p>
                 </div>
 
-                <div className="bg-purple-50/70 border border-purple-100/80 p-5 rounded-2xl shadow-xs">
+                <div className="bg-sky-50/70 border border-sky-100/80 p-5 rounded-2xl shadow-xs">
                     <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-purple-700 uppercase tracking-wider">Feedbacks 360°</span>
-                        <div className="p-2 bg-purple-100 text-purple-600 rounded-xl">
+                        <span className="text-xs font-semibold text-sky-700 uppercase tracking-wider">Feedbacks 360°</span>
+                        <div className="p-2 bg-sky-100 text-sky-600 rounded-xl">
                             <MessageSquare className="w-5 h-5" />
                         </div>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2">
                         <span className="text-3xl font-extrabold text-slate-900">342</span>
-                        <span className="text-xs text-purple-600 font-semibold">Actifs</span>
+                        <span className="text-xs text-sky-600 font-semibold">Actifs</span>
                     </div>
                     <p className="mt-1 text-xs text-slate-500">Évaluation croisée par les pairs</p>
                 </div>
@@ -613,7 +613,7 @@ export function Performance() {
                 </button>
                 <button
                     onClick={() => setActiveTab('copilot')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === 'copilot' ? 'bg-indigo-600 text-white shadow-xs' : 'text-indigo-700 bg-indigo-50 hover:bg-indigo-100'}`}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === 'copilot' ? 'bg-blue-600 text-white shadow-xs' : 'text-blue-700 bg-blue-50 hover:bg-blue-100'}`}
                 >
                     <Sparkles size={16} /> 🪄 Copilote IA d'Entretien
                 </button>
@@ -766,7 +766,7 @@ export function Performance() {
                                         <div>
                                             <CardTitle className="text-base text-slate-900 flex items-center gap-2">
                                                 Feedback de {feedback.relationship}
-                                                {feedback.badge && <span className="bg-purple-100 text-purple-700 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full">{feedback.badge}</span>}
+                                                {feedback.badge && <span className="bg-sky-100 text-sky-700 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full">{feedback.badge}</span>}
                                             </CardTitle>
                                             <CardDescription className="text-xs mt-0.5">{new Date(feedback.date).toLocaleDateString('fr-FR')}</CardDescription>
                                         </div>
@@ -798,7 +798,7 @@ export function Performance() {
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">
                                             IA Générative RH
                                         </span>
                                         <h3 className="text-xl font-bold text-slate-900">
@@ -817,7 +817,7 @@ export function Performance() {
                                             setSelectedEmpForCopilot(e.target.value);
                                             handleGenerateCopilot(e.target.value);
                                         }}
-                                        className="text-sm border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 max-w-xs truncate"
+                                        className="text-sm border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 max-w-xs truncate"
                                     >
                                         {employees.slice(0, 60).map((emp) => (
                                             <option key={emp.id} value={emp.id}>
@@ -829,7 +829,7 @@ export function Performance() {
                                     <Button
                                         onClick={() => handleGenerateCopilot(selectedEmpForCopilot)}
                                         disabled={isGeneratingCopilot}
-                                        className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl gap-2 font-semibold shadow-xs"
+                                        className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl gap-2 font-semibold shadow-xs"
                                     >
                                         <BrainCircuit size={16} className={isGeneratingCopilot ? 'animate-spin' : ''} />
                                         {isGeneratingCopilot ? 'Génération IA...' : 'Régénérer Trame'}
@@ -845,13 +845,13 @@ export function Performance() {
                                 <div className="space-y-6">
                                     <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs space-y-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center text-lg border border-indigo-100">
+                                            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 font-bold flex items-center justify-center text-lg border border-blue-100">
                                                 {copilotPlan.employeeName.charAt(0)}
                                             </div>
                                             <div>
                                                 <h4 className="font-bold text-slate-900 text-lg">{copilotPlan.employeeName}</h4>
                                                 <p className="text-xs text-slate-500">{copilotPlan.role}</p>
-                                                <p className="text-xs text-indigo-600 font-medium">{copilotPlan.department}</p>
+                                                <p className="text-xs text-blue-600 font-medium">{copilotPlan.department}</p>
                                             </div>
                                         </div>
 
@@ -918,7 +918,7 @@ export function Performance() {
                                     <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs space-y-4">
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-2">
-                                                <div className="p-2 bg-indigo-50 text-indigo-700 rounded-xl">
+                                                <div className="p-2 bg-blue-50 text-blue-700 rounded-xl">
                                                     <Sparkles size={18} />
                                                 </div>
                                                 <div>
@@ -930,15 +930,15 @@ export function Performance() {
                                                     </p>
                                                 </div>
                                             </div>
-                                            <Badge className="bg-indigo-50 text-indigo-700 border-indigo-100 font-semibold">
+                                            <Badge className="bg-blue-50 text-blue-700 border-blue-100 font-semibold">
                                                 Guide N+1
                                             </Badge>
                                         </div>
 
                                         <div className="space-y-3 pt-2">
                                             {copilotPlan.coachingQuestions.map((q, idx) => (
-                                                <div key={idx} className="p-4 bg-slate-50/80 border border-slate-100 rounded-xl flex items-start gap-3 hover:bg-indigo-50/30 transition-colors">
-                                                    <span className="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                                <div key={idx} className="p-4 bg-slate-50/80 border border-slate-100 rounded-xl flex items-start gap-3 hover:bg-blue-50/30 transition-colors">
+                                                    <span className="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                                                         {idx + 1}
                                                     </span>
                                                     <div className="flex-1">
@@ -955,23 +955,23 @@ export function Performance() {
                                     </div>
 
                                     {/* Training & Action Plan */}
-                                    <div className="bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/40 border border-indigo-100 rounded-2xl p-6 shadow-xs space-y-3">
-                                        <div className="flex items-center gap-2 text-indigo-900 font-bold">
-                                            <Award className="text-indigo-600" size={20} />
+                                    <div className="bg-gradient-to-br from-blue-50/50 via-white to-sky-50/40 border border-blue-100 rounded-2xl p-6 shadow-xs space-y-3">
+                                        <div className="flex items-center gap-2 text-blue-900 font-bold">
+                                            <Award className="text-blue-600" size={20} />
                                             <span>Plan de Développement & Formation Continue (FDFP)</span>
                                         </div>
                                         <p className="text-xs text-slate-600 leading-relaxed">
                                             L'IA a identifié la formation prioritaire la plus pertinente pour accélérer la montée en compétences de ce profil :
                                         </p>
-                                        <div className="p-4 bg-white border border-indigo-100 rounded-xl flex items-center justify-between gap-4 shadow-2xs">
+                                        <div className="p-4 bg-white border border-blue-100 rounded-xl flex items-center justify-between gap-4 shadow-2xs">
                                             <div>
-                                                <h5 className="text-sm font-bold text-indigo-950">{copilotPlan.recommendedTraining}</h5>
+                                                <h5 className="text-sm font-bold text-blue-950">{copilotPlan.recommendedTraining}</h5>
                                                 <p className="text-xs text-slate-500 mt-0.5">Prise en charge intégrale au titre de la taxe d'apprentissage FDFP Côte d'Ivoire</p>
                                             </div>
                                             <Button
                                                 onClick={() => showNotification("Formation inscrite au plan prévisionnel FDFP 2026 !")}
                                                 size="sm"
-                                                className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shrink-0"
+                                                className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shrink-0"
                                             >
                                                 Inscrire au Plan FDFP
                                             </Button>

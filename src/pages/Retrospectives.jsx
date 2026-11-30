@@ -79,7 +79,7 @@ export function Retrospectives() {
 
     return (
         <div className="space-y-6 max-w-6xl mx-auto">
-            <div className="rounded-2xl p-6 bg-gradient-to-br from-orange-500 via-rose-500 to-purple-700 text-white">
+            <div className="rounded-2xl p-6 bg-gradient-to-br from-orange-500 via-rose-500 to-sky-700 text-white">
                 <h1 className="text-2xl font-bold flex items-center gap-2"><Sparkles className="w-6 h-6" /> Mon année chez nous</h1>
                 <p className="mt-2 max-w-2xl opacity-90">
                     Chaque salarié reçoit le bilan de son année : jours pointés, formations, remerciements reçus, congés, ancienneté.

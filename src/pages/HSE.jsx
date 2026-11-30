@@ -298,7 +298,7 @@ export function HSE() {
                                                         <Button
                                                             size="sm"
                                                             variant="outline"
-                                                            className="h-7 text-[11px] font-bold gap-1 border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100"
+                                                            className="h-7 text-[11px] font-bold gap-1 border-blue-200 text-blue-700 bg-blue-50/50 hover:bg-blue-100"
                                                             onClick={() => setCerfaModal(a)}
                                                             title="Générer la Déclaration Officielle Cerfa CNPS"
                                                         >
@@ -488,7 +488,7 @@ export function HSE() {
                                     <span className="font-bold text-sm">Générateur Cerfa Officiel CNPS — Déclaration sous 48h</span>
                                 </div>
                                 <div className="flex gap-2">
-                                    <Button size="sm" onClick={() => window.print()} className="bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 font-bold text-xs">
+                                    <Button size="sm" onClick={() => window.print()} className="bg-blue-600 hover:bg-blue-700 text-white gap-1.5 font-bold text-xs">
                                         <Printer size={14} /> Imprimer le Cerfa
                                     </Button>
                                     <Button size="sm" variant="ghost" onClick={() => setCerfaModal(null)} className="text-slate-300 hover:text-white">
@@ -505,7 +505,7 @@ export function HSE() {
                                     <div>
                                         <div className="font-black text-sm uppercase tracking-wider text-slate-900">RÉPUBLIQUE DE CÔTE D'IVOIRE</div>
                                         <div className="text-[10px] text-slate-500 font-semibold italic">Union - Discipline - Travail</div>
-                                        <div className="mt-2 font-black text-indigo-900 text-base flex items-center gap-1.5">
+                                        <div className="mt-2 font-black text-blue-900 text-base flex items-center gap-1.5">
                                             <Building2 size={16} /> CAISSE NATIONALE DE PRÉVOYANCE SOCIALE (CNPS)
                                         </div>
                                         <div className="text-[10px] text-slate-500">Direction de la Prévention et des Accidents du Travail</div>

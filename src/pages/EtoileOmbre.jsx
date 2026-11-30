@@ -52,16 +52,16 @@ export function EtoileOmbre() {
     return (
         <div className="p-8 space-y-8 bg-slate-50 min-h-screen">
             {/* Header */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-800 text-white p-8 rounded-3xl shadow-xl">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-sky-700 via-blue-700 to-sky-800 text-white p-8 rounded-3xl shadow-xl">
                 <div>
                     <div className="flex items-center gap-3">
                         <span className="p-3 rounded-2xl bg-white/20 backdrop-blur-md">
                             <Star className="w-8 h-8 text-amber-300 animate-pulse fill-amber-300" />
                         </span>
                         <div>
-                            <span className="text-xs font-black uppercase tracking-widest text-purple-200">Reconnaissance Métiers Supports</span>
+                            <span className="text-xs font-black uppercase tracking-widest text-sky-200">Reconnaissance Métiers Supports</span>
                             <h1 className="text-3xl font-black tracking-tight">Trophée de l'Étoile de l'Ombre</h1>
-                            <p className="text-purple-100 text-sm mt-1">
+                            <p className="text-sky-100 text-sm mt-1">
                                 Célébration mensuelle des piliers discrets mais essentiels : agents d'entretien, vigiles et techniciens de nos agences
                             </p>
                         </div>
@@ -72,11 +72,11 @@ export function EtoileOmbre() {
             {/* Nominés & Palmarès */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {palmares.map((c) => (
-                    <Card key={c.id} className="border-purple-200 bg-linear-to-b from-white to-purple-50/20 shadow-md">
-                        <CardHeader className="p-6 pb-3 border-b border-purple-100 flex flex-row items-start justify-between">
+                    <Card key={c.id} className="border-sky-200 bg-linear-to-b from-white to-sky-50/20 shadow-md">
+                        <CardHeader className="p-6 pb-3 border-b border-sky-100 flex flex-row items-start justify-between">
                             <div>
                                 <h3 className="font-bold text-slate-900 text-xl">{c.employeNom}</h3>
-                                <p className="text-xs font-medium text-purple-700">{c.poste}</p>
+                                <p className="text-xs font-medium text-sky-700">{c.poste}</p>
                                 <p className="text-xs text-slate-500 mt-0.5">{c.siteNom} • {c.mois}</p>
                             </div>
                             <div className="text-right">
@@ -101,7 +101,7 @@ export function EtoileOmbre() {
                                 <h4 className="text-xs font-bold text-slate-700 mb-2">Témoignages de reconnaissance de l'équipe :</h4>
                                 <div className="space-y-2">
                                     {c.commentairesEquipe?.map((msg, idx) => (
-                                        <p key={idx} className="text-xs text-slate-600 italic bg-white p-3 rounded-xl border border-purple-100 leading-relaxed">
+                                        <p key={idx} className="text-xs text-slate-600 italic bg-white p-3 rounded-xl border border-sky-100 leading-relaxed">
                                             {msg}
                                         </p>
                                     ))}
@@ -113,7 +113,7 @@ export function EtoileOmbre() {
                                     setCandidatSelectionne(c);
                                     setModalOuverte(true);
                                 }}
-                                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold gap-2"
+                                className="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold gap-2"
                             >
                                 <ThumbsUp className="w-4 h-4" /> Voter pour {c.employeNom.split(' ')[0]}
                             </Button>
@@ -137,14 +137,14 @@ export function EtoileOmbre() {
                                     value={motEncouragement}
                                     onChange={e => setMotEncouragement(e.target.value)}
                                     placeholder="Ex: Merci pour ta disponibilité et ton aide précieuse au quotidien !"
-                                    className="w-full text-sm p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:outline-hidden"
+                                    className="w-full text-sm p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:outline-hidden"
                                     required
                                 />
                             </div>
 
                             <div className="flex justify-end gap-2 pt-2">
                                 <Button type="button" variant="outline" onClick={() => setModalOuverte(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-purple-600 hover:bg-purple-700 text-white font-bold">Confirmer mon vote</Button>
+                                <Button type="submit" className="bg-sky-600 hover:bg-sky-700 text-white font-bold">Confirmer mon vote</Button>
                             </div>
                         </form>
                     </motion.div>

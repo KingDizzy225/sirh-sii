@@ -83,7 +83,7 @@ export function SosMicroAvance() {
                         <p className="text-xs text-amber-700 mt-1">Viré directement sur votre compte mobile</p>
                     </CardContent>
                 </Card>
-                <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
+                <Card className="bg-gradient-to-br from-blue-50 to-blue-50 border-blue-200">
                     <CardHeader className="pb-1">
                         <CardTitle className="text-xs uppercase text-blue-800 font-bold">Délai Moyen Virement</CardTitle>
                     </CardHeader>

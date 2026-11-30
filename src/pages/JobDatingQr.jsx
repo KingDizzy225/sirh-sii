@@ -69,14 +69,14 @@ export function JobDatingQr() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <QrCode className="w-7 h-7 text-indigo-600" />
+                        <QrCode className="w-7 h-7 text-blue-600" />
                         Job Dating Express & Recrutement Flash par QR Code
                     </h1>
                     <p className="text-slate-500 text-sm">
                         Scannez le QR Code en agence ou salon, pré-qualifiez les conseillers clients et hôtesses en 90 secondes
                     </p>
                 </div>
-                <Button onClick={() => setModalOuvert(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-2 shadow-sm">
+                <Button onClick={() => setModalOuvert(true)} className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2 shadow-sm">
                     <PlusCircle className="w-4 h-4" />
                     Simuler Scan QR Candidat
                 </Button>
@@ -91,7 +91,7 @@ export function JobDatingQr() {
                                 <div>
                                     <CardTitle className="text-lg text-slate-900">{s.titre}</CardTitle>
                                     <span className="text-xs text-slate-500 flex items-center gap-1 mt-1">
-                                        <MapPin className="w-3.5 h-3.5 text-indigo-600" /> {s.lieu} • {s.date}
+                                        <MapPin className="w-3.5 h-3.5 text-blue-600" /> {s.lieu} • {s.date}
                                     </span>
                                 </div>
                                 <Badge className={s.statut === 'ouvert' ? 'bg-emerald-600' : 'bg-slate-500'}>
@@ -102,17 +102,17 @@ export function JobDatingQr() {
                         <CardContent className="p-4 space-y-3">
                             <div className="flex items-center justify-between text-xs text-slate-600">
                                 <span>Postes recherchés : <strong className="text-slate-800">{s.postesRecherches.join(', ')}</strong></span>
-                                <span className="bg-indigo-50 text-indigo-700 font-bold px-2 py-1 rounded">
+                                <span className="bg-blue-50 text-blue-700 font-bold px-2 py-1 rounded">
                                     {s.candidatsInscrits} inscrits
                                 </span>
                             </div>
-                            <div className="p-3 bg-indigo-50/50 rounded-lg border border-indigo-100 flex items-center justify-between">
+                            <div className="p-3 bg-blue-50/50 rounded-lg border border-blue-100 flex items-center justify-between">
                                 <div className="text-xs">
-                                    <p className="font-semibold text-indigo-900">QR Code Affichage Agence</p>
+                                    <p className="font-semibold text-blue-900">QR Code Affichage Agence</p>
                                     <p className="text-slate-500 text-[11px] font-mono">{s.qrCodePublic}</p>
                                 </div>
-                                <div className="p-2 bg-white rounded-md border border-indigo-200">
-                                    <QrCode className="w-8 h-8 text-indigo-600" />
+                                <div className="p-2 bg-white rounded-md border border-blue-200">
+                                    <QrCode className="w-8 h-8 text-blue-600" />
                                 </div>
                             </div>
                         </CardContent>
@@ -124,7 +124,7 @@ export function JobDatingQr() {
             <Card className="border-slate-200 shadow-sm">
                 <CardHeader className="pb-3 border-b border-slate-100">
                     <CardTitle className="text-lg flex items-center gap-2">
-                        <Users className="w-5 h-5 text-indigo-600" />
+                        <Users className="w-5 h-5 text-blue-600" />
                         Candidatures Pré-Filtrées en Direct ({candidatures.length})
                     </CardTitle>
                 </CardHeader>
@@ -148,7 +148,7 @@ export function JobDatingQr() {
                                     <td className="px-4 py-3 text-slate-600">{c.communeResidence}</td>
                                     <td className="px-4 py-3 text-slate-600">{c.experienceCaisse}</td>
                                     <td className="px-4 py-3">
-                                        <Badge variant="outline" className="text-indigo-700 bg-indigo-50 border-indigo-200 text-xs">
+                                        <Badge variant="outline" className="text-blue-700 bg-blue-50 border-blue-200 text-xs">
                                             {c.maitriseOrangeMoney}
                                         </Badge>
                                     </td>
@@ -170,7 +170,7 @@ export function JobDatingQr() {
                     <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
                         <div className="flex justify-between items-center border-b pb-3">
                             <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
-                                <QrCode className="w-5 h-5 text-indigo-600" /> Formulaire Candidat Flash
+                                <QrCode className="w-5 h-5 text-blue-600" /> Formulaire Candidat Flash
                             </h3>
                             <button onClick={() => setModalOuvert(false)} className="text-slate-400 hover:text-slate-600 font-bold">✕</button>
                         </div>
@@ -212,7 +212,7 @@ export function JobDatingQr() {
                             </div>
                             <div className="flex justify-end gap-2 pt-3 border-t">
                                 <Button type="button" variant="outline" onClick={() => setModalOuvert(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1">
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1">
                                     <Send className="w-4 h-4" /> Envoyer
                                 </Button>
                             </div>

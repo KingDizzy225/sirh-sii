@@ -175,16 +175,16 @@ export function IndemnitesFinCarriereIdr() {
                     </CardContent>
                 </Card>
 
-                <Card className="border-indigo-100 shadow-sm hover:shadow transition-shadow">
+                <Card className="border-blue-100 shadow-sm hover:shadow transition-shadow">
                     <CardContent className="p-5 flex items-center justify-between">
                         <div>
                             <p className="text-xs font-medium text-slate-500 uppercase">Départs Horizon 3 ans</p>
-                            <h3 className="text-xl font-bold text-indigo-600 mt-1">
+                            <h3 className="text-xl font-bold text-blue-600 mt-1">
                                 {projections[0]?.deputantsAttendus || 4} collaborateurs
                             </h3>
                             <p className="text-xs text-slate-500 mt-1">Besoin: {formaterCfa(projections[0]?.tresorerieNecessaireCfa)}</p>
                         </div>
-                        <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
+                        <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
                             <Users className="h-6 w-6" />
                         </div>
                     </CardContent>
@@ -303,7 +303,7 @@ export function IndemnitesFinCarriereIdr() {
                 <Card className="border-slate-200">
                     <CardHeader className="pb-3">
                         <div className="flex items-center gap-2">
-                            <TrendingUp className="h-5 w-5 text-indigo-600" />
+                            <TrendingUp className="h-5 w-5 text-blue-600" />
                             <CardTitle className="text-base font-bold text-slate-900">
                                 Calendrier Prévisionnel de Trésorerie DAF
                             </CardTitle>
@@ -322,7 +322,7 @@ export function IndemnitesFinCarriereIdr() {
                                     </div>
                                 </div>
                                 <div className="text-right">
-                                    <div className="font-extrabold text-indigo-700 text-xs sm:text-sm">
+                                    <div className="font-extrabold text-blue-700 text-xs sm:text-sm">
                                         {formaterCfa(p.tresorerieNecessaireCfa)}
                                     </div>
                                     <Badge variant="outline" className="text-[10px] text-slate-500 mt-0.5">

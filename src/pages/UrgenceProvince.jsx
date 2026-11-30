@@ -60,14 +60,14 @@ export function UrgenceProvince() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <Bus className="w-7 h-7 text-indigo-600" />
+                        <Bus className="w-7 h-7 text-blue-600" />
                         Pass Rapatriement Express & Urgence Village (Province)
                     </h1>
                     <p className="text-slate-500 text-sm">
                         Billet de car UTB/CTE subventionné et virement d'urgence instantané lors d'un impératif familial ou coutumier au village
                     </p>
                 </div>
-                <Button onClick={() => setModalOuverte(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-2">
+                <Button onClick={() => setModalOuverte(true)} className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2">
                     <Plus className="w-4 h-4" /> Demander un Pass Urgence Village
                 </Button>
             </div>
@@ -113,7 +113,7 @@ export function UrgenceProvince() {
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
                         <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <Bus className="w-5 h-5 text-indigo-600" />
+                            <Bus className="w-5 h-5 text-blue-600" />
                             Demande de Pass Urgence Village
                         </h3>
                         <form onSubmit={soumettreDepart} className="space-y-3">
@@ -144,7 +144,7 @@ export function UrgenceProvince() {
                             </div>
                             <div className="flex justify-end gap-2 pt-2">
                                 <Button type="button" variant="outline" onClick={() => setModalOuverte(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white">Valider Mon Départ</Button>
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white">Valider Mon Départ</Button>
                             </div>
                         </form>
                     </motion.div>

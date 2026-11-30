@@ -112,7 +112,7 @@ export function KudosWall() {
                     </div>
                     <div className="px-4 py-2 flex flex-col items-center">
                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Points Distribués</span>
-                        <span className="text-lg font-black text-indigo-600">{kudos.length * 50}</span>
+                        <span className="text-lg font-black text-blue-600">{kudos.length * 50}</span>
                     </div>
                 </div>
             </div>
@@ -137,7 +137,7 @@ export function KudosWall() {
                                 <div className="space-y-2">
                                     <label className="text-xs font-bold text-slate-400 uppercase">À qui ?</label>
                                     <select 
-                                        className="w-full bg-slate-800 border-none rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full bg-slate-800 border-none rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
                                         value={formData.receiverId}
                                         onChange={(e) => setFormData({...formData, receiverId: e.target.value})}
                                         required
@@ -157,7 +157,7 @@ export function KudosWall() {
                                                 key={cat.id}
                                                 type="button"
                                                 onClick={() => setFormData({...formData, category: cat.id})}
-                                                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-[11px] font-bold transition-all border-2 ${formData.category === cat.id ? 'bg-indigo-600 border-indigo-400 text-white' : 'bg-slate-800 border-transparent text-slate-400 hover:bg-slate-700'}`}
+                                                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-[11px] font-bold transition-all border-2 ${formData.category === cat.id ? 'bg-blue-600 border-blue-400 text-white' : 'bg-slate-800 border-transparent text-slate-400 hover:bg-slate-700'}`}
                                             >
                                                 {cat.icon}
                                                 {cat.label}
@@ -169,7 +169,7 @@ export function KudosWall() {
                                 <div className="space-y-2">
                                     <label className="text-xs font-bold text-slate-400 uppercase">Votre message</label>
                                     <textarea 
-                                        className="w-full bg-slate-800 border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-indigo-500 min-h-[100px] resize-none"
+                                        className="w-full bg-slate-800 border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px] resize-none"
                                         placeholder="Pourquoi ce collègue mérite-t-il un kudo ?"
                                         value={formData.message}
                                         onChange={(e) => setFormData({...formData, message: e.target.value})}
@@ -180,7 +180,7 @@ export function KudosWall() {
                                 <Button 
                                     type="submit" 
                                     disabled={sending}
-                                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black h-12 rounded-xl shadow-lg shadow-indigo-900/20"
+                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black h-12 rounded-xl shadow-lg shadow-blue-900/20"
                                 >
                                     {sending ? "Envoi..." : "Envoyer le Kudo (+50 pts)"}
                                 </Button>
@@ -210,7 +210,7 @@ export function KudosWall() {
                                             </div>
                                         </div>
                                         <div className="text-right">
-                                            <span className="text-xs font-black text-indigo-600">{item.total} pts</span>
+                                            <span className="text-xs font-black text-blue-600">{item.total} pts</span>
                                         </div>
                                     </div>
                                 ))}
@@ -223,7 +223,7 @@ export function KudosWall() {
                 <div className="lg:col-span-2 space-y-6">
                     <div className="flex items-center justify-between">
                         <h3 className="font-black text-slate-800 flex items-center gap-2">
-                            <TrendingUp size={20} className="text-indigo-600" />
+                            <TrendingUp size={20} className="text-blue-600" />
                             Activités Récentes
                         </h3>
                     </div>
@@ -241,7 +241,7 @@ export function KudosWall() {
                                         <CardContent className="p-0">
                                             <div className="flex flex-col sm:flex-row">
                                                 {/* Left Indicator bar with Category Icon */}
-                                                <div className={`w-1 sm:w-2 ${kudo.category === 'Innovation' ? 'bg-amber-500' : kudo.category === 'Leadership' ? 'bg-indigo-500' : kudo.category === 'Efficiency' ? 'bg-emerald-500' : 'bg-blue-500'}`} />
+                                                <div className={`w-1 sm:w-2 ${kudo.category === 'Innovation' ? 'bg-amber-500' : kudo.category === 'Leadership' ? 'bg-blue-500' : kudo.category === 'Efficiency' ? 'bg-emerald-500' : 'bg-blue-500'}`} />
                                                 
                                                 <div className="flex-1 p-6">
                                                     <div className="flex justify-between items-start mb-4">
@@ -253,12 +253,12 @@ export function KudosWall() {
                                                                 <p className="text-sm">
                                                                     <span className="font-black text-slate-900">{kudo.sender.firstName}</span>
                                                                     <span className="text-slate-400 mx-2 font-medium">a envoyé un Kudo à</span>
-                                                                    <span className="font-black text-indigo-600">{kudo.receiver.firstName} {kudo.receiver.lastName}</span>
+                                                                    <span className="font-black text-blue-600">{kudo.receiver.firstName} {kudo.receiver.lastName}</span>
                                                                 </p>
                                                                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Il y a {idx + 1} heures</p>
                                                             </div>
                                                         </div>
-                                                        <div className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter ${kudo.category === 'Innovation' ? 'bg-amber-100 text-amber-700' : kudo.category === 'Leadership' ? 'bg-indigo-100 text-indigo-700' : kudo.category === 'Efficiency' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}`}>
+                                                        <div className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter ${kudo.category === 'Innovation' ? 'bg-amber-100 text-amber-700' : kudo.category === 'Leadership' ? 'bg-blue-100 text-blue-700' : kudo.category === 'Efficiency' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}`}>
                                                             {kudo.category}
                                                         </div>
                                                     </div>
@@ -273,7 +273,7 @@ export function KudosWall() {
                                                             <button className="flex items-center gap-1.5 text-[11px] font-black text-slate-400 hover:text-rose-500 transition-colors">
                                                                 <Heart size={14} /> J'aime
                                                             </button>
-                                                            <button className="flex items-center gap-1.5 text-[11px] font-black text-slate-400 hover:text-indigo-600 transition-colors">
+                                                            <button className="flex items-center gap-1.5 text-[11px] font-black text-slate-400 hover:text-blue-600 transition-colors">
                                                                 <Star size={14} /> Inspirant
                                                             </button>
                                                         </div>

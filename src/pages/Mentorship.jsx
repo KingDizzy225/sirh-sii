@@ -97,18 +97,18 @@ export function Mentorship() {
     return (
         <div className="space-y-8 pb-12">
             {/* Hero Banner */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-purple-800 via-indigo-800 to-blue-700 p-8 text-white shadow-xl">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-sky-800 via-blue-800 to-blue-700 p-8 text-white shadow-xl">
                 <div className="absolute right-0 top-0 opacity-10 pointer-events-none transform translate-x-10 -translate-y-6">
                     <Award size={340} />
                 </div>
                 <div className="relative z-10 max-w-3xl space-y-4">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 backdrop-blur-md border border-white/20 text-xs font-semibold uppercase tracking-wider text-purple-200">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 backdrop-blur-md border border-white/20 text-xs font-semibold uppercase tracking-wider text-sky-200">
                         <Sparkles size={14} className="text-yellow-300" /> Plateforme de Mentorat P2P SII
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
                         Transmettez vos savoirs ou boostez vos compétences
                     </h1>
-                    <p className="text-purple-100 text-sm sm:text-base leading-relaxed">
+                    <p className="text-sky-100 text-sm sm:text-base leading-relaxed">
                         Connectez-vous avec des experts internes, définissez des objectifs d'apprentissage et débloquez de nouvelles compétences dans votre matrice GPEC !
                     </p>
                 </div>
@@ -131,11 +131,11 @@ export function Mentorship() {
             {/* Navigation Tabs */}
             <div className="flex border-b border-slate-200 gap-6">
                 <button onClick={() => setActiveTab('mentors')}
-                    className={`pb-3 text-sm font-semibold transition-all flex items-center gap-2 ${activeTab === 'mentors' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'}`}>
+                    className={`pb-3 text-sm font-semibold transition-all flex items-center gap-2 ${activeTab === 'mentors' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-slate-500 hover:text-slate-800'}`}>
                     <Users size={16} /> Catalogue des Mentors ({mentors.length})
                 </button>
                 <button onClick={() => setActiveTab('active')}
-                    className={`pb-3 text-sm font-semibold transition-all flex items-center gap-2 ${activeTab === 'active' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'}`}>
+                    className={`pb-3 text-sm font-semibold transition-all flex items-center gap-2 ${activeTab === 'active' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-slate-500 hover:text-slate-800'}`}>
                     <Award size={16} /> Mes Mentorats & GPEC ({mentorships.length})
                 </button>
             </div>
@@ -155,11 +155,11 @@ export function Mentorship() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {mentors.filter(m => !searchSkill || m.skills.some(s => s.toLowerCase().includes(searchSkill.toLowerCase()))).map(mentor => (
-                            <Card key={mentor.id} className="border border-slate-200 hover:border-indigo-300 hover:shadow-lg transition-all bg-white flex flex-col justify-between">
+                            <Card key={mentor.id} className="border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all bg-white flex flex-col justify-between">
                                 <CardHeader className="p-6 pb-3">
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-bold flex items-center justify-center text-lg shadow-md shrink-0">
+                                            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-sky-600 to-blue-600 text-white font-bold flex items-center justify-center text-lg shadow-md shrink-0">
                                                 {mentor.firstName[0]}{mentor.lastName[0]}
                                             </div>
                                             <div>
@@ -181,7 +181,7 @@ export function Mentorship() {
                                         <p className="text-[11px] font-bold uppercase text-slate-400 tracking-wider mb-1.5">Compétences proposées</p>
                                         <div className="flex flex-wrap gap-1.5">
                                             {mentor.skills.map((skill, i) => (
-                                                <span key={i} className="text-xs bg-indigo-50 text-indigo-700 font-semibold px-2.5 py-1 rounded-md border border-indigo-100">
+                                                <span key={i} className="text-xs bg-blue-50 text-blue-700 font-semibold px-2.5 py-1 rounded-md border border-blue-100">
                                                     {skill}
                                                 </span>
                                             ))}
@@ -191,7 +191,7 @@ export function Mentorship() {
                                     {/* Le garde portait sur `handleOpenModalForMentor`, qui n'existe
                                         nulle part : le clic levait une erreur au lieu d'ouvrir la
                                         fenêtre. `handleOpenRequestModal` est déclarée plus haut. */}
-                                    <Button onClick={() => handleOpenRequestModal(mentor)} className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md">
+                                    <Button onClick={() => handleOpenRequestModal(mentor)} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md">
                                         <UserCheck size={16} className="mr-2" /> Demander un mentorat
                                     </Button>
                                 </CardContent>
@@ -215,12 +215,12 @@ export function Mentorship() {
                                         <div>
                                             <div className="flex items-center gap-2">
                                                 <h4 className="text-base font-bold text-slate-900">Objectif : {rel.skillName}</h4>
-                                                <Badge className={`text-xs ${rel.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-indigo-100 text-indigo-700'}`}>
+                                                <Badge className={`text-xs ${rel.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-blue-100 text-blue-700'}`}>
                                                     {rel.status}
                                                 </Badge>
                                             </div>
                                             <p className="text-xs text-slate-500 mt-1">{rel.goals}</p>
-                                            <p className="text-xs font-semibold text-indigo-600 mt-2">
+                                            <p className="text-xs font-semibold text-blue-600 mt-2">
                                                 Mentor : {rel.mentor?.firstName} {rel.mentor?.lastName} ({rel.mentor?.positionTitle})
                                             </p>
                                         </div>
@@ -246,10 +246,10 @@ export function Mentorship() {
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
                             className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
-                            <div className="bg-gradient-to-r from-purple-700 to-indigo-700 p-6 text-white flex justify-between items-center">
+                            <div className="bg-gradient-to-r from-sky-700 to-blue-700 p-6 text-white flex justify-between items-center">
                                 <div>
                                     <h3 className="text-lg font-bold">Solliciter un mentorat</h3>
-                                    <p className="text-xs text-purple-200">Mentor : {selectedMentor.firstName} {selectedMentor.lastName}</p>
+                                    <p className="text-xs text-sky-200">Mentor : {selectedMentor.firstName} {selectedMentor.lastName}</p>
                                 </div>
                                 <button onClick={() => setIsRequestModalOpen(false)} className="text-white/80 hover:text-white"><X size={20} /></button>
                             </div>
@@ -272,7 +272,7 @@ export function Mentorship() {
 
                                 <div className="flex justify-end gap-3 pt-2">
                                     <Button type="button" variant="outline" onClick={() => setIsRequestModalOpen(false)}>Annuler</Button>
-                                    <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Envoyer la demande</Button>
+                                    <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-bold">Envoyer la demande</Button>
                                 </div>
                             </form>
                         </motion.div>

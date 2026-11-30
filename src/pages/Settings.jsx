@@ -477,7 +477,7 @@ export function Settings() {
                                                             <td className="px-4 py-3 font-medium">{u.name}</td>
                                                             <td className="px-4 py-3 text-slate-600">{u.email}</td>
                                                             <td className="px-4 py-3">
-                                                                <span className={`px-2 py-0.5 rounded text-xs font-medium ${u.role === 'ADMIN' ? 'bg-purple-100 text-purple-700' :
+                                                                <span className={`px-2 py-0.5 rounded text-xs font-medium ${u.role === 'ADMIN' ? 'bg-sky-100 text-sky-700' :
                                                                     u.role === 'HR' ? 'bg-blue-100 text-blue-700' :
                                                                         'bg-slate-100 text-slate-700'
                                                                     }`}>
@@ -576,7 +576,7 @@ export function Settings() {
                                             </CardDescription>
                                         </div>
                                         {['ADMIN', 'Administrator'].includes(user?.role) && (
-                                            <Button size="sm" onClick={runJobsNow} disabled={isRunningJobs} className="bg-indigo-600 text-white hover:bg-indigo-700 shrink-0">
+                                            <Button size="sm" onClick={runJobsNow} disabled={isRunningJobs} className="bg-blue-600 text-white hover:bg-blue-700 shrink-0">
                                                 {isRunningJobs ? 'Exécution…' : 'Exécuter maintenant'}
                                             </Button>
                                         )}
@@ -661,14 +661,14 @@ export function Settings() {
                                             <CardTitle>Sites de pointage géolocalisés</CardTitle>
                                             <CardDescription>Définissez les lieux où le pointage mobile est considéré comme valide. Un pointage effectué hors du rayon est enregistré mais signalé "Hors zone" à la RH.</CardDescription>
                                         </div>
-                                        <Button size="sm" onClick={() => setIsAddingSite(true)} className="bg-indigo-600 text-white hover:bg-indigo-700">Ajouter un Site</Button>
+                                        <Button size="sm" onClick={() => setIsAddingSite(true)} className="bg-blue-600 text-white hover:bg-blue-700">Ajouter un Site</Button>
                                     </div>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     {isAddingSite && (
-                                        <div className="border-2 border-indigo-200 border-dashed rounded-lg p-4 bg-indigo-50/50">
+                                        <div className="border-2 border-blue-200 border-dashed rounded-lg p-4 bg-blue-50/50">
                                             <form onSubmit={saveWorkSite} className="space-y-4">
-                                                <h4 className="font-semibold text-indigo-900 border-b border-indigo-200 pb-2">Nouveau Site de Pointage</h4>
+                                                <h4 className="font-semibold text-blue-900 border-b border-blue-200 pb-2">Nouveau Site de Pointage</h4>
                                                 <div className="grid gap-4 md:grid-cols-2">
                                                     <div className="space-y-2">
                                                         <label className="text-xs font-medium text-slate-700">Nom du site</label>
@@ -691,7 +691,7 @@ export function Settings() {
                                                     <Button type="button" variant="outline" size="sm" onClick={useMyPosition}>📍 Utiliser ma position actuelle</Button>
                                                     <div className="flex-1" />
                                                     <Button type="button" variant="ghost" size="sm" onClick={() => setIsAddingSite(false)}>Annuler</Button>
-                                                    <Button type="submit" size="sm" className="bg-indigo-600 text-white hover:bg-indigo-700">Enregistrer le Site</Button>
+                                                    <Button type="submit" size="sm" className="bg-blue-600 text-white hover:bg-blue-700">Enregistrer le Site</Button>
                                                 </div>
                                             </form>
                                         </div>
@@ -873,13 +873,13 @@ export function Settings() {
                                             <CardTitle>Webhooks Sortants</CardTitle>
                                             <CardDescription>Envoyez des événements en temps réel vers des outils externes comme Slack ou Microsoft Teams.</CardDescription>
                                         </div>
-                                        <Button size="sm" onClick={() => setIsAddingWebhook(true)} className="bg-indigo-600 text-white hover:bg-indigo-700">Ajouter un Webhook</Button>
+                                        <Button size="sm" onClick={() => setIsAddingWebhook(true)} className="bg-blue-600 text-white hover:bg-blue-700">Ajouter un Webhook</Button>
                                     </div>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="grid gap-4 md:grid-cols-2">
                                         {isAddingWebhook && (
-                                            <div className="border-2 border-indigo-200 border-dashed rounded-lg p-4 bg-indigo-50/50 md:col-span-2">
+                                            <div className="border-2 border-blue-200 border-dashed rounded-lg p-4 bg-blue-50/50 md:col-span-2">
                                                 <form onSubmit={async (e) => {
                                                     e.preventDefault();
                                                     const formData = new FormData(e.target);
@@ -906,7 +906,7 @@ export function Settings() {
                                                         showNotification('Erreur serveur');
                                                     }
                                                 }} className="space-y-4">
-                                                    <h4 className="font-semibold text-indigo-900 border-b border-indigo-200 pb-2">Nouveau Webhook Sortant</h4>
+                                                    <h4 className="font-semibold text-blue-900 border-b border-blue-200 pb-2">Nouveau Webhook Sortant</h4>
                                                     <div className="grid gap-4 md:grid-cols-2">
                                                         <div className="space-y-2">
                                                             <label className="text-xs font-medium text-slate-700">Nom descriptif</label>
@@ -914,7 +914,7 @@ export function Settings() {
                                                         </div>
                                                         <div className="space-y-2">
                                                             <label className="text-xs font-medium text-slate-700">Événement déclencheur</label>
-                                                            <select name="eventType" required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                                                            <select name="eventType" required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                                                                 {catalogueEvenements.map((e) => (
                                                                     <option key={e.type} value={e.type}>{e.libelle} ({e.type})</option>
                                                                 ))}
@@ -935,7 +935,7 @@ export function Settings() {
                                                     </div>
                                                     <div className="flex justify-end gap-2 pt-2">
                                                         <Button type="button" variant="ghost" onClick={() => setIsAddingWebhook(false)}>Annuler</Button>
-                                                        <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white">Enregistrer le Webhook</Button>
+                                                        <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white">Enregistrer le Webhook</Button>
                                                     </div>
                                                 </form>
                                             </div>

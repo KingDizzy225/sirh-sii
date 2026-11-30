@@ -56,15 +56,15 @@ export function VentePriveeStaff() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <Smartphone className="w-7 h-7 text-purple-600" />
+                        <Smartphone className="w-7 h-7 text-sky-600" />
                         Bourse Privilège Staff & Smartphones Reconditionnés Orange
                     </h1>
                     <p className="text-slate-500 text-sm">
                         Accès exclusif aux smartphones haut de gamme de démo et box Fibre reconditionnés garantis 1 an à -70% avec prélèvement sur salaire
                     </p>
                 </div>
-                <div className="p-3 bg-purple-50 border border-purple-200 rounded-xl text-purple-900 text-xs font-semibold flex items-center gap-1">
-                    <Sparkles className="w-4 h-4 text-purple-600" /> {donnees.remisePrivilege || 'Jusqu\'à -70% sur prix public'}
+                <div className="p-3 bg-sky-50 border border-sky-200 rounded-xl text-sky-900 text-xs font-semibold flex items-center gap-1">
+                    <Sparkles className="w-4 h-4 text-sky-600" /> {donnees.remisePrivilege || 'Jusqu\'à -70% sur prix public'}
                 </div>
             </div>
 
@@ -74,7 +74,7 @@ export function VentePriveeStaff() {
                         <Card className="shadow-sm border-t-4 border-t-purple-600">
                             <CardHeader className="pb-2">
                                 <div className="flex items-center justify-between">
-                                    <Badge className="bg-purple-100 text-purple-800 font-bold">Garantie {eq.garantieMois} Mois</Badge>
+                                    <Badge className="bg-sky-100 text-sky-800 font-bold">Garantie {eq.garantieMois} Mois</Badge>
                                     <Badge variant="outline" className="text-slate-600">{eq.stockDisponible} en stock</Badge>
                                 </div>
                                 <CardTitle className="text-base font-bold text-slate-900 mt-2">
@@ -85,12 +85,12 @@ export function VentePriveeStaff() {
                             <CardContent className="space-y-3 text-sm">
                                 <div className="p-2.5 bg-slate-50 rounded-lg space-y-1 text-xs">
                                     <p className="text-slate-400 line-through">Prix marché : {eq.prixPublicMarcheFcfa?.toLocaleString('fr-FR')} FCFA</p>
-                                    <p className="text-xl font-black text-purple-700">
+                                    <p className="text-xl font-black text-sky-700">
                                         {eq.prixStaffSiiFcfa?.toLocaleString('fr-FR')} FCFA
                                     </p>
                                     <p className="text-slate-600">💳 Facilité : {eq.prelevementSalairePossible}</p>
                                 </div>
-                                <Button onClick={() => { setArticleSelectionne(eq); setModalOuverte(true); }} className="w-full bg-purple-600 hover:bg-purple-700 text-white text-xs h-9">
+                                <Button onClick={() => { setArticleSelectionne(eq); setModalOuverte(true); }} className="w-full bg-sky-600 hover:bg-sky-700 text-white text-xs h-9">
                                     Réserver cet Appareil
                                 </Button>
                             </CardContent>
@@ -104,7 +104,7 @@ export function VentePriveeStaff() {
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
                         <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <ShoppingBag className="w-5 h-5 text-purple-600" />
+                            <ShoppingBag className="w-5 h-5 text-sky-600" />
                             Réserver au Tarif Privilège Staff
                         </h3>
                         <p className="text-xs text-slate-600">
@@ -119,12 +119,12 @@ export function VentePriveeStaff() {
                                 <label className="text-xs font-semibold text-slate-700">Agence de Livraison / Retrait</label>
                                 <Input required value={formReservation.agenceRetrait} onChange={(e) => setFormReservation({ ...formReservation, agenceRetrait: e.target.value })} />
                             </div>
-                            <div className="p-3 bg-purple-50 text-purple-900 rounded-lg text-xs">
+                            <div className="p-3 bg-sky-50 text-sky-900 rounded-lg text-xs">
                                 🎁 Le prélèvement sera automatiquement étalé sur vos 3 prochaines fiches de paie sans aucun intérêt.
                             </div>
                             <div className="flex justify-end gap-2 pt-2">
                                 <Button type="button" variant="outline" onClick={() => setModalOuverte(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-purple-600 hover:bg-purple-700 text-white">Confirmer ma Réservation</Button>
+                                <Button type="submit" className="bg-sky-600 hover:bg-sky-700 text-white">Confirmer ma Réservation</Button>
                             </div>
                         </form>
                     </motion.div>

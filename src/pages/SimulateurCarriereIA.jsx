@@ -173,7 +173,7 @@ export function SimulateurCarriereIA() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
               IA Mobilité Interne & GPEC • "Where Next?"
             </span>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
@@ -188,7 +188,7 @@ export function SimulateurCarriereIA() {
         <div className="flex items-center gap-3">
           <Button
             onClick={() => setShowSubmitModal(true)}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs gap-2 font-semibold text-xs"
+            className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xs gap-2 font-semibold text-xs"
           >
             <Send size={14} /> Soumettre ce Projet à la DRH
           </Button>
@@ -199,18 +199,18 @@ export function SimulateurCarriereIA() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* KPI 1 : Matching Score */}
-        <div className="bg-indigo-50/70 border border-indigo-100/80 p-5 rounded-2xl shadow-xs">
+        <div className="bg-blue-50/70 border border-blue-100/80 p-5 rounded-2xl shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
               Adéquation IA (Match)
             </span>
-            <div className="p-2 bg-indigo-100 text-indigo-600 rounded-xl">
+            <div className="p-2 bg-blue-100 text-blue-600 rounded-xl">
               <Sparkles className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-3xl font-extrabold text-slate-900">{matchResult.score}%</span>
-            <span className="text-xs text-indigo-600 font-bold">Base solide</span>
+            <span className="text-xs text-blue-600 font-bold">Base solide</span>
           </div>
           <p className="mt-1 text-xs text-slate-500">
             {matchResult.acquiredCount} compétences sur {matchResult.comps.length} validées
@@ -253,12 +253,12 @@ export function SimulateurCarriereIA() {
         </div>
 
         {/* KPI 4 : Financement FDFP */}
-        <div className="bg-purple-50/70 border border-purple-100/80 p-5 rounded-2xl shadow-xs">
+        <div className="bg-sky-50/70 border border-sky-100/80 p-5 rounded-2xl shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-purple-700 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-sky-700 uppercase tracking-wider">
               Financement FDFP
             </span>
-            <div className="p-2 bg-purple-100 text-purple-600 rounded-xl">
+            <div className="p-2 bg-sky-100 text-sky-600 rounded-xl">
               <Award className="w-5 h-5" />
             </div>
           </div>
@@ -274,7 +274,7 @@ export function SimulateurCarriereIA() {
       {/* Trajectory Selectors: Collaborator + Target Role */}
       <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
         <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
-          <Target className="w-5 h-5 text-indigo-600" />
+          <Target className="w-5 h-5 text-blue-600" />
           Définissez la trajectoire d'évolution :
         </h3>
 
@@ -288,7 +288,7 @@ export function SimulateurCarriereIA() {
             <select
               value={selectedEmpId}
               onChange={(e) => setSelectedEmpId(e.target.value)}
-              className="w-full text-sm font-bold bg-white border border-slate-300 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 truncate"
+              className="w-full text-sm font-bold bg-white border border-slate-300 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 truncate"
             >
               {effectif.slice(0, 60).map((emp) => (
                 <option key={emp.id} value={emp.id}>
@@ -302,14 +302,14 @@ export function SimulateurCarriereIA() {
           </div>
 
           {/* Target Role Selector */}
-          <div className="p-4 bg-indigo-50/60 rounded-xl border-2 border-indigo-300 space-y-2">
-            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block">
+          <div className="p-4 bg-blue-50/60 rounded-xl border-2 border-blue-300 space-y-2">
+            <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block">
               2. Poste Cible Visé dans l'Entreprise
             </span>
             <select
               value={targetRoleKey}
               onChange={(e) => setTargetRoleKey(e.target.value)}
-              className="w-full text-sm font-bold bg-white border border-indigo-300 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm font-bold bg-white border border-blue-300 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {Object.keys(TARGET_ROLES).map((key) => (
                 <option key={key} value={key}>
@@ -317,7 +317,7 @@ export function SimulateurCarriereIA() {
                 </option>
               ))}
             </select>
-            <div className="text-xs text-indigo-700 font-medium">
+            <div className="text-xs text-blue-700 font-medium">
               Classification CCNI cible : <strong>{targetData.categorieCCNI}</strong>
             </div>
           </div>
@@ -332,10 +332,10 @@ export function SimulateurCarriereIA() {
         <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
-              <BrainCircuit className="w-5 h-5 text-indigo-600" />
+              <BrainCircuit className="w-5 h-5 text-blue-600" />
               <h3 className="font-bold text-slate-900 text-base">Diagnostic Détaillé du Skill Gap</h3>
             </div>
-            <Badge className="bg-indigo-50 text-indigo-700 border-indigo-100 text-[11px] font-bold">
+            <Badge className="bg-blue-50 text-blue-700 border-blue-100 text-[11px] font-bold">
               IA Diagnostic
             </Badge>
           </div>
@@ -371,7 +371,7 @@ export function SimulateurCarriereIA() {
         <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-indigo-600" />
+              <BookOpen className="w-5 h-5 text-blue-600" />
               <h3 className="font-bold text-slate-900 text-base">Parcours de Formation FDFP & Accompagnement</h3>
             </div>
             <Badge className="bg-emerald-50 text-emerald-700 border-emerald-100 text-[11px] font-bold">
@@ -381,8 +381,8 @@ export function SimulateurCarriereIA() {
 
           <div className="space-y-3 pt-1">
             {targetData.formationsConseillees.map((f, idx) => (
-              <div key={idx} className="p-3.5 bg-indigo-50/50 rounded-xl border border-indigo-100 flex items-start gap-3 text-xs">
-                <div className="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center flex-shrink-0 text-xs">
+              <div key={idx} className="p-3.5 bg-blue-50/50 rounded-xl border border-blue-100 flex items-start gap-3 text-xs">
+                <div className="w-6 h-6 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center flex-shrink-0 text-xs">
                   {idx + 1}
                 </div>
                 <div>
@@ -407,9 +407,9 @@ export function SimulateurCarriereIA() {
       {showSubmitModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white border border-slate-200 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col">
-            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-indigo-50">
+            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-blue-50">
               <div className="flex items-center gap-2">
-                <Compass className="w-5 h-5 text-indigo-600" />
+                <Compass className="w-5 h-5 text-blue-600" />
                 <h3 className="font-bold text-slate-900 text-base">
                   Transmettre ce Projet d'Évolution
                 </h3>
@@ -424,7 +424,7 @@ export function SimulateurCarriereIA() {
                 Vous allez formaliser la trajectoire de carrière de <strong>{selectedEmp.firstName} {selectedEmp.lastName}</strong> vers le poste cible de :
               </p>
 
-              <div className="p-3 bg-indigo-50 rounded-xl font-bold text-indigo-700 text-sm">
+              <div className="p-3 bg-blue-50 rounded-xl font-bold text-blue-700 text-sm">
                 {targetData.titre}
               </div>
 
@@ -436,7 +436,7 @@ export function SimulateurCarriereIA() {
                   rows={3}
                   required
                   defaultValue={`Validation du projet de montée en compétences pour ${selectedEmp.firstName} ${selectedEmp.lastName}. Pré-inscription aux modules FDFP validée.`}
-                  className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -451,7 +451,7 @@ export function SimulateurCarriereIA() {
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl gap-2 font-bold"
+                  className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl gap-2 font-bold"
                 >
                   <Send size={14} /> Transmettre à la DRH
                 </Button>

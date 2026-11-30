@@ -169,12 +169,12 @@ export function ComiteCSST() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               PV Transmis à l'Inspection
             </span>
-            <div className="p-2 bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-lg">
+            <div className="p-2 bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 rounded-lg">
               <FileText className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-purple-600 dark:text-purple-400 mt-2">100%</p>
-          <p className="text-xs text-purple-600 dark:text-purple-400 font-medium mt-1">Transmissions sous 15 jours légaux</p>
+          <p className="text-3xl font-extrabold text-sky-600 dark:text-sky-400 mt-2">100%</p>
+          <p className="text-xs text-sky-600 dark:text-sky-400 font-medium mt-1">Transmissions sous 15 jours légaux</p>
         </div>
 
         <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">

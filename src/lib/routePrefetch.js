@@ -1,7 +1,8 @@
 /**
  * Préchargement silencieux des chunks JS des routes les plus fréquentées.
- * Déclenché au survol (onMouseEnter) ou au focus clavier (onFocus) des liens
- * de navigation : le module est déjà en cache navigateur avant même le clic.
+ * - Au survol / focus clavier dans la Sidebar et la palette ⌘K (`prefetchRoute`)
+ * - En arrière-plan lorsque le navigateur est inactif (`prefetchCoreRoutesOnIdle`),
+ *   en respectant le mode économie de données (`navigator.connection.saveData`).
  */
 const prefetched = new Set();
 
@@ -26,6 +27,21 @@ const ROUTE_LOADERS = {
     '/remuneration': () => import('../pages/Remuneration'),
     '/virements': () => import('../pages/Virements'),
     '/employee-portal': () => import('../pages/EmployeePortal'),
+    '/suivi-cdd': () => import('../pages/SuiviCdd'),
+    '/prets': () => import('../pages/Prets'),
+    '/jours-feries': () => import('../pages/JoursFeries'),
+    '/fiches-poste': () => import('../pages/FichesPoste'),
+    '/procedures': () => import('../pages/Procedures'),
+    '/delegations': () => import('../pages/Delegations'),
+    '/signataires': () => import('../pages/Signataires'),
+    '/pieces-echeances': () => import('../pages/PiecesEcheances'),
+    '/workflow-builder': () => import('../pages/WorkflowBuilder'),
+    '/policy-rules': () => import('../pages/PolicyRules'),
+    '/org-simulation': () => import('../pages/OrgSimulation'),
+    '/pay-equity': () => import('../pages/PayEquityScanner'),
+    '/retention-center': () => import('../pages/RetentionCenter'),
+    '/support': () => import('../pages/Support'),
+    '/badges': () => import('../pages/Badges'),
 };
 
 export function prefetchRoute(path) {
@@ -36,4 +52,28 @@ export function prefetchRoute(path) {
     loader().catch(() => {
         prefetched.delete(path);
     });
+}
+
+let idleScheduled = false;
+
+export function prefetchCoreRoutesOnIdle() {
+    if (idleScheduled || typeof window === 'undefined') return;
+    const conn = navigator.connection;
+    if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) {
+        return;
+    }
+    idleScheduled = true;
+
+    const coreRoutes = ['/employees', '/org-chart', '/payroll', '/leaves', '/recruitment'];
+    const run = () => {
+        coreRoutes.forEach((route, idx) => {
+            setTimeout(() => prefetchRoute(route), idx * 450);
+        });
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(run, { timeout: 3000 });
+    } else {
+        setTimeout(run, 1800);
+    }
 }

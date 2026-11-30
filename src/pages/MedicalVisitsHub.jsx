@@ -161,7 +161,7 @@ export function MedicalVisitsHub() {
 
                 <Card className="border border-slate-200 shadow-sm bg-white">
                     <CardContent className="p-5 flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
+                        <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold">
                             <Calendar size={24} />
                         </div>
                         <div>
@@ -239,7 +239,7 @@ export function MedicalVisitsHub() {
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
                             className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
-                            <div className="bg-gradient-to-r from-rose-600 to-pink-600 p-6 text-white flex justify-between items-center">
+                            <div className="bg-gradient-to-r from-rose-600 to-emerald-600 p-6 text-white flex justify-between items-center">
                                 <h3 className="text-lg font-bold">Enregistrer une Visite Médicale</h3>
                                 <button onClick={() => setIsModalOpen(false)} className="text-white/80 hover:text-white"><X size={20} /></button>
                             </div>

@@ -56,7 +56,7 @@ export function Absenteisme() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-black tracking-tight text-slate-900 flex items-center gap-3">
-                        <Activity className="text-violet-600" size={32} />
+                        <Activity className="text-sky-600" size={32} />
                         Absentéisme
                     </h2>
                     <p className="text-slate-500 font-medium max-w-2xl">
@@ -247,7 +247,7 @@ export function Absenteisme() {
                                             />
                                             <Bar dataKey="taux" radius={[6, 6, 0, 0]} barSize={22}>
                                                 {bilan.parMois.map((m) => (
-                                                    <Cell key={m.mois} fill={m.taux > 0 ? '#8b5cf6' : '#e2e8f0'} />
+                                                    <Cell key={m.mois} fill={m.taux > 0 ? '#0284C7' : '#e2e8f0'} />
                                                 ))}
                                             </Bar>
                                         </BarChart>

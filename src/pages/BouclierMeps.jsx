@@ -43,7 +43,7 @@ export function BouclierMeps() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <ShieldCheck className="w-7 h-7 text-indigo-700" />
+                        <ShieldCheck className="w-7 h-7 text-blue-700" />
                         Bouclier Inspection du Travail & Préparation Contrôle MEPS
                     </h1>
                     <p className="text-slate-500 text-sm">
@@ -53,7 +53,7 @@ export function BouclierMeps() {
                 <Button 
                     onClick={telechargerPackOfficiel} 
                     disabled={telechargementPack}
-                    className="bg-indigo-700 hover:bg-indigo-800 text-white flex items-center gap-2 shadow-md"
+                    className="bg-blue-700 hover:bg-blue-800 text-white flex items-center gap-2 shadow-md"
                 >
                     <Download className={`w-4 h-4 ${telechargementPack ? 'animate-bounce' : ''}`} />
                     {telechargementPack ? 'Scellement du Pack PDF...' : 'Générer le Pack Contrôle MEPS (PDF)'}
@@ -62,14 +62,14 @@ export function BouclierMeps() {
 
             {/* Statistiques Métriques */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="bg-gradient-to-br from-indigo-50 to-white border-indigo-200">
+                <Card className="bg-gradient-to-br from-blue-50 to-white border-blue-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-indigo-100 text-indigo-700 rounded-xl">
+                        <div className="p-3 bg-blue-100 text-blue-700 rounded-xl">
                             <Scale className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Indice de Conformité MEPS</p>
-                            <p className="text-2xl font-bold text-indigo-700">{donnees.scoreGlobalConformite}</p>
+                            <p className="text-2xl font-bold text-blue-700">{donnees.scoreGlobalConformite}</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -98,14 +98,14 @@ export function BouclierMeps() {
                     </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-purple-50 to-white border-purple-200">
+                <Card className="bg-gradient-to-br from-sky-50 to-white border-sky-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-purple-100 text-purple-600 rounded-xl">
+                        <div className="p-3 bg-sky-100 text-sky-600 rounded-xl">
                             <Award className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Dernier Quitus Officiel</p>
-                            <p className="text-sm font-bold text-purple-700">Sans Réserve (2026)</p>
+                            <p className="text-sm font-bold text-sky-700">Sans Réserve (2026)</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -114,7 +114,7 @@ export function BouclierMeps() {
             {/* Bannière Scellement Numérique */}
             <div className="bg-slate-900 text-white p-4 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                    <div className="p-2 bg-indigo-500/20 text-indigo-400 rounded-lg">
+                    <div className="p-2 bg-blue-500/20 text-blue-400 rounded-lg">
                         <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
@@ -124,7 +124,7 @@ export function BouclierMeps() {
                         </p>
                     </div>
                 </div>
-                <Badge variant="outline" className="border-indigo-400 text-indigo-300 font-mono text-xs px-3 py-1 shrink-0">
+                <Badge variant="outline" className="border-blue-400 text-blue-300 font-mono text-xs px-3 py-1 shrink-0">
                     Hash : {donnees.packControleGenere?.qrVerification || 'MEPS-VERIFIED'}
                 </Badge>
             </div>
@@ -132,7 +132,7 @@ export function BouclierMeps() {
             {/* Les Pièces Obligatoires */}
             <div className="space-y-4">
                 <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-indigo-700" />
+                    <FileText className="w-5 h-5 text-blue-700" />
                     Check-list des Pièces Réglementaires Exigibles (Code du Travail CI)
                 </h2>
 
@@ -148,7 +148,7 @@ export function BouclierMeps() {
                                                 <div className="flex items-center gap-2">
                                                     <h3 className="font-bold text-slate-900 text-sm">{pc.intitule}</h3>
                                                 </div>
-                                                <p className="text-xs text-indigo-600 font-medium mt-0.5">{pc.baseLegale}</p>
+                                                <p className="text-xs text-blue-600 font-medium mt-0.5">{pc.baseLegale}</p>
                                             </div>
                                             <Badge className={estConforme ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}>
                                                 {pc.statutConformite.replace(/_/g, ' ')}
@@ -171,7 +171,7 @@ export function BouclierMeps() {
             {/* Historique des Contrôles Passés */}
             <div className="space-y-4">
                 <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-indigo-700" />
+                    <Clock className="w-5 h-5 text-blue-700" />
                     Historique des Visites d'Inspection & Quitus Officiels
                 </h2>
 

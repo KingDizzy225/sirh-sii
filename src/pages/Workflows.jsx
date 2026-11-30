@@ -52,14 +52,14 @@ const AUTOMATISATIONS = [
         nom: 'Célébrations du jour',
         declencheur: 'Chaque jour, à 07h30',
         effet: 'Annonce anniversaires de naissance et d’ancienneté.',
-        icone: PartyPopper, couleur: 'text-fuchsia-600'
+        icone: PartyPopper, couleur: 'text-emerald-600'
     },
     {
         jobName: 'WEEKLY_DIGEST',
         nom: 'Récapitulatif hebdomadaire',
         declencheur: 'Chaque lundi, à 08h00',
         effet: "Envoie à la RH l'état des demandes à traiter et des échéances de la semaine.",
-        icone: Mail, couleur: 'text-indigo-600'
+        icone: Mail, couleur: 'text-blue-600'
     }
 ];
 
@@ -266,7 +266,7 @@ export function Workflows() {
                                 </div>
                                 {a.lien && (
                                     <a href={a.lien}
-                                        className="text-[11px] font-semibold text-indigo-600 hover:underline shrink-0 mt-1">
+                                        className="text-[11px] font-semibold text-blue-600 hover:underline shrink-0 mt-1">
                                         {a.lienLibelle}
                                     </a>
                                 )}

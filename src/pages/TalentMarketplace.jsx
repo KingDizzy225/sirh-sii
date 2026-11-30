@@ -123,7 +123,7 @@ export function TalentMarketplace() {
                         exit={{ opacity: 0, y: -20 }}
                         className="fixed top-20 right-8 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-semibold flex items-center gap-2.5"
                     >
-                        <Sparkles size={16} className="text-indigo-400" />
+                        <Sparkles size={16} className="text-blue-400" />
                         {notification}
                     </motion.div>
                 )}
@@ -175,13 +175,13 @@ export function TalentMarketplace() {
                 </div>
 
                 <div className="bg-[#F5F3FF] border border-[#EDE9FE] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-purple-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <div className="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-xs">
                         <Sparkles size={20} />
                     </div>
                     <div>
                         <p className="text-xs font-semibold text-slate-600">Match Compétences IA</p>
                         <p className="text-2xl font-black text-slate-900">95%</p>
-                        <p className="text-[11px] text-purple-700 font-semibold">Adéquation automatique</p>
+                        <p className="text-[11px] text-sky-700 font-semibold">Adéquation automatique</p>
                     </div>
                 </div>
 
@@ -240,14 +240,14 @@ export function TalentMarketplace() {
                                     onClick={() => setSelectedMission(m)}
                                     className={`p-4 cursor-pointer transition-all border-l-4 ${
                                         selectedMission?.id === m.id 
-                                            ? 'bg-indigo-50/40 border-l-indigo-600' 
+                                            ? 'bg-blue-50/40 border-l-indigo-600' 
                                             : 'border-l-transparent hover:bg-slate-50'
                                     }`}
                                 >
                                     <div className="flex justify-between items-start gap-2 mb-1.5">
                                         <Badge className={`text-[9px] font-bold uppercase tracking-wider ${
                                             m.status === 'OPEN' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' :
-                                            'bg-indigo-100 text-indigo-800 border-indigo-200'
+                                            'bg-blue-100 text-blue-800 border-blue-200'
                                         }`}>
                                             {m.status === 'OPEN' ? '🟢 Ouverte' : '⚡ En cours'}
                                         </Badge>
@@ -258,12 +258,12 @@ export function TalentMarketplace() {
 
                                     {/* Badge Matching IA */}
                                     {m.topCandidateMatch && (
-                                        <div className="mt-3 flex items-center justify-between p-2 rounded-lg bg-indigo-50/80 border border-indigo-100">
-                                            <div className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-900">
-                                                <Sparkles size={13} className="text-indigo-600" />
+                                        <div className="mt-3 flex items-center justify-between p-2 rounded-lg bg-blue-50/80 border border-blue-100">
+                                            <div className="flex items-center gap-1.5 text-[11px] font-bold text-blue-900">
+                                                <Sparkles size={13} className="text-blue-600" />
                                                 <span>Top Match : {m.topCandidateMatch.name}</span>
                                             </div>
-                                            <Badge className="bg-indigo-600 text-white font-extrabold text-[10px]">
+                                            <Badge className="bg-blue-600 text-white font-extrabold text-[10px]">
                                                 {m.topCandidateMatch.matchScore}% Match
                                             </Badge>
                                         </div>
@@ -290,7 +290,7 @@ export function TalentMarketplace() {
                                 <CardTitle className="text-xl font-black text-slate-900">
                                     {selectedMission.title}
                                 </CardTitle>
-                                <CardDescription className="text-xs font-semibold text-indigo-600">
+                                <CardDescription className="text-xs font-semibold text-blue-600">
                                     {selectedMission.department} • {selectedMission.timeAllocation} ({selectedMission.duration})
                                 </CardDescription>
                             </CardHeader>
@@ -315,7 +315,7 @@ export function TalentMarketplace() {
                                         {selectedMission.requiredSkills.map((s, idx) => (
                                             <div key={idx} className="flex justify-between items-center p-3 rounded-lg border border-slate-200/80 bg-white">
                                                 <span className="text-xs font-bold text-slate-800">{s.name}</span>
-                                                <Badge className="bg-indigo-50 text-indigo-700 font-extrabold text-[10px]">
+                                                <Badge className="bg-blue-50 text-blue-700 font-extrabold text-[10px]">
                                                     Niveau {s.level}/4
                                                 </Badge>
                                             </div>
@@ -325,10 +325,10 @@ export function TalentMarketplace() {
 
                                 {/* Recommandation IA Matchmaking */}
                                 {selectedMission.topCandidateMatch && (
-                                    <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-lg relative overflow-hidden">
+                                    <div className="bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl p-5 shadow-lg relative overflow-hidden">
                                         <div className="flex items-start justify-between relative z-10">
                                             <div>
-                                                <div className="flex items-center gap-2 text-indigo-300 text-xs font-black uppercase tracking-widest">
+                                                <div className="flex items-center gap-2 text-blue-300 text-xs font-black uppercase tracking-widest">
                                                     <Sparkles size={16} /> Recommandation Intelligente du Vivier
                                                 </div>
                                                 <h4 className="text-lg font-black text-white mt-1">
@@ -373,7 +373,7 @@ export function TalentMarketplace() {
                     <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4">
                         <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                             <h3 className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
-                                <Plus size={18} className="text-indigo-600" /> Publier une Mission Interne
+                                <Plus size={18} className="text-blue-600" /> Publier une Mission Interne
                             </h3>
                             <button onClick={() => setIsCreateModalOpen(false)} className="text-slate-400 hover:text-slate-600">
                                 <X size={20} />
@@ -462,7 +462,7 @@ export function TalentMarketplace() {
                                     rows={3}
                                     required
                                     placeholder="Détaillez le rôle et les attentes pour cette mission..."
-                                    className="w-full p-2.5 border border-slate-200 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full p-2.5 border border-slate-200 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-blue-500"
                                 />
                             </div>
 
@@ -470,7 +470,7 @@ export function TalentMarketplace() {
                                 <Button type="button" variant="outline" onClick={() => setIsCreateModalOpen(false)}>
                                     Annuler
                                 </Button>
-                                <Button type="submit" className="bg-indigo-600 text-white font-bold">
+                                <Button type="submit" className="bg-blue-600 text-white font-bold">
                                     Publier sur la Marketplace
                                 </Button>
                             </div>

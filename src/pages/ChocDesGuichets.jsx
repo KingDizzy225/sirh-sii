@@ -77,7 +77,7 @@ export function ChocDesGuichets() {
             <div className="space-y-6">
                 {duels.map(duel => (
                     <Card key={duel.id} className="border-2 border-slate-800 bg-slate-950 text-white shadow-xl overflow-hidden">
-                        <div className="bg-gradient-to-r from-blue-900 via-purple-900 to-red-900 px-6 py-3 flex items-center justify-between text-xs font-semibold">
+                        <div className="bg-gradient-to-r from-blue-900 via-sky-900 to-red-900 px-6 py-3 flex items-center justify-between text-xs font-semibold">
                             <span className="flex items-center gap-2 text-amber-300">
                                 <Flame className="w-4 h-4 text-orange-400 animate-bounce" />
                                 {duel.titre}
@@ -137,7 +137,7 @@ export function ChocDesGuichets() {
                                             size="sm" 
                                             disabled={miseAJourEnCours}
                                             onClick={() => marquerPoints(duel.id, 'A', 'reabonnementsFibre')}
-                                            className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs flex-1"
+                                            className="bg-blue-600 hover:bg-blue-700 text-white text-xs flex-1"
                                         >
                                             +1 Fibre
                                         </Button>
@@ -182,7 +182,7 @@ export function ChocDesGuichets() {
                                             size="sm" 
                                             disabled={miseAJourEnCours}
                                             onClick={() => marquerPoints(duel.id, 'B', 'reabonnementsFibre')}
-                                            className="bg-purple-600 hover:bg-purple-700 text-white text-xs flex-1"
+                                            className="bg-sky-600 hover:bg-sky-700 text-white text-xs flex-1"
                                         >
                                             +1 Fibre
                                         </Button>
@@ -223,7 +223,7 @@ export function ChocDesGuichets() {
                                     <td className="px-4 py-3 font-semibold text-slate-900">{c.agence}</td>
                                     <td className="px-4 py-3 text-emerald-600 font-bold">{c.victoires} V</td>
                                     <td className="px-4 py-3 text-red-500">{c.defaites} D</td>
-                                    <td className="px-4 py-3 font-mono font-bold text-indigo-700">{c.pointsCumules.toLocaleString()} pts</td>
+                                    <td className="px-4 py-3 font-mono font-bold text-blue-700">{c.pointsCumules.toLocaleString()} pts</td>
                                     <td className="px-4 py-3">
                                         <Badge variant="outline" className="text-emerald-700 bg-emerald-50 border-emerald-200">
                                             {c.ratioVictoire}

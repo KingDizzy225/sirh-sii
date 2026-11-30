@@ -62,7 +62,7 @@ export function PublicCareers() {
                     <p className="text-sm text-slate-500">
                         Nous vous recontacterons très prochainement.
                     </p>
-                    <button onClick={() => window.location.href = '/'} className="mt-8 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-6 rounded-lg transition-colors w-full">
+                    <button onClick={() => window.location.href = '/'} className="mt-8 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors w-full">
                         Retour au site principal
                     </button>
                 </motion.div>
@@ -76,14 +76,14 @@ export function PublicCareers() {
             <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
                 <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <div className="bg-indigo-600 p-2 rounded-lg text-white">
+                        <div className="bg-blue-600 p-2 rounded-lg text-white">
                             <Building size={20} />
                         </div>
-                        <span className="font-bold text-xl text-slate-900 tracking-tight">SIRH<span className="text-indigo-600">-SII</span></span>
+                        <span className="font-bold text-xl text-slate-900 tracking-tight">SIRH<span className="text-blue-600">-SII</span></span>
                     </div>
                     <nav className="hidden md:flex items-center gap-6">
-                        <a href="#" className="text-sm font-medium text-slate-600 hover:text-indigo-600">Notre Entreprise</a>
-                        <a href="#" className="text-sm font-medium text-slate-600 hover:text-indigo-600">Nos Valeurs</a>
+                        <a href="#" className="text-sm font-medium text-slate-600 hover:text-blue-600">Notre Entreprise</a>
+                        <a href="#" className="text-sm font-medium text-slate-600 hover:text-blue-600">Nos Valeurs</a>
                     </nav>
                 </div>
             </header>
@@ -92,7 +92,7 @@ export function PublicCareers() {
                 
                 {/* Left Side: Presentation */}
                 <div className="space-y-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold mb-2">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-2">
                         <Briefcase size={16} /> Rejoignez-nous
                     </div>
                     <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
@@ -140,20 +140,20 @@ export function PublicCareers() {
                         
                         <div className="space-y-2">
                             <label className="text-sm font-medium text-slate-700">Votre CV (PDF)</label>
-                            <label className={`block border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center transition-colors cursor-pointer group ${cvFile ? 'border-indigo-500 bg-indigo-50' : 'border-slate-300 hover:bg-slate-50 hover:border-indigo-400'}`}>
+                            <label className={`block border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center transition-colors cursor-pointer group ${cvFile ? 'border-blue-500 bg-blue-50' : 'border-slate-300 hover:bg-slate-50 hover:border-blue-400'}`}>
                                 <input 
                                     type="file" 
                                     className="hidden" 
                                     accept=".pdf" 
                                     onChange={(e) => setCvFile(e.target.files[0])} 
                                 />
-                                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-4 transition-transform group-hover:scale-110 ${cvFile ? 'bg-indigo-600 text-white' : 'bg-indigo-100 text-indigo-600'}`}>
+                                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-4 transition-transform group-hover:scale-110 ${cvFile ? 'bg-blue-600 text-white' : 'bg-blue-100 text-blue-600'}`}>
                                     <Upload size={24} />
                                 </div>
                                 {cvFile ? (
                                     <>
-                                        <p className="text-base font-bold text-indigo-900">{cvFile.name}</p>
-                                        <p className="text-sm text-indigo-600 mt-1">Cliquez pour modifier</p>
+                                        <p className="text-base font-bold text-blue-900">{cvFile.name}</p>
+                                        <p className="text-sm text-blue-600 mt-1">Cliquez pour modifier</p>
                                     </>
                                 ) : (
                                     <>
@@ -167,7 +167,7 @@ export function PublicCareers() {
                         <button 
                             type="submit" 
                             disabled={!cvFile || isSubmitting}
-                            className={`w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-white font-medium transition-all ${!cvFile ? 'bg-slate-300 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700 hover:shadow-lg shadow-indigo-200'}`}
+                            className={`w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-white font-medium transition-all ${!cvFile ? 'bg-slate-300 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700 hover:shadow-lg shadow-blue-200'}`}
                         >
                             {isSubmitting ? (
                                 <>

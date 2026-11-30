@@ -138,7 +138,7 @@ export function StudioOKR() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-indigo-600 text-white rounded-lg shadow-sm">
+            <div className="p-2 bg-blue-600 text-white rounded-lg shadow-sm">
               <Target className="w-6 h-6" />
             </div>
             <div>
@@ -154,14 +154,14 @@ export function StudioOKR() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowSmartAssistant(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 rounded-lg text-sm font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 border border-blue-300 dark:border-blue-700 bg-blue-50/60 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 rounded-lg text-sm font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/60 transition shadow-sm"
           >
-            <Sparkles className="w-4 h-4 text-indigo-600" />
+            <Sparkles className="w-4 h-4 text-blue-600" />
             Formulateur SMART IA
           </button>
           <button
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition shadow-sm"
           >
             <Plus className="w-4 h-4" />
             Nouvel Objectif Stratégique (OKR)
@@ -176,7 +176,7 @@ export function StudioOKR() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Alignement Stratégique
             </span>
-            <div className="p-2 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-lg">
+            <div className="p-2 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-lg">
               <Layers className="w-5 h-5" />
             </div>
           </div>
@@ -217,12 +217,12 @@ export function StudioOKR() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               KRs Déjà Atteints (100%)
             </span>
-            <div className="p-2 bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-lg">
+            <div className="p-2 bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 rounded-lg">
               <CheckCircle2 className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-purple-600 dark:text-purple-400 mt-2">{krsAtteints}</p>
-          <p className="text-xs text-purple-600 dark:text-purple-400 font-medium mt-1">Objectifs d'impact validés</p>
+          <p className="text-3xl font-extrabold text-sky-600 dark:text-sky-400 mt-2">{krsAtteints}</p>
+          <p className="text-xs text-sky-600 dark:text-sky-400 font-medium mt-1">Objectifs d'impact validés</p>
         </div>
       </div>
 
@@ -230,7 +230,7 @@ export function StudioOKR() {
       <div className="flex flex-col md:flex-row gap-3 items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-2">
           <span className="text-xs font-bold text-slate-400 uppercase">Trimestre :</span>
-          <span className="px-3 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs">
+          <span className="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs">
             Q3 - 2026 (En cours)
           </span>
           <span className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium text-xs cursor-pointer">
@@ -242,7 +242,7 @@ export function StudioOKR() {
           <select
             value={selectedPole}
             onChange={(e) => setSelectedPole(e.target.value)}
-            className="px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="TOUS">Tous les Départements & Pôles</option>
             <option value="Réseau Agences">Réseau Agences & Commercial</option>
@@ -263,7 +263,7 @@ export function StudioOKR() {
             <div className="p-5 bg-gradient-to-r from-slate-50 to-white dark:from-slate-850 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                  <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                     {okr.pole}
                   </span>
                   <span className="text-xs text-slate-500">
@@ -271,7 +271,7 @@ export function StudioOKR() {
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Target className="w-5 h-5 text-indigo-600" />
+                  <Target className="w-5 h-5 text-blue-600" />
                   {okr.titre}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -283,11 +283,11 @@ export function StudioOKR() {
               <div className="bg-white dark:bg-slate-800 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 min-w-[200px]">
                 <div className="flex justify-between items-center text-xs mb-1">
                   <span className="text-slate-400 font-medium">Progression OKR</span>
-                  <span className="font-extrabold text-indigo-600 dark:text-indigo-400">{okr.progression}%</span>
+                  <span className="font-extrabold text-blue-600 dark:text-blue-400">{okr.progression}%</span>
                 </div>
                 <div className="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
                   <div
-                    className="h-2 rounded-full bg-indigo-600 transition-all duration-500"
+                    className="h-2 rounded-full bg-blue-600 transition-all duration-500"
                     style={{ width: `${okr.progression}%` }}
                   />
                 </div>
@@ -304,7 +304,7 @@ export function StudioOKR() {
                 {okr.keyResults.map((kr) => (
                   <div
                     key={kr.id}
-                    className="p-3.5 rounded-lg border border-slate-100 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-800 bg-slate-50/50 dark:bg-slate-850/60 transition flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs"
+                    className="p-3.5 rounded-lg border border-slate-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-800 bg-slate-50/50 dark:bg-slate-850/60 transition flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs"
                   >
                     <div className="space-y-1 max-w-xl">
                       <div className="flex items-center gap-2">
@@ -331,7 +331,7 @@ export function StudioOKR() {
                           <div className="w-24 bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                             <div
                               className={`h-1.5 rounded-full ${
-                                kr.progression === 100 ? 'bg-emerald-500' : 'bg-indigo-600'
+                                kr.progression === 100 ? 'bg-emerald-500' : 'bg-blue-600'
                               }`}
                               style={{ width: `${kr.progression}%` }}
                             />
@@ -360,7 +360,7 @@ export function StudioOKR() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-indigo-600" />
+                <Sparkles className="w-5 h-5 text-blue-600" />
                 Assistant IA de Formulation SMART
               </h3>
               <button onClick={() => setShowSmartAssistant(false)} className="text-slate-400 p-1">
@@ -383,7 +383,7 @@ export function StudioOKR() {
                   />
                   <button
                     onClick={handleGenerateSmart}
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold shadow-sm inline-flex items-center gap-1.5"
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-sm inline-flex items-center gap-1.5"
                   >
                     <Sparkles className="w-3.5 h-3.5" /> Convertir SMART
                   </button>
@@ -391,12 +391,12 @@ export function StudioOKR() {
               </div>
 
               {smartResult && (
-                <div className="p-4 bg-indigo-50/70 dark:bg-indigo-950/40 rounded-xl border border-indigo-200 dark:border-indigo-800/60 text-xs space-y-3 animate-in fade-in">
+                <div className="p-4 bg-blue-50/70 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-800/60 text-xs space-y-3 animate-in fade-in">
                   <div>
-                    <span className="font-bold text-indigo-900 dark:text-indigo-200 text-xs uppercase tracking-wider block mb-1">
+                    <span className="font-bold text-blue-900 dark:text-blue-200 text-xs uppercase tracking-wider block mb-1">
                       ✨ Formulation SMART Recommandée :
                     </span>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-850 p-3 rounded-lg border border-indigo-100 dark:border-indigo-900">
+                    <p className="font-bold text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-850 p-3 rounded-lg border border-blue-100 dark:border-blue-900">
                       "{smartResult.formulationSMART}"
                     </p>
                   </div>
@@ -433,7 +433,7 @@ export function StudioOKR() {
                       setShowSmartAssistant(false);
                       setShowAddModal(true);
                     }}
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold shadow-sm"
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-sm"
                   >
                     Insérer comme Résultat Clé
                   </button>
@@ -450,7 +450,7 @@ export function StudioOKR() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Target className="w-5 h-5 text-indigo-600" />
+                <Target className="w-5 h-5 text-blue-600" />
                 Créer un Objectif & Résultat Clé (OKR)
               </h3>
               <button onClick={() => setShowAddModal(false)} className="text-slate-400 p-1">
@@ -504,7 +504,7 @@ export function StudioOKR() {
               </div>
 
               <div className="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-lg space-y-3 border border-slate-200 dark:border-slate-700">
-                <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block">
                   Premier Résultat Clé Chiffré (KR 1) :
                 </span>
 
@@ -568,7 +568,7 @@ export function StudioOKR() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold shadow-sm"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-sm"
                 >
                   Enregistrer l'OKR
                 </button>

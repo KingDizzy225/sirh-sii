@@ -117,7 +117,7 @@ export function ParcoursOnboarding() {
                         exit={{ opacity: 0, y: -20 }}
                         className="fixed top-20 right-8 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2"
                     >
-                        <Sparkles size={18} className="text-indigo-400" />
+                        <Sparkles size={18} className="text-blue-400" />
                         {notification}
                     </motion.div>
                 )}
@@ -127,7 +127,7 @@ export function ParcoursOnboarding() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
-                        <Trophy className="text-indigo-600 h-8 w-8" />
+                        <Trophy className="text-blue-600 h-8 w-8" />
                         Parcours d'Onboarding Gamifié « 30 Jours d'Intégration »
                     </h2>
                     <p className="text-slate-500 text-sm mt-1">
@@ -137,7 +137,7 @@ export function ParcoursOnboarding() {
                 <div className="flex gap-2">
                     <Button 
                         onClick={() => setIsReportModalOpen(true)}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold gap-2 shadow-md shadow-indigo-100"
+                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold gap-2 shadow-md shadow-blue-100"
                     >
                         <FileText size={16} /> Rédiger le Rapport d'Étonnement
                     </Button>
@@ -148,7 +148,7 @@ export function ParcoursOnboarding() {
             <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                        <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest block">
+                        <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest block">
                             Passeport d'Intégration • Semaine 3 en cours
                         </span>
                         <h3 className="text-lg font-black text-slate-900 mt-0.5">
@@ -156,14 +156,14 @@ export function ParcoursOnboarding() {
                         </h3>
                     </div>
                     <div className="flex items-center gap-2">
-                        <span className="text-2xl font-black text-indigo-600">{progressPercent}%</span>
+                        <span className="text-2xl font-black text-blue-600">{progressPercent}%</span>
                         <span className="text-xs text-slate-400 font-bold">({completedTasks}/{totalTasks} missions)</span>
                     </div>
                 </div>
 
                 <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
                     <div 
-                        className="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full rounded-full transition-all duration-500" 
+                        className="bg-gradient-to-r from-blue-500 to-emerald-500 h-full rounded-full transition-all duration-500" 
                         style={{ width: `${progressPercent}%` }}
                     />
                 </div>
@@ -176,8 +176,8 @@ export function ParcoursOnboarding() {
                     <div className="flex items-center gap-2 p-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-bold text-emerald-800">
                         <Laptop size={16} className="text-emerald-600" /> Badge Semaine 2 : Outils Maîtrisés
                     </div>
-                    <div className="flex items-center gap-2 p-2 bg-indigo-50 border border-indigo-200 rounded-xl text-xs font-bold text-indigo-700">
-                        <Trophy size={16} className="text-indigo-600" /> En cours : Premier Succès Binôme
+                    <div className="flex items-center gap-2 p-2 bg-blue-50 border border-blue-200 rounded-xl text-xs font-bold text-blue-700">
+                        <Trophy size={16} className="text-blue-600" /> En cours : Premier Succès Binôme
                     </div>
                     <div className="flex items-center gap-2 p-2 bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold text-slate-400">
                         <CheckCircle2 size={16} /> Badge Final : Période d'Essai Consolidée
@@ -197,7 +197,7 @@ export function ParcoursOnboarding() {
                                     <div className="flex items-center gap-2">
                                         <Badge className={`text-[10px] font-black uppercase ${
                                             week.status === 'COMPLETED' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' :
-                                            week.status === 'IN_PROGRESS' ? 'bg-indigo-100 text-indigo-800 border-indigo-200' :
+                                            week.status === 'IN_PROGRESS' ? 'bg-blue-100 text-blue-800 border-blue-200' :
                                             'bg-slate-100 text-slate-500 border-slate-200'
                                         }`}>
                                             {week.status === 'COMPLETED' ? '✔ Validée' :
@@ -243,23 +243,23 @@ export function ParcoursOnboarding() {
                 <div className="lg:col-span-4 space-y-4">
                     {/* Carte Parrain / Buddy */}
                     <Card className="border-slate-200/80 shadow-sm bg-white overflow-hidden">
-                        <div className="bg-gradient-to-br from-indigo-900 to-slate-900 p-5 text-white">
-                            <span className="text-[10px] font-black uppercase tracking-widest text-indigo-300">
+                        <div className="bg-gradient-to-br from-blue-900 to-slate-900 p-5 text-white">
+                            <span className="text-[10px] font-black uppercase tracking-widest text-blue-300">
                                 Mon Parrain Référent (Buddy)
                             </span>
                             <div className="flex items-center gap-3 mt-3">
-                                <div className="h-12 w-12 rounded-full bg-indigo-500 flex items-center justify-center font-black text-lg text-white">
+                                <div className="h-12 w-12 rounded-full bg-blue-500 flex items-center justify-center font-black text-lg text-white">
                                     AK
                                 </div>
                                 <div>
                                     <h4 className="font-extrabold text-white text-base">Armand Kouassi</h4>
-                                    <p className="text-[11px] text-indigo-200">Directeur Commercial • 6 ans chez SII</p>
+                                    <p className="text-[11px] text-blue-200">Directeur Commercial • 6 ans chez SII</p>
                                 </div>
                             </div>
                         </div>
 
                         <CardContent className="p-4 space-y-3 text-xs">
-                            <div className="bg-indigo-50/60 p-3 rounded-xl border border-indigo-100 text-indigo-900 italic font-medium leading-relaxed">
+                            <div className="bg-blue-50/60 p-3 rounded-xl border border-blue-100 text-blue-900 italic font-medium leading-relaxed">
                                 "Je suis ton point de contact informel pour toute question pratique, culture d'entreprise ou simple café ! N'hésite jamais à me solliciter."
                             </div>
                             <div className="space-y-1.5 text-slate-600">
@@ -277,7 +277,7 @@ export function ParcoursOnboarding() {
 
                     {/* État du Rapport d'Étonnement */}
                     <Card className="border-slate-200/80 shadow-sm bg-white p-5 space-y-3">
-                        <div className="flex items-center gap-2 text-indigo-700 font-extrabold text-xs uppercase tracking-wider">
+                        <div className="flex items-center gap-2 text-blue-700 font-extrabold text-xs uppercase tracking-wider">
                             <FileText size={16} /> Rapport d'Étonnement (J+30)
                         </div>
                         <p className="text-xs text-slate-600 font-medium leading-relaxed">
@@ -292,7 +292,7 @@ export function ParcoursOnboarding() {
                             <Button 
                                 onClick={() => setIsReportModalOpen(true)}
                                 variant="outline" 
-                                className="w-full text-xs font-bold border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100"
+                                className="w-full text-xs font-bold border-blue-200 text-blue-700 bg-blue-50/50 hover:bg-blue-100"
                             >
                                 Compléter mon Rapport d'Étonnement
                             </Button>
@@ -307,7 +307,7 @@ export function ParcoursOnboarding() {
                     <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4">
                         <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                             <h3 className="text-base font-extrabold text-slate-800 flex items-center gap-2">
-                                <FileText size={18} className="text-indigo-600" /> Rapport d'Étonnement des 30 Jours
+                                <FileText size={18} className="text-blue-600" /> Rapport d'Étonnement des 30 Jours
                             </h3>
                             <button onClick={() => setIsReportModalOpen(false)} className="text-slate-400 hover:text-slate-600">
                                 <X size={20} />
@@ -325,7 +325,7 @@ export function ParcoursOnboarding() {
                                     rows={2}
                                     required
                                     placeholder="L'ambiance d'équipe, la clarté des outils, la disponibilité du parrain..."
-                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
+                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                                 />
                             </div>
 
@@ -339,7 +339,7 @@ export function ParcoursOnboarding() {
                                     rows={2}
                                     required
                                     placeholder="Accès informatiques tardifs, documentation manquante..."
-                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
+                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                                 />
                             </div>
 
@@ -353,13 +353,13 @@ export function ParcoursOnboarding() {
                                     rows={2}
                                     required
                                     placeholder="Une idée de nouveau process, de projet transverse..."
-                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
+                                    className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                                 />
                             </div>
 
                             <div className="pt-3 border-t border-slate-100 flex justify-end gap-2">
                                 <Button type="button" variant="outline" onClick={() => setIsReportModalOpen(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 text-white font-bold">Transmettre à la Direction RH</Button>
+                                <Button type="submit" className="bg-blue-600 text-white font-bold">Transmettre à la Direction RH</Button>
                             </div>
                         </form>
                     </div>

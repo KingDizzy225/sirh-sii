@@ -66,7 +66,7 @@ export function AccordsEntrepriseNao() {
             {/* Header Ergonomique */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                 <div className="flex items-center gap-3">
-                    <div className="p-3 bg-indigo-50 text-indigo-700 rounded-xl">
+                    <div className="p-3 bg-blue-50 text-blue-700 rounded-xl">
                         <Handshake className="w-8 h-8" />
                     </div>
                     <div>
@@ -88,14 +88,14 @@ export function AccordsEntrepriseNao() {
 
             {/* KPI Cards avec dégradés légers */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="bg-gradient-to-br from-indigo-50/80 to-white border-indigo-200">
+                <Card className="bg-gradient-to-br from-blue-50/80 to-white border-blue-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-indigo-100 text-indigo-700 rounded-xl">
+                        <div className="p-3 bg-blue-100 text-blue-700 rounded-xl">
                             <Scale className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Taux d'Exécution Global</p>
-                            <p className="text-2xl font-bold text-indigo-700">{stats.tauxGlobalExecutionEngagements || '88.5%'}</p>
+                            <p className="text-2xl font-bold text-blue-700">{stats.tauxGlobalExecutionEngagements || '88.5%'}</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -124,14 +124,14 @@ export function AccordsEntrepriseNao() {
                     </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-purple-50/80 to-white border-purple-200">
+                <Card className="bg-gradient-to-br from-sky-50/80 to-white border-sky-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-purple-100 text-purple-600 rounded-xl">
+                        <div className="p-3 bg-sky-100 text-sky-600 rounded-xl">
                             <Calendar className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">Prochaine Session Paritaire</p>
-                            <p className="text-sm font-bold text-purple-800">25 Novembre 2026</p>
+                            <p className="text-sm font-bold text-sky-800">25 Novembre 2026</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -140,7 +140,7 @@ export function AccordsEntrepriseNao() {
             {/* Sessions de Négociation & Dépôts Légaux */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {sessions.map(s => (
-                    <Card key={s.id} className="border-slate-200 shadow-sm hover:border-indigo-300 transition-colors">
+                    <Card key={s.id} className="border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
                         <CardHeader className="pb-3 border-b border-slate-100 bg-slate-50/50">
                             <div className="flex justify-between items-start">
                                 <div>
@@ -180,7 +180,7 @@ export function AccordsEntrepriseNao() {
                 <CardHeader className="pb-3 border-b border-slate-100">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <CardTitle className="text-lg flex items-center gap-2">
-                            <FileText className="w-5 h-5 text-indigo-700" />
+                            <FileText className="w-5 h-5 text-blue-700" />
                             Feuille de Route & Suivi d'Exécution des Clauses Négociées
                         </CardTitle>
                         <div className="flex items-center gap-2">
@@ -236,7 +236,7 @@ export function AccordsEntrepriseNao() {
                                         </div>
                                         <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                                             <div 
-                                                className={`h-2 rounded-full transition-all duration-500 ${e.statut === 'EFFECTUE' ? 'bg-emerald-500' : 'bg-indigo-600'}`}
+                                                className={`h-2 rounded-full transition-all duration-500 ${e.statut === 'EFFECTUE' ? 'bg-emerald-500' : 'bg-blue-600'}`}
                                                 style={{ width: `${e.tauxRealisation}%` }}
                                             />
                                         </div>

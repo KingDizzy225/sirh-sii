@@ -149,13 +149,13 @@ export function Expenses() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-black tracking-tight text-slate-900 flex items-center gap-3">
-                        <Receipt className="text-indigo-600" size={32} />
+                        <Receipt className="text-blue-600" size={32} />
                         Notes de Frais
                     </h2>
                     <p className="text-slate-500 font-medium">Gestion et remboursement des dépenses professionnelles.</p>
                 </div>
                 <Button 
-                    className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200 h-11 px-6 rounded-xl flex items-center gap-2"
+                    className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-200 h-11 px-6 rounded-xl flex items-center gap-2"
                     onClick={() => setShowAddModal(true)}
                 >
                     <Plus size={18} />
@@ -189,7 +189,7 @@ export function Expenses() {
                 </Card>
                 <Card className="bg-white border-none shadow-sm">
                     <CardContent className="p-6 flex items-center gap-4">
-                        <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl">
+                        <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl">
                             <DollarSign size={24} />
                         </div>
                         <div>
@@ -240,7 +240,7 @@ export function Expenses() {
                                         <tr key={exp.id} className="hover:bg-slate-50/50 transition-colors">
                                             <td className="px-6 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-bold">
+                                                    <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">
                                                         {exp.employee?.[0] || '?'}
                                                     </div>
                                                     <span className="font-bold text-slate-700">{exp.employee || 'Anonyme'}</span>
@@ -337,12 +337,12 @@ export function Expenses() {
                                             />
                                             <label 
                                                 htmlFor="receipt-upload"
-                                                className="block border-2 border-dashed border-slate-200 rounded-3xl p-8 text-center cursor-pointer group-hover:border-indigo-400 group-hover:bg-indigo-50/30 transition-all relative overflow-hidden"
+                                                className="block border-2 border-dashed border-slate-200 rounded-3xl p-8 text-center cursor-pointer group-hover:border-blue-400 group-hover:bg-blue-50/30 transition-all relative overflow-hidden"
                                             >
                                                 {isScanning ? (
                                                     <div className="space-y-3">
-                                                        <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                                                        <p className="text-sm font-bold text-indigo-600">L'IA analyse votre reçu...</p>
+                                                        <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                                                        <p className="text-sm font-bold text-blue-600">L'IA analyse votre reçu...</p>
                                                     </div>
                                                 ) : selectedFile ? (
                                                     <div className="space-y-2">
@@ -352,7 +352,7 @@ export function Expenses() {
                                                     </div>
                                                 ) : (
                                                     <div className="space-y-2">
-                                                        <Upload size={40} className="mx-auto text-slate-300 group-hover:text-indigo-400 group-hover:scale-110 transition-transform" />
+                                                        <Upload size={40} className="mx-auto text-slate-300 group-hover:text-blue-400 group-hover:scale-110 transition-transform" />
                                                         <p className="text-sm font-bold text-slate-500">Cliquez ou glissez votre reçu</p>
                                                         <p className="text-xs text-slate-400">JPG, PNG ou PDF (max 5Mo)</p>
                                                     </div>
@@ -386,7 +386,7 @@ export function Expenses() {
                                                     </div>
                                                     <input 
                                                         type="number" 
-                                                        className="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                                                        className="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-sm font-bold focus:ring-2 focus:ring-blue-500 outline-none transition-all"
                                                         placeholder="0.00"
                                                         value={form.amount}
                                                         onChange={e => setForm({...form, amount: e.target.value})}
@@ -394,7 +394,7 @@ export function Expenses() {
                                                     />
                                                 </div>
                                                 <select 
-                                                    className="bg-slate-50 border-none rounded-xl px-3 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 outline-none cursor-pointer"
+                                                    className="bg-slate-50 border-none rounded-xl px-3 py-3 text-sm font-bold focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"
                                                     value={form.currency}
                                                     onChange={e => setForm({...form, currency: e.target.value})}
                                                 >
@@ -412,7 +412,7 @@ export function Expenses() {
                                                     <Tag size={16} />
                                                 </div>
                                                 <select 
-                                                    className="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 outline-none appearance-none cursor-pointer"
+                                                    className="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-sm font-bold focus:ring-2 focus:ring-blue-500 outline-none appearance-none cursor-pointer"
                                                     value={form.category}
                                                     onChange={e => setForm({...form, category: e.target.value})}
                                                 >
@@ -433,7 +433,7 @@ export function Expenses() {
                                                 </div>
                                                 <input 
                                                     type="text" 
-                                                    className="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 outline-none"
+                                                    className="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-sm font-bold focus:ring-2 focus:ring-blue-500 outline-none"
                                                     placeholder="ex: Uber, Carrefour..."
                                                     value={form.merchant}
                                                     onChange={e => setForm({...form, merchant: e.target.value})}
@@ -450,7 +450,7 @@ export function Expenses() {
                                                 </div>
                                                 <input 
                                                     type="date" 
-                                                    className="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 outline-none"
+                                                    className="w-full bg-slate-50 border-none rounded-xl pl-10 pr-4 py-3 text-sm font-bold focus:ring-2 focus:ring-blue-500 outline-none"
                                                     value={form.date}
                                                     onChange={e => setForm({...form, date: e.target.value})}
                                                     required
@@ -471,7 +471,7 @@ export function Expenses() {
                                     </Button>
                                     <Button 
                                         type="submit" 
-                                        className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white h-12 rounded-2xl font-bold shadow-lg shadow-indigo-200"
+                                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white h-12 rounded-2xl font-bold shadow-lg shadow-blue-200"
                                     >
                                         Soumettre la demande
                                     </Button>

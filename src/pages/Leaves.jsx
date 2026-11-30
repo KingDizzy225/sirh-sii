@@ -440,13 +440,13 @@ END:VCALENDAR`;
                 </div>
 
                 <div className="bg-[#F5F3FF] border border-[#EDE9FE] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-purple-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
+                    <div className="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
                         ⚖️
                     </div>
                     <div>
                         <p className="text-xs font-semibold text-slate-600">Solde Moyen d'Équipe</p>
                         <p className="text-2xl font-black text-slate-900">22.4 <span className="text-sm font-bold text-slate-600">j</span></p>
-                        <p className="text-[11px] text-purple-700 font-semibold">Droits annuels acquis</p>
+                        <p className="text-[11px] text-sky-700 font-semibold">Droits annuels acquis</p>
                     </div>
                 </div>
             </div>
@@ -524,7 +524,7 @@ END:VCALENDAR`;
                                             </TableCell>
                                             <TableCell className="text-right">
                                                 {req.status === 'Approuvé' && (
-                                                    <Button size="sm" variant="outline" className="h-7 text-xs border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100" onClick={() => handleExportICS(req)}>
+                                                    <Button size="sm" variant="outline" className="h-7 text-xs border-blue-200 text-blue-700 bg-blue-50/50 hover:bg-blue-100" onClick={() => handleExportICS(req)}>
                                                         <CalendarIcon size={12} className="mr-1" /> .ics
                                                     </Button>
                                                 )}
@@ -544,11 +544,11 @@ END:VCALENDAR`;
             {/* Tab: Approvals */}
             {isManagerOrAdmin && activeTab === 'approvals' && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                     <Card className="bg-gradient-to-br from-indigo-500 to-indigo-700 text-white border-0 shadow-md">
-                        <CardHeader className="pb-2 text-sm font-medium text-indigo-100">Actions d'Approbation</CardHeader>
+                     <Card className="bg-gradient-to-br from-blue-500 to-blue-700 text-white border-0 shadow-md">
+                        <CardHeader className="pb-2 text-sm font-medium text-blue-100">Actions d'Approbation</CardHeader>
                         <CardContent>
                             <div className="text-4xl font-bold">{pendingApprovals.length}</div>
-                            <p className="text-indigo-200 text-xs mt-1">Demandes de congés de votre équipe en attente.</p>
+                            <p className="text-blue-200 text-xs mt-1">Demandes de congés de votre équipe en attente.</p>
                         </CardContent>
                     </Card>
 

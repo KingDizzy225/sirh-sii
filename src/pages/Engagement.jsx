@@ -129,7 +129,7 @@ export function Engagement() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-                        <Gauge className="h-8 w-8 text-indigo-600" />
+                        <Gauge className="h-8 w-8 text-blue-600" />
                         Engagement des collaborateurs
                     </h2>
                     <p className="text-slate-500 mt-1">
@@ -176,7 +176,7 @@ export function Engagement() {
                     <div className="grid gap-6 md:grid-cols-4">
                         {bloc('Score eNPS', enps === null ? '—' : enps > 0 ? `+${enps}` : `${enps}`,
                             `sur ${reponses.length} réponse(s)`,
-                            <TrendingUp className="h-5 w-5 text-indigo-500" />, couleurEnps(enps))}
+                            <TrendingUp className="h-5 w-5 text-blue-500" />, couleurEnps(enps))}
                         {bloc('Promoteurs', `${part(repartition.promoteur)} %`,
                             `${repartition.promoteur} réponse(s), note 9-10`,
                             <Smile className="h-5 w-5 text-emerald-500" />, 'text-emerald-600')}
@@ -217,7 +217,7 @@ export function Engagement() {
                                                     return d ? `${l} · ${d.date} · ${d.reponses} réponse(s)` : l;
                                                 }}
                                             />
-                                            <Line type="monotone" dataKey="enps" stroke="#6366f1" strokeWidth={2} dot={{ r: 4 }} />
+                                            <Line type="monotone" dataKey="enps" stroke="#002B7F" strokeWidth={2} dot={{ r: 4 }} />
                                         </LineChart>
                                     </ResponsiveContainer>
                                 )}

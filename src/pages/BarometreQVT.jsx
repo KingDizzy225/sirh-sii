@@ -166,11 +166,11 @@ export function BarometreQVT() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Taux de Participation
             </span>
-            <div className="p-2 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-lg">
+            <div className="p-2 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-lg">
               <Users className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-2">86%</p>
+          <p className="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-2">86%</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">122 salariés ont répondu ce mois-ci</p>
         </div>
 
@@ -239,12 +239,12 @@ export function BarometreQVT() {
           <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-indigo-600" /> Climat d'Équipe & Confiance
+                <Users className="w-4 h-4 text-blue-600" /> Climat d'Équipe & Confiance
               </span>
-              <span className="text-xs font-extrabold text-indigo-600">86 / 100</span>
+              <span className="text-xs font-extrabold text-blue-600">86 / 100</span>
             </div>
             <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-              <div className="bg-indigo-500 h-2 rounded-full" style={{ width: '86%' }} />
+              <div className="bg-blue-500 h-2 rounded-full" style={{ width: '86%' }} />
             </div>
             <p className="text-[11px] text-slate-500 mt-2">Solidarité et écoute managériale très bien notées</p>
           </div>

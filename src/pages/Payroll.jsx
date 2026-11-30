@@ -515,7 +515,7 @@ export function Payroll() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
                 <div>
                     <h2 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-                        <PiggyBank className="text-indigo-600 h-9 w-9" />
+                        <PiggyBank className="text-blue-600 h-9 w-9" />
                         Rémunération & Paie
                     </h2>
                     <p className="text-slate-500 mt-1 font-medium">Gérez le calcul de la paie, les exports de fin de période ou le plan annuel d'augmentations.</p>
@@ -545,7 +545,7 @@ export function Payroll() {
                                     : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/50"
                             )}
                         >
-                            <Icon size={18} className={isActive ? "text-indigo-400" : "text-slate-400"} />
+                            <Icon size={18} className={isActive ? "text-blue-400" : "text-slate-400"} />
                             {tab.label}
                         </button>
                     );
@@ -605,14 +605,14 @@ export function Payroll() {
                                     type="month" 
                                     value={selectedMonth}
                                     onChange={(e) => setSelectedMonth(e.target.value)}
-                                    className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                                    className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
                                 />
                             </div>
                             <Button 
                                 onClick={handleRunPayroll} 
                                 disabled={isGenerating || employees.length === 0 || Boolean(clotureMois?.cloturee)}
                                 title={clotureMois?.cloturee ? 'Mois clôturé : la paie ne se relance plus sans réouverture' : undefined}
-                                className="bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 font-bold text-xs py-2 px-4 shadow-sm rounded-lg"
+                                className="bg-blue-600 hover:bg-blue-700 text-white gap-1.5 font-bold text-xs py-2 px-4 shadow-sm rounded-lg"
                             >
                                 {isGenerating ? <span className="animate-spin border-2 border-white border-t-transparent rounded-full w-4 h-4 mr-1"></span> : <PlayCircle size={14} />}
                                 Lancer la Génération de Paie
@@ -637,7 +637,7 @@ export function Payroll() {
                         )}
 
                         {clotureMois && !clotureMois.cloturee && clotureMois.controles?.effectif > 0 && (
-                            <div className="rounded-xl border border-indigo-200 bg-white p-4 space-y-3">
+                            <div className="rounded-xl border border-blue-200 bg-white p-4 space-y-3">
                                 <div className="flex flex-wrap items-center justify-between gap-3">
                                     <p className="text-sm font-bold text-slate-800">
                                         {clotureMois.controles.effectif} bulletin(s) sur {clotureMois.periode} — mois ouvert
@@ -731,7 +731,7 @@ export function Payroll() {
                                                         onChange={(e) => handleVariableChange(emp.id, 'baseSalary', e.target.value)}
                                                         placeholder={emp.baseSalary != null ? `Dossier : ${Math.round(emp.baseSalary).toLocaleString('fr-FR')}` : 'Aucun salaire au dossier'}
                                                         title="Laisser vide pour appliquer le salaire en vigueur à la période"
-                                                        className={cn("w-32 border rounded-lg p-1.5 text-xs font-bold bg-slate-50 focus:ring-1 focus:ring-indigo-500 outline-none",
+                                                        className={cn("w-32 border rounded-lg p-1.5 text-xs font-bold bg-slate-50 focus:ring-1 focus:ring-blue-500 outline-none",
                                                             emp.baseSalary == null ? "border-rose-300 placeholder:text-rose-500" : "border-slate-200")}
                                                     />
                                                 </td>
@@ -826,7 +826,7 @@ export function Payroll() {
                                     <CardDescription>Téléchargement des exports comptables de fin de période.</CardDescription>
                                 </div>
                                 <div className="flex gap-2 flex-wrap">
-                                    <Button variant="outline" size="sm" onClick={handleExportSage} className="border-indigo-200 text-indigo-700 bg-indigo-50 hover:bg-indigo-100 text-xs font-bold">
+                                    <Button variant="outline" size="sm" onClick={handleExportSage} className="border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 text-xs font-bold">
                                         <Download size={14} className="mr-1.5" /> Export Sage L100
                                     </Button>
                                     <Button variant="outline" size="sm" onClick={handleExportCSV} className="border-emerald-200 text-emerald-700 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold">
@@ -863,7 +863,7 @@ export function Payroll() {
                                                         <Button
                                                             onClick={() => remettreBulletin(pay)}
                                                             disabled={remiseEnCours === pay.id}
-                                                            className="bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold py-1 h-8 rounded-lg"
+                                                            className="bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold py-1 h-8 rounded-lg"
                                                         >
                                                             <Send size={13} className="mr-1" />
                                                             {remiseEnCours === pay.id ? 'Lien…' : 'Remettre'}
@@ -892,7 +892,7 @@ export function Payroll() {
                         {/* 3 Téléchargements Fiscaux CI Rapides */}
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                             {/* DISA CNPS */}
-                            <Card className="border-slate-200 shadow-md bg-gradient-to-br from-blue-900 to-indigo-950 text-white rounded-2xl overflow-hidden flex flex-col justify-between">
+                            <Card className="border-slate-200 shadow-md bg-gradient-to-br from-blue-900 to-blue-950 text-white rounded-2xl overflow-hidden flex flex-col justify-between">
                                 <CardHeader className="p-5">
                                     <Badge className="w-fit bg-blue-500/20 text-blue-300 border-blue-400/30 text-[10px] font-bold mb-2">
                                         CNPS Côte d'Ivoire
@@ -944,13 +944,13 @@ export function Payroll() {
                             </Card>
 
                             {/* Sage Paie & Comptabilité */}
-                            <Card className="border-slate-200 shadow-md bg-gradient-to-br from-purple-900 to-slate-950 text-white rounded-2xl overflow-hidden flex flex-col justify-between">
+                            <Card className="border-slate-200 shadow-md bg-gradient-to-br from-sky-900 to-slate-950 text-white rounded-2xl overflow-hidden flex flex-col justify-between">
                                 <CardHeader className="p-5">
-                                    <Badge className="w-fit bg-purple-500/20 text-purple-300 border-purple-400/30 text-[10px] font-bold mb-2">
+                                    <Badge className="w-fit bg-sky-500/20 text-sky-300 border-sky-400/30 text-[10px] font-bold mb-2">
                                         Comptabilité
                                     </Badge>
                                     <CardTitle className="text-lg font-black text-white">Sage Ligne 100</CardTitle>
-                                    <CardDescription className="text-purple-200/80 text-xs mt-1">
+                                    <CardDescription className="text-sky-200/80 text-xs mt-1">
                                         Format d'intégration comptable pour le logiciel Sage Paie (Rubriques 1000, 2000, 4000).
                                     </CardDescription>
                                 </CardHeader>
@@ -962,7 +962,7 @@ export function Payroll() {
                                     </div>
                                     <Button 
                                         onClick={handleExportSage}
-                                        className="w-full bg-purple-500 hover:bg-purple-400 text-white font-bold h-10 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
+                                        className="w-full bg-sky-500 hover:bg-sky-400 text-white font-bold h-10 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
                                     >
                                         <Download size={16} /> Exporter Sage PNM
                                     </Button>
@@ -1035,7 +1035,7 @@ export function Payroll() {
 
                                         <div className="grid gap-4 md:grid-cols-3">
                                             {[
-                                                { titre: 'CNPS à verser', valeur: declaration.aVerser.cnps, detail: `part salariale ${formatCurrency(declaration.totaux.cnpsSalarie)} + part patronale ${formatCurrency(declaration.totaux.cnpsPatronal)}`, couleur: 'text-indigo-700' },
+                                                { titre: 'CNPS à verser', valeur: declaration.aVerser.cnps, detail: `part salariale ${formatCurrency(declaration.totaux.cnpsSalarie)} + part patronale ${formatCurrency(declaration.totaux.cnpsPatronal)}`, couleur: 'text-blue-700' },
                                                 { titre: 'ITS à reverser', valeur: declaration.aVerser.impots, detail: `assiette ${formatCurrency(declaration.totaux.assietteITS)}`, couleur: 'text-rose-700' },
                                                 { titre: 'CMU', valeur: declaration.aVerser.cmu, detail: `${declaration.effectifDeclare} salarié(s) déclaré(s)`, couleur: 'text-emerald-700' }
                                             ].map(k => (
@@ -1244,10 +1244,10 @@ export function Payroll() {
                             <Card className="border-none shadow-sm bg-white">
                                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                                     <CardTitle className="text-xs font-bold text-slate-500 uppercase tracking-widest">Masse salariale projetée</CardTitle>
-                                    <Calculator className="h-4 w-4 text-indigo-500" />
+                                    <Calculator className="h-4 w-4 text-blue-500" />
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="text-2xl font-black text-indigo-600">{formatCurrency(campaignStats.totalProposed)}</div>
+                                    <div className="text-2xl font-black text-blue-600">{formatCurrency(campaignStats.totalProposed)}</div>
                                     <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-1">
                                         +{(campaignStats.budgetConsumed / (campaignStats.totalCurrent || 1) * 100).toFixed(2)} % global
                                     </p>
@@ -1265,7 +1265,7 @@ export function Payroll() {
                                         value={globalBudget}
                                         onChange={(e) => setGlobalBudget(e.target.value)}
                                         placeholder="Montant mensuel décidé"
-                                        className="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-sm font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                                        className="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-sm font-bold focus:outline-none focus:ring-1 focus:ring-blue-500"
                                     />
                                     <p className="text-xs text-slate-500">
                                         Consommé : <span className="font-bold text-slate-800">{formatCurrency(campaignStats.budgetConsumed)}</span>
@@ -1291,8 +1291,8 @@ export function Payroll() {
                                             <TableHead className="w-[220px]">Employé</TableHead>
                                             <TableHead>Département</TableHead>
                                             <TableHead className="text-right">Salaire actuel</TableHead>
-                                            <TableHead className="text-center bg-indigo-50/20 w-[160px]">Augmentation %</TableHead>
-                                            <TableHead className="text-right bg-indigo-50/20 w-[180px]">Nouveau salaire de base</TableHead>
+                                            <TableHead className="text-center bg-blue-50/20 w-[160px]">Augmentation %</TableHead>
+                                            <TableHead className="text-right bg-blue-50/20 w-[180px]">Nouveau salaire de base</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody className="text-xs font-semibold">
@@ -1308,7 +1308,7 @@ export function Payroll() {
                                                         ? <span className="text-rose-600 font-semibold">Non renseigné</span>
                                                         : formatCurrency(emp.currentSalary)}
                                                 </td>
-                                                <td className="p-4 bg-indigo-50/10">
+                                                <td className="p-4 bg-blue-50/10">
                                                     <div className="flex items-center justify-center gap-1.5">
                                                         <input
                                                             type="number"
@@ -1316,12 +1316,12 @@ export function Payroll() {
                                                             value={emp.proposedIncreasePercentage}
                                                             disabled={emp.currentSalary == null}
                                                             onChange={(e) => handleIncreaseChange(emp.id, e.target.value)}
-                                                            className="w-16 border border-slate-200 rounded-lg p-1.5 text-center text-xs font-bold focus:ring-1 focus:ring-indigo-500 outline-none disabled:opacity-40"
+                                                            className="w-16 border border-slate-200 rounded-lg p-1.5 text-center text-xs font-bold focus:ring-1 focus:ring-blue-500 outline-none disabled:opacity-40"
                                                         />
                                                         <span className="text-slate-400 font-bold">%</span>
                                                     </div>
                                                 </td>
-                                                <td className="p-4 text-right font-black text-indigo-700 bg-indigo-50/10">
+                                                <td className="p-4 text-right font-black text-blue-700 bg-blue-50/10">
                                                     {emp.currentSalary == null
                                                         ? '—'
                                                         : formatCurrency(emp.currentSalary * (1 + emp.proposedIncreasePercentage / 100))}
@@ -1388,7 +1388,7 @@ export function Payroll() {
                                     <select
                                         value={advancesFilter}
                                         onChange={e => setAdvancesFilter(e.target.value)}
-                                        className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                                        className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
                                     >
                                         <option value="all">Toutes</option>
                                         <option value="pending">En attente</option>
@@ -1417,7 +1417,7 @@ export function Payroll() {
                                             .filter(a => advancesFilter === 'all' || a.status === advancesFilter)
                                             .map(adv => (
                                             <TableRow key={adv.id} className="hover:bg-slate-50/30 font-semibold">
-                                                <td className="p-4 font-mono text-indigo-700 font-bold">{adv.id}</td>
+                                                <td className="p-4 font-mono text-blue-700 font-bold">{adv.id}</td>
                                                 <td className="p-4 font-bold text-slate-800">{adv.employee}</td>
                                                 <td className="p-4 text-slate-500">{adv.department}</td>
                                                 <td className="p-4 font-black text-slate-900">{formatCurrency(adv.amount)}</td>

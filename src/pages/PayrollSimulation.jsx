@@ -171,7 +171,7 @@ export function PayrollSimulation() {
                     </Button>
                     <Button
                         onClick={() => showNotification("Rapport de simulation financière CODIR exporté en PDF.")}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs gap-2 font-semibold text-xs"
+                        className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xs gap-2 font-semibold text-xs"
                     >
                         <Download size={14} /> Exporter Rapport CODIR (PDF)
                     </Button>
@@ -224,12 +224,12 @@ export function PayrollSimulation() {
                 </div>
 
                 {/* KPI 3 : Charges Sociales Patronales */}
-                <div className="bg-purple-50/70 border border-purple-100/80 p-5 rounded-2xl shadow-xs">
+                <div className="bg-sky-50/70 border border-sky-100/80 p-5 rounded-2xl shadow-xs">
                     <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-purple-700 uppercase tracking-wider">
+                        <span className="text-xs font-semibold text-sky-700 uppercase tracking-wider">
                             Cotisations CNPS + FDFP
                         </span>
-                        <div className="p-2 bg-purple-100 text-purple-600 rounded-xl">
+                        <div className="p-2 bg-sky-100 text-sky-600 rounded-xl">
                             <Scale className="w-5 h-5" />
                         </div>
                     </div>
@@ -272,10 +272,10 @@ export function PayrollSimulation() {
                 <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-6">
                     <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                         <div className="flex items-center gap-2">
-                            <Sliders className="text-indigo-600" size={18} />
+                            <Sliders className="text-blue-600" size={18} />
                             <h3 className="font-bold text-slate-900 text-base">Leviers de Simulation</h3>
                         </div>
-                        <Badge className="bg-indigo-50 text-indigo-700 border-indigo-100 font-bold text-[11px]">
+                        <Badge className="bg-blue-50 text-blue-700 border-blue-100 font-bold text-[11px]">
                             Temps Réel
                         </Badge>
                     </div>
@@ -284,7 +284,7 @@ export function PayrollSimulation() {
                     <div className="space-y-2">
                         <div className="flex justify-between items-center text-xs">
                             <span className="font-bold text-slate-700">Augmentation Collective Générale</span>
-                            <span className="font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                            <span className="font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
                                 +{increasePct}%
                             </span>
                         </div>
@@ -295,7 +295,7 @@ export function PayrollSimulation() {
                             step="0.5"
                             value={increasePct}
                             onChange={(e) => setIncreasePct(parseFloat(e.target.value))}
-                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                         />
                         <div className="flex justify-between text-[10px] text-slate-400">
                             <span>0% (Gel salarial)</span>
@@ -308,7 +308,7 @@ export function PayrollSimulation() {
                     <div className="space-y-2">
                         <div className="flex justify-between items-center text-xs">
                             <span className="font-bold text-slate-700">Indemnité Transport Additionnelle</span>
-                            <span className="font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                            <span className="font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
                                 +{transportBonus.toLocaleString()} FCFA / mois
                             </span>
                         </div>
@@ -319,7 +319,7 @@ export function PayrollSimulation() {
                             step="5000"
                             value={transportBonus}
                             onChange={(e) => setTransportBonus(parseInt(e.target.value))}
-                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                         />
                         <div className="flex justify-between text-[10px] text-slate-400">
                             <span>0 FCFA</span>
@@ -332,7 +332,7 @@ export function PayrollSimulation() {
                     <div className="space-y-2">
                         <div className="flex justify-between items-center text-xs">
                             <span className="font-bold text-slate-700">Recrutements Nets Prévus</span>
-                            <span className="font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                            <span className="font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
                                 +{newHiresCount} collaborateurs
                             </span>
                         </div>
@@ -343,7 +343,7 @@ export function PayrollSimulation() {
                             step="1"
                             value={newHiresCount}
                             onChange={(e) => setNewHiresCount(parseInt(e.target.value))}
-                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                         />
                         <div className="flex justify-between text-[10px] text-slate-400">
                             <span>0 recrutement</span>
@@ -356,7 +356,7 @@ export function PayrollSimulation() {
                     <div className="space-y-2">
                         <div className="flex justify-between items-center text-xs">
                             <span className="font-bold text-slate-700">Enveloppe Primes & Gratification</span>
-                            <span className="font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                            <span className="font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
                                 {performancePoolMillions} Millions FCFA
                             </span>
                         </div>
@@ -367,7 +367,7 @@ export function PayrollSimulation() {
                             step="5"
                             value={performancePoolMillions}
                             onChange={(e) => setPerformancePoolMillions(parseInt(e.target.value))}
-                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                         />
                         <div className="flex justify-between text-[10px] text-slate-400">
                             <span>0 M</span>
@@ -389,7 +389,7 @@ export function PayrollSimulation() {
                             <span>Surcoût patronal (CNPS/FDFP) :</span>
                             <span className="font-bold text-slate-900">+{(monthlyPatronalDifference / 1000000).toFixed(2)} M FCFA</span>
                         </div>
-                        <div className="flex justify-between text-indigo-900 font-extrabold pt-2 border-t border-slate-200">
+                        <div className="flex justify-between text-blue-900 font-extrabold pt-2 border-t border-slate-200">
                             <span>Total Surcoût Annuel :</span>
                             <span className="text-sm">+{(annualDifference / 1000000).toFixed(2)} M FCFA</span>
                         </div>
@@ -424,7 +424,7 @@ export function PayrollSimulation() {
                                     />
                                     <Legend wrapperStyle={{ fontSize: 12, paddingTop: 10 }} />
                                     <Bar dataKey="actuel" name="Masse Actuelle" fill="#94a3b8" radius={[6, 6, 0, 0]} />
-                                    <Bar dataKey="simule" name="Masse Simulée" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                                    <Bar dataKey="simule" name="Masse Simulée" fill="#002B7F" radius={[6, 6, 0, 0]} />
                                 </ReBarChart>
                             </ResponsiveContainer>
                         </div>
@@ -448,8 +448,8 @@ export function PayrollSimulation() {
                                 <AreaChart data={monthlyProjectionData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                                     <defs>
                                         <linearGradient id="colorSimule" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.2}/>
-                                            <stop offset="95%" stopColor="#4f46e5" stopOpacity={0}/>
+                                            <stop offset="5%" stopColor="#002B7F" stopOpacity={0.2}/>
+                                            <stop offset="95%" stopColor="#002B7F" stopOpacity={0}/>
                                         </linearGradient>
                                     </defs>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -459,7 +459,7 @@ export function PayrollSimulation() {
                                         formatter={(val) => [`${val} M FCFA`, 'Coût Employeur']}
                                         contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}
                                     />
-                                    <Area type="monotone" dataKey="simule" name="Coût Simulé" stroke="#4f46e5" strokeWidth={2.5} fillOpacity={1} fill="url(#colorSimule)" />
+                                    <Area type="monotone" dataKey="simule" name="Coût Simulé" stroke="#002B7F" strokeWidth={2.5} fillOpacity={1} fill="url(#colorSimule)" />
                                     <Line type="monotone" dataKey="actuel" name="Budget Antérieur" stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} dot={false} />
                                 </AreaChart>
                             </ResponsiveContainer>
@@ -474,7 +474,7 @@ export function PayrollSimulation() {
             <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <Users className="text-indigo-600" size={18} />
+                        <Users className="text-blue-600" size={18} />
                         <h3 className="font-bold text-slate-900 text-base">
                             Structure de la Masse Salariale par Catégorie Socioprofessionnelle (CSP)
                         </h3>
@@ -502,7 +502,7 @@ export function PayrollSimulation() {
                                         <td className="py-3 px-3 font-bold text-slate-900">{row.csp}</td>
                                         <td className="py-3 px-3 text-slate-700">{row.effectif} collaborateurs</td>
                                         <td className="py-3 px-3 text-slate-500">{row.brutMoyen}</td>
-                                        <td className="py-3 px-3 font-bold text-indigo-600">
+                                        <td className="py-3 px-3 font-bold text-blue-600">
                                             {simVal.toLocaleString('fr-FR')} FCFA
                                         </td>
                                         <td className="py-3 px-3">
@@ -519,25 +519,25 @@ export function PayrollSimulation() {
             </div>
 
             {/* Strategic CODIR Takeaways Box */}
-            <div className="bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/40 border border-indigo-100 rounded-2xl p-6 shadow-xs space-y-3">
-                <div className="flex items-center gap-2 text-indigo-950 font-bold">
-                    <Sparkles className="text-indigo-600" size={20} />
+            <div className="bg-gradient-to-br from-blue-50/50 via-white to-sky-50/40 border border-blue-100 rounded-2xl p-6 shadow-xs space-y-3">
+                <div className="flex items-center gap-2 text-blue-950 font-bold">
+                    <Sparkles className="text-blue-600" size={20} />
                     <span>Recommandations d'Arbitrage pour le Conseil d'Administration</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600 pt-2">
-                    <div className="p-3 bg-white rounded-xl border border-indigo-100 shadow-2xs space-y-1">
+                    <div className="p-3 bg-white rounded-xl border border-blue-100 shadow-2xs space-y-1">
                         <span className="font-bold text-slate-900 block">1. Ratio Masse Salariale / PNB</span>
                         <p className="text-slate-500 leading-relaxed">
                             Le ratio reste soutenable à <strong>31.2% du Produit Net Bancaire</strong>, bien en deçà du seuil d'alerte prudentiel bancaire fixé à 38%.
                         </p>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-indigo-100 shadow-2xs space-y-1">
+                    <div className="p-3 bg-white rounded-xl border border-blue-100 shadow-2xs space-y-1">
                         <span className="font-bold text-slate-900 block">2. Optimisation FDFP</span>
                         <p className="text-slate-500 leading-relaxed">
                             Avec l'augmentation de la masse, le crédit d'impôt formation FDFP s'élève à <strong>17.1 M FCFA</strong>, finançant 100% des certifications prévues.
                         </p>
                     </div>
-                    <div className="p-3 bg-white rounded-xl border border-indigo-100 shadow-2xs space-y-1">
+                    <div className="p-3 bg-white rounded-xl border border-blue-100 shadow-2xs space-y-1">
                         <span className="font-bold text-slate-900 block">3. Revalorisation Transport</span>
                         <p className="text-slate-500 leading-relaxed">
                             L'indemnité transport de <strong>+{transportBonus.toLocaleString()} FCFA</strong> est exonérée d'impôt sur le salaire et de cotisations CNPS, maximisant le pouvoir d'achat net.

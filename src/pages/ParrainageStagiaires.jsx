@@ -53,7 +53,7 @@ export function ParrainageStagiaires() {
     return (
         <div className="p-8 space-y-8 bg-slate-50 min-h-screen">
             {/* Header */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white p-8 rounded-3xl shadow-xl">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-blue-600 via-blue-600 to-blue-700 text-white p-8 rounded-3xl shadow-xl">
                 <div>
                     <div className="flex items-center gap-3">
                         <span className="p-3 rounded-2xl bg-white/20 backdrop-blur-md">

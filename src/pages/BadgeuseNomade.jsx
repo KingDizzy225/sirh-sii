@@ -52,14 +52,14 @@ export function BadgeuseNomade() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <Navigation className="w-7 h-7 text-indigo-600" />
+                        <Navigation className="w-7 h-7 text-blue-600" />
                         Badgeuse Nomade des Caravanes & Street Marketing
                     </h1>
                     <p className="text-slate-500 text-sm">
                         Pointage géolocalisé pour les équipes de stands éphémères et validation automatique des paniers repas
                     </p>
                 </div>
-                <Button onClick={() => setModalOuverte(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-2">
+                <Button onClick={() => setModalOuverte(true)} className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2">
                     <Plus className="w-4 h-4" /> Pointer sur Mon Stand (GPS)
                 </Button>
             </div>
@@ -73,7 +73,7 @@ export function BadgeuseNomade() {
                                     <CardTitle className="text-base font-bold text-slate-900">
                                         {p.animateurNom}
                                     </CardTitle>
-                                    <Badge className="bg-indigo-100 text-indigo-800">
+                                    <Badge className="bg-blue-100 text-blue-800">
                                         <CheckCircle2 className="w-3.5 h-3.5 mr-1 inline" /> {p.statutPointage}
                                     </Badge>
                                 </div>
@@ -104,7 +104,7 @@ export function BadgeuseNomade() {
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
                         <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <Navigation className="w-5 h-5 text-indigo-600" />
+                            <Navigation className="w-5 h-5 text-blue-600" />
                             Pointer Présence Stand Nomade
                         </h3>
                         <form onSubmit={soumettrePointage} className="space-y-3">
@@ -120,12 +120,12 @@ export function BadgeuseNomade() {
                                 <label className="text-xs font-semibold text-slate-700">Emplacement du Stand</label>
                                 <Input required value={formPointage.lieuStand} onChange={(e) => setFormPointage({ ...formPointage, lieuStand: e.target.value })} placeholder="Ex: Marché de Treichville" />
                             </div>
-                            <div className="p-3 bg-indigo-50 text-indigo-900 rounded-lg text-xs">
+                            <div className="p-3 bg-blue-50 text-blue-900 rounded-lg text-xs">
                                 🛰️ Vos coordonnées GPS actuelles seront capturées pour attester de votre prise de poste sur le podium.
                             </div>
                             <div className="flex justify-end gap-2 pt-2">
                                 <Button type="button" variant="outline" onClick={() => setModalOuverte(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white">Confirmer le Pointage</Button>
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white">Confirmer le Pointage</Button>
                             </div>
                         </form>
                     </motion.div>

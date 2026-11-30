@@ -58,14 +58,14 @@ export function RentreeScolaire() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <GraduationCap className="w-7 h-7 text-indigo-600" />
+                        <GraduationCap className="w-7 h-7 text-blue-600" />
                         Pack Rentrée Scolaire SII (Kits & Subvention)
                     </h1>
                     <p className="text-slate-500 text-sm">
                         Fournitures négociées avec les librairies partenaires, subvention employeur et paiement échelonné sur 3 mois sans frais
                     </p>
                 </div>
-                <Button onClick={() => setModalOuverte(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-2">
+                <Button onClick={() => setModalOuverte(true)} className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2">
                     <Plus className="w-4 h-4" /> Commander un Pack Scolaire
                 </Button>
             </div>
@@ -79,7 +79,7 @@ export function RentreeScolaire() {
                                     <CardTitle className="text-base font-bold text-slate-900">
                                         {k.employeNom}
                                     </CardTitle>
-                                    <Badge className="bg-indigo-100 text-indigo-800">
+                                    <Badge className="bg-blue-100 text-blue-800">
                                         <CheckCircle2 className="w-3.5 h-3.5 mr-1 inline" /> {k.statutLivraison}
                                     </Badge>
                                 </div>
@@ -89,7 +89,7 @@ export function RentreeScolaire() {
                                 <div className="p-2.5 bg-slate-50 rounded-lg space-y-1 text-xs text-slate-700">
                                     <p>📦 <strong>Valeur totale kit :</strong> {k.valeurTotaleFcfa?.toLocaleString('fr-FR')} FCFA</p>
                                     <p className="text-emerald-700 font-semibold">🎁 Subvention prise en charge SII : -{k.subventionSiiFcfa?.toLocaleString('fr-FR')} FCFA</p>
-                                    <p className="text-indigo-900 font-bold">💳 Reste à charge : {k.resteAChargeSalarieFcfa?.toLocaleString('fr-FR')} FCFA</p>
+                                    <p className="text-blue-900 font-bold">💳 Reste à charge : {k.resteAChargeSalarieFcfa?.toLocaleString('fr-FR')} FCFA</p>
                                     <p className="text-slate-500 text-[11px]">Échelonnement : {k.formulePrelevement}</p>
                                 </div>
                                 <div className="flex items-center justify-between pt-2 border-t text-xs text-slate-500">
@@ -106,7 +106,7 @@ export function RentreeScolaire() {
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
                         <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <BookOpen className="w-5 h-5 text-indigo-600" />
+                            <BookOpen className="w-5 h-5 text-blue-600" />
                             Réserver un Pack Rentrée Scolaire
                         </h3>
                         <form onSubmit={soumettreCommande} className="space-y-3">
@@ -133,7 +133,7 @@ export function RentreeScolaire() {
                             </div>
                             <div className="flex justify-end gap-2 pt-2">
                                 <Button type="button" variant="outline" onClick={() => setModalOuverte(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white">Confirmer le Pack</Button>
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white">Confirmer le Pack</Button>
                             </div>
                         </form>
                     </motion.div>

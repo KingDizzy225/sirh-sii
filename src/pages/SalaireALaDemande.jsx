@@ -248,7 +248,7 @@ export function SalaireALaDemande() {
         </div>
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm space-y-2">
-          <div className="flex items-center gap-2 text-purple-600 font-bold text-sm">
+          <div className="flex items-center gap-2 text-sky-600 font-bold text-sm">
             <CreditCard className="w-5 h-5" />
             <span>Imputation Paie 100% Automatique</span>
           </div>

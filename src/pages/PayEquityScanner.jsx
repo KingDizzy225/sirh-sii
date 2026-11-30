@@ -78,7 +78,7 @@ export function PayEquityScanner() {
                 <div className="bg-white p-3 border border-slate-200 shadow-xl rounded-lg text-sm">
                     <p className="font-bold text-slate-800">{data.name}</p>
                     <p className="text-slate-500 text-xs">{data.position} ({data.department})</p>
-                    <div className="mt-2 text-indigo-600 font-mono font-bold">{data.salary.toLocaleString()} FCFA</div>
+                    <div className="mt-2 text-blue-600 font-mono font-bold">{data.salary.toLocaleString()} FCFA</div>
                     <div className="text-[10px] text-slate-400">Moyenne du poste: {data.positionAvg.toLocaleString()} FCFA</div>
                 </div>
             );
@@ -177,7 +177,7 @@ export function PayEquityScanner() {
                     <CardContent className="p-6">
                         <div className="flex items-center justify-between space-y-0 pb-2">
                             <p className="text-sm font-medium text-slate-500">Salaire Moyen (Femmes)</p>
-                            <div className="h-2 w-2 rounded-full bg-pink-500" />
+                            <div className="h-2 w-2 rounded-full bg-emerald-500" />
                         </div>
                         <div className="text-2xl font-bold text-slate-900 font-mono">
                             {Math.round(safeDepartments.reduce((sum, d) => sum + (d.avgSalaryWomen || 0), 0) / (safeDepartments.length || 1)).toLocaleString()}
@@ -210,7 +210,7 @@ export function PayEquityScanner() {
                                     <Tooltip content={<CustomTooltip />} cursor={{strokeDasharray: '3 3'}} />
                                     <Legend iconType="circle" />
                                     <Scatter name="Hommes" data={scatterDataM} fill="#3b82f6" opacity={0.6} />
-                                    <Scatter name="Femmes" data={scatterDataF} fill="#ec4899" opacity={0.6} />
+                                    <Scatter name="Femmes" data={scatterDataF} fill="#008000" opacity={0.6} />
                                 </ScatterChart>
                             </ResponsiveContainer>
                         </div>

@@ -92,7 +92,7 @@ export function GestionFDFP() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
-                        <GraduationCap className="text-indigo-600 h-8 w-8" />
+                        <GraduationCap className="text-blue-600 h-8 w-8" />
                         Gestionnaire de Remboursement FDFP &amp; Plan Agréé
                     </h2>
                     <p className="text-slate-500 text-sm mt-1">
@@ -102,7 +102,7 @@ export function GestionFDFP() {
                 <div className="flex gap-2">
                     <Button 
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2 font-bold shadow-md shadow-indigo-100"
+                        className="bg-blue-600 hover:bg-blue-700 text-white gap-2 font-bold shadow-md shadow-blue-100"
                     >
                         <Plus size={16} /> Monter un Dossier FDFP
                     </Button>
@@ -129,12 +129,12 @@ export function GestionFDFP() {
                     </span>
                 </div>
 
-                <div className="bg-indigo-600 text-white p-5 rounded-2xl shadow-lg shadow-indigo-100">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-indigo-200">Taux de Récupération Taxe</span>
+                <div className="bg-blue-600 text-white p-5 rounded-2xl shadow-lg shadow-blue-100">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-blue-200">Taux de Récupération Taxe</span>
                     <div className="text-3xl font-black mt-1">
                         {fdfpBudget.recoveryRate}%
                     </div>
-                    <span className="text-[10px] text-indigo-100 font-medium mt-1 block">
+                    <span className="text-[10px] text-blue-100 font-medium mt-1 block">
                         Objectif annuel DG &gt; 80%
                     </span>
                 </div>
@@ -154,7 +154,7 @@ export function GestionFDFP() {
             <Card className="border-slate-200/80 shadow-sm bg-white">
                 <CardHeader className="border-b pb-3">
                     <CardTitle className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                        <BarChart2 size={18} className="text-indigo-600" /> Bilan Financier FDFP de l'Exercice
+                        <BarChart2 size={18} className="text-blue-600" /> Bilan Financier FDFP de l'Exercice
                     </CardTitle>
                     <CardDescription>Comparaison entre le potentiel cotisé, les remboursements encaissés et le reliquat</CardDescription>
                 </CardHeader>
@@ -166,7 +166,7 @@ export function GestionFDFP() {
                                 <XAxis dataKey="name" tick={{ fontSize: 11, fontWeight: 'bold', fill: '#64748b' }} />
                                 <YAxis tickFormatter={(v) => `${(v / 1000000).toFixed(1)}M`} tick={{ fontSize: 10, fill: '#94a3b8' }} />
                                 <Tooltip formatter={(val) => `${Number(val).toLocaleString()} FCFA`} />
-                                <Bar dataKey="montant" fill="#6366f1" radius={[8, 8, 0, 0]} />
+                                <Bar dataKey="montant" fill="#002B7F" radius={[8, 8, 0, 0]} />
                             </BarChart>
                         </ResponsiveContainer>
                     </div>
@@ -178,7 +178,7 @@ export function GestionFDFP() {
                 <CardHeader className="border-b pb-4">
                     <CardTitle className="text-base font-bold text-slate-900 flex items-center justify-between">
                         <span>Dossiers d'Agrément &amp; Remboursement</span>
-                        <Badge className="bg-indigo-50 text-indigo-700 font-bold border-indigo-200">
+                        <Badge className="bg-blue-50 text-blue-700 font-bold border-blue-200">
                             {dossiers.length} dossiers instruits
                         </Badge>
                     </CardTitle>
@@ -199,7 +199,7 @@ export function GestionFDFP() {
                         <tbody className="divide-y divide-slate-100 font-medium">
                             {dossiers.map(d => (
                                 <tr key={d.id} className="hover:bg-slate-50/50 transition-colors">
-                                    <td className="p-3.5 font-mono font-bold text-indigo-600">{d.id}</td>
+                                    <td className="p-3.5 font-mono font-bold text-blue-600">{d.id}</td>
                                     <td className="p-3.5">
                                         <div className="font-bold text-slate-900">{d.title}</div>
                                         <div className="text-[10px] text-slate-400 mt-0.5">Participants : {d.keyLearners}</div>
@@ -213,7 +213,7 @@ export function GestionFDFP() {
                                     <td className="p-3.5 text-center">
                                         <Badge className={`text-[9px] font-bold ${
                                             d.status === 'REFUNDED' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' :
-                                            d.status === 'APPROVED' ? 'bg-indigo-100 text-indigo-800 border-indigo-200' :
+                                            d.status === 'APPROVED' ? 'bg-blue-100 text-blue-800 border-blue-200' :
                                             'bg-amber-100 text-amber-800 border-amber-200'
                                         }`}>
                                             {d.status === 'REFUNDED' ? '✔ Remboursé' :
@@ -233,7 +233,7 @@ export function GestionFDFP() {
                     <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4">
                         <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                             <h3 className="text-base font-extrabold text-slate-800 flex items-center gap-2">
-                                <Plus size={18} className="text-indigo-600" /> Monter un Dossier d'Agrément FDFP
+                                <Plus size={18} className="text-blue-600" /> Monter un Dossier d'Agrément FDFP
                             </h3>
                             <button onClick={() => setIsCreateModalOpen(false)} className="text-slate-400 hover:text-slate-600">
                                 <X size={20} />
@@ -262,14 +262,14 @@ export function GestionFDFP() {
                                 </div>
                             </div>
 
-                            <div className="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100 text-[11px] text-indigo-900 font-medium">
+                            <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-100 text-[11px] text-blue-900 font-medium">
                                 <span className="font-bold">Estimation Prise en Charge FDFP : </span>
                                 environ {Math.round(newBudget * 0.9).toLocaleString()} FCFA (90% du coût pédagogique remboursable sur agrément préalable).
                             </div>
 
                             <div className="pt-3 border-t border-slate-100 flex justify-end gap-2">
                                 <Button type="button" variant="outline" onClick={() => setIsCreateModalOpen(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 text-white font-bold">Valider le Dossier FDFP</Button>
+                                <Button type="submit" className="bg-blue-600 text-white font-bold">Valider le Dossier FDFP</Button>
                             </div>
                         </form>
                     </div>

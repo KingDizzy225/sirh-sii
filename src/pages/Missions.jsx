@@ -19,7 +19,7 @@ const date = (d) => (d ? new Date(d).toLocaleDateString('fr-FR', { timeZone: 'UT
 const TONS = {
     DEMANDEE: 'bg-amber-100 text-amber-800',
     AUTORISEE: 'bg-sky-100 text-sky-800',
-    EFFECTUEE: 'bg-indigo-100 text-indigo-800',
+    EFFECTUEE: 'bg-blue-100 text-blue-800',
     SOLDEE: 'bg-emerald-100 text-emerald-800',
     REFUSEE: 'bg-rose-100 text-rose-800',
     ANNULEE: 'bg-slate-100 text-slate-500'

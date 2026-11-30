@@ -176,8 +176,8 @@ export function SimulateurEmbauche() {
     const pieData = [
         { name: 'Salaire Net en Poche', value: payroll.netSalary, color: '#10b981' },
         { name: 'Impôts Salarié (IS + CN + IGR)', value: payroll.totalWorkerTaxes, color: '#f59e0b' },
-        { name: 'Cotisations Sociales Salarié (CNPS + CMU)', value: payroll.cnpsWorker + payroll.cmuWorker, color: '#6366f1' },
-        { name: 'Charges Patronales (CNPS + FDFP + CMU)', value: payroll.totalEmployerCharges, color: '#ec4899' }
+        { name: 'Cotisations Sociales Salarié (CNPS + CMU)', value: payroll.cnpsWorker + payroll.cmuWorker, color: '#002B7F' },
+        { name: 'Charges Patronales (CNPS + FDFP + CMU)', value: payroll.totalEmployerCharges, color: '#008000' }
     ];
 
     const presets = [];
@@ -202,7 +202,7 @@ export function SimulateurEmbauche() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
-                        <Calculator className="text-indigo-600 h-8 w-8" />
+                        <Calculator className="text-blue-600 h-8 w-8" />
                         Simulateur d'Embauche &amp; Négociation Salariale
                     </h2>
                     <p className="text-slate-500 text-sm mt-1">
@@ -225,7 +225,7 @@ export function SimulateurEmbauche() {
                         variant="outline" 
                         size="sm" 
                         onClick={() => handleApplyPreset(p)}
-                        className="text-xs font-semibold bg-white border-slate-200 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 transition-all shrink-0"
+                        className="text-xs font-semibold bg-white border-slate-200 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all shrink-0"
                     >
                         {p.label}
                     </Button>
@@ -240,7 +240,7 @@ export function SimulateurEmbauche() {
                     <Card className="border-slate-200/80 shadow-sm bg-white">
                         <CardHeader className="border-b bg-slate-50/50 pb-4">
                             <CardTitle className="text-base font-bold text-slate-800 flex items-center gap-2">
-                                <ArrowRightLeft size={18} className="text-indigo-600" /> Mode de Négociation
+                                <ArrowRightLeft size={18} className="text-blue-600" /> Mode de Négociation
                             </CardTitle>
                             <CardDescription>Calculez par le Brut proposé ou le Net souhaité</CardDescription>
 
@@ -248,7 +248,7 @@ export function SimulateurEmbauche() {
                                 <button
                                     onClick={() => setMode('gross')}
                                     className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all ${
-                                        mode === 'gross' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                                        mode === 'gross' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                                     }`}
                                 >
                                     Saisie par le BRUT
@@ -270,7 +270,7 @@ export function SimulateurEmbauche() {
                                 <div className="space-y-1.5">
                                     <label className="text-xs font-bold text-slate-700 uppercase tracking-wide flex justify-between">
                                         <span>Salaire Brut Négocié</span>
-                                        <span className="text-indigo-600 font-extrabold">{payroll.grossSalary.toLocaleString()} FCFA</span>
+                                        <span className="text-blue-600 font-extrabold">{payroll.grossSalary.toLocaleString()} FCFA</span>
                                     </label>
                                     <div className="relative">
                                         <Input
@@ -278,7 +278,7 @@ export function SimulateurEmbauche() {
                                             value={grossInput}
                                             onChange={(e) => setGrossInput(Number(e.target.value))}
                                             step="10000"
-                                            className="text-lg font-bold pl-8 text-indigo-700 bg-indigo-50/30 border-indigo-200"
+                                            className="text-lg font-bold pl-8 text-blue-700 bg-blue-50/30 border-blue-200"
                                         />
                                         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">F</span>
                                     </div>
@@ -289,7 +289,7 @@ export function SimulateurEmbauche() {
                                         step="25000"
                                         value={grossInput}
                                         onChange={(e) => setGrossInput(Number(e.target.value))}
-                                        className="w-full accent-indigo-600 cursor-pointer"
+                                        className="w-full accent-blue-600 cursor-pointer"
                                     />
                                 </div>
                             ) : (
@@ -326,14 +326,14 @@ export function SimulateurEmbauche() {
                                     <label className="text-xs font-bold text-slate-700 uppercase tracking-wide">
                                         Situation Familiale &amp; Parts IGR
                                     </label>
-                                    <Badge className="bg-indigo-100 text-indigo-800 text-xs font-bold">
+                                    <Badge className="bg-blue-100 text-blue-800 text-xs font-bold">
                                         {parts} part{parts > 1 ? 's' : ''}
                                     </Badge>
                                 </div>
                                 <select 
                                     value={parts} 
                                     onChange={(e) => setParts(Number(e.target.value))}
-                                    className="w-full p-2.5 rounded-lg border border-slate-200 text-xs font-bold bg-white text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full p-2.5 rounded-lg border border-slate-200 text-xs font-bold bg-white text-slate-700 outline-none focus:ring-2 focus:ring-blue-500"
                                 >
                                     <option value="1">1 part — Célibataire, Divorcé, Veuf sans enfant</option>
                                     <option value="1.5">1,5 part — Célibataire avec 1 enfant à charge</option>
@@ -398,7 +398,7 @@ export function SimulateurEmbauche() {
                         </div>
                         <div className="bg-slate-900 text-white rounded-2xl p-5 shadow-lg shadow-slate-200">
                             <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Coût Total Entreprise</span>
-                            <div className="text-2xl font-black text-indigo-400 mt-1">{payroll.totalEmployerCost.toLocaleString()} F</div>
+                            <div className="text-2xl font-black text-blue-400 mt-1">{payroll.totalEmployerCost.toLocaleString()} F</div>
                             <p className="text-[10px] text-slate-400 font-medium mt-1">Brut + Charges Patronales + Transport</p>
                         </div>
                     </div>
@@ -411,7 +411,7 @@ export function SimulateurEmbauche() {
                     <Card className="border-slate-200/80 shadow-sm bg-white">
                         <CardHeader className="border-b pb-3">
                             <CardTitle className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                                <PieChart size={18} className="text-indigo-600" /> Structure Financière du Coût Total
+                                <PieChart size={18} className="text-blue-600" /> Structure Financière du Coût Total
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-4">
@@ -445,7 +445,7 @@ export function SimulateurEmbauche() {
                         <CardHeader className="border-b pb-4">
                             <CardTitle className="text-base font-bold text-slate-800 flex items-center justify-between">
                                 <span>Bulletin Synthétique &amp; Charges Détaillées</span>
-                                <Badge className="bg-indigo-50 text-indigo-700 font-bold border-indigo-200">
+                                <Badge className="bg-blue-50 text-blue-700 font-bold border-blue-200">
                                     Norme CGI / CNPS CI
                                 </Badge>
                             </CardTitle>
@@ -509,8 +509,8 @@ export function SimulateurEmbauche() {
                             </div>
 
                             {/* Section Charges Patronales */}
-                            <div className="p-3 bg-indigo-50/30">
-                                <div className="font-black text-indigo-900 uppercase tracking-wider text-[10px] mb-2">
+                            <div className="p-3 bg-blue-50/30">
+                                <div className="font-black text-blue-900 uppercase tracking-wider text-[10px] mb-2">
                                     2. Cotisations &amp; Taxes Patronales (Employeur)
                                 </div>
                                 <div className="space-y-1.5 pl-2 text-slate-600">
@@ -538,7 +538,7 @@ export function SimulateurEmbauche() {
                                         <span>FDFP Formation Continue (FPC 1,2%)</span>
                                         <span className="font-mono font-semibold">+{payroll.fdfpFpc.toLocaleString()} FCFA</span>
                                     </div>
-                                    <div className="pt-1.5 border-t border-indigo-200/60 flex justify-between items-center font-bold text-indigo-900">
+                                    <div className="pt-1.5 border-t border-blue-200/60 flex justify-between items-center font-bold text-blue-900">
                                         <span>Total Charges Patronales</span>
                                         <span className="font-mono">+{payroll.totalEmployerCharges.toLocaleString()} FCFA</span>
                                     </div>
@@ -551,7 +551,7 @@ export function SimulateurEmbauche() {
                                     <div>COÛT GLOBAL EMPLOYEUR MENSUEL</div>
                                     <div className="text-[10px] text-slate-400 font-normal">Soit {(payroll.totalEmployerCost * 12).toLocaleString()} FCFA / an</div>
                                 </div>
-                                <span className="font-mono text-xl text-indigo-400">{payroll.totalEmployerCost.toLocaleString()} FCFA</span>
+                                <span className="font-mono text-xl text-blue-400">{payroll.totalEmployerCost.toLocaleString()} FCFA</span>
                             </div>
                         </CardContent>
                     </Card>

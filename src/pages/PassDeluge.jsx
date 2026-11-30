@@ -95,7 +95,7 @@ export function PassDeluge() {
             <Card className="shadow-sm">
                 <CardHeader>
                     <CardTitle className="text-lg font-semibold flex items-center gap-2">
-                        <Car className="w-5 h-5 text-indigo-600" />
+                        <Car className="w-5 h-5 text-blue-600" />
                         Pass VTC Délivrés (Yango Business SII)
                     </CardTitle>
                 </CardHeader>

@@ -119,13 +119,13 @@ export function BilansCarriere() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-xl">
+            <div className="p-2.5 bg-blue-600/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-xl">
               <Compass className="w-7 h-7" />
             </div>
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 Bilans de Carrière & Entretiens Professionnels Obligatoires
-                <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400 border border-indigo-300 dark:border-indigo-800">
+                <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-300 dark:border-blue-800">
                   Légal 2 & 6 Ans
                 </span>
               </h1>
@@ -139,7 +139,7 @@ export function BilansCarriere() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 rounded-xl shadow-sm transition-all"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-xl shadow-sm transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Formaliser un Bilan de Carrière</span>
@@ -210,10 +210,10 @@ export function BilansCarriere() {
         {/* KPI 4 : Bilans 6 Ans Réalisés */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
               États des Lieux 6 Ans
             </span>
-            <div className="p-2 bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-lg">
+            <div className="p-2 bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-lg">
               <GraduationCap className="w-5 h-5" />
             </div>
           </div>
@@ -237,7 +237,7 @@ export function BilansCarriere() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Rechercher par collaborateur, poste, souhait de formation..."
-            className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-900 dark:text-white"
+            className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white"
           />
         </div>
 
@@ -246,7 +246,7 @@ export function BilansCarriere() {
             <button
               onClick={() => setTypeFilter('TOUS')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                typeFilter === 'TOUS' ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                typeFilter === 'TOUS' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
               }`}
             >
               Tous types
@@ -254,7 +254,7 @@ export function BilansCarriere() {
             <button
               onClick={() => setTypeFilter('BILAN_2_ANS')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                typeFilter === 'BILAN_2_ANS' ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                typeFilter === 'BILAN_2_ANS' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
               }`}
             >
               Entretien 2 Ans
@@ -262,7 +262,7 @@ export function BilansCarriere() {
             <button
               onClick={() => setTypeFilter('BILAN_6_ANS')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                typeFilter === 'BILAN_6_ANS' ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                typeFilter === 'BILAN_6_ANS' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
               }`}
             >
               Bilan 6 Ans (Légal)
@@ -317,8 +317,8 @@ export function BilansCarriere() {
                   <td className="py-3.5 px-4">
                     <span className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-full ${
                       b.typeBilan === 'BILAN_6_ANS'
-                        ? 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800'
-                        : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
+                        ? 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300 border border-sky-200 dark:border-sky-800'
+                        : 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
                     }`}>
                       {b.typeBilan === 'BILAN_6_ANS' ? 'Bilan Récapitulatif 6 Ans' : 'Entretien Professionnel 2 Ans'}
                     </span>
@@ -383,7 +383,7 @@ export function BilansCarriere() {
                       <button
                         onClick={() => setSelectedBilanForDetail(b)}
                         title="Consulter le dossier d'entretien complet"
-                        className="p-1.5 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:bg-slate-100 rounded-lg transition-colors"
+                        className="p-1.5 text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-slate-100 rounded-lg transition-colors"
                       >
                         <Eye className="w-4 h-4" />
                       </button>
@@ -394,7 +394,7 @@ export function BilansCarriere() {
                           setTimeout(() => window.print(), 200);
                         }}
                         title="Imprimer l'attestation légale d'entretien de carrière"
-                        className="p-1.5 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:bg-slate-100 rounded-lg transition-colors"
+                        className="p-1.5 text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-slate-100 rounded-lg transition-colors"
                       >
                         <Printer className="w-4 h-4" />
                       </button>
@@ -413,16 +413,16 @@ export function BilansCarriere() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden max-h-[90vh] flex flex-col">
             
-            <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-indigo-50 dark:bg-indigo-950/40">
+            <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-blue-50 dark:bg-blue-950/40">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-indigo-600 text-white rounded-lg">
+                <div className="p-2 bg-blue-600 text-white rounded-lg">
                   <Compass className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 dark:text-white text-base">
                     Formalisation de l'Entretien Professionnel Obligatoire
                   </h3>
-                  <p className="text-xs text-indigo-700 dark:text-indigo-300">
+                  <p className="text-xs text-blue-700 dark:text-blue-300">
                     Bilan légal des perspectives d'évolution & formations
                   </p>
                 </div>
@@ -504,7 +504,7 @@ export function BilansCarriere() {
                       type="checkbox"
                       checked={newBilan.progressionSalariale}
                       onChange={(e) => setNewBilan({ ...newBilan, progressionSalariale: e.target.checked })}
-                      className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4"
+                      className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4"
                     />
                     <span>Progression salariale ou CCNI</span>
                   </label>
@@ -514,7 +514,7 @@ export function BilansCarriere() {
                       type="checkbox"
                       checked={newBilan.progressionProfessionnelle}
                       onChange={(e) => setNewBilan({ ...newBilan, progressionProfessionnelle: e.target.checked })}
-                      className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4"
+                      className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4"
                     />
                     <span>Progression professionnelle (responsabilités)</span>
                   </label>
@@ -524,7 +524,7 @@ export function BilansCarriere() {
                       type="checkbox"
                       checked={newBilan.certificationOuVAE}
                       onChange={(e) => setNewBilan({ ...newBilan, certificationOuVAE: e.target.checked })}
-                      className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4"
+                      className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4"
                     />
                     <span>Obtention d'une certification / VAE</span>
                   </label>
@@ -578,7 +578,7 @@ export function BilansCarriere() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm flex items-center gap-2"
+                  className="px-5 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm flex items-center gap-2"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Enregistrer le Bilan Légal</span>
@@ -597,7 +597,7 @@ export function BilansCarriere() {
             
             <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/60">
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-indigo-600" />
+                <FileText className="w-5 h-5 text-blue-600" />
                 <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                   Compte-Rendu du Bilan Professionnel : {selectedBilanForDetail.employeNom}
                 </h3>
@@ -619,7 +619,7 @@ export function BilansCarriere() {
                 </div>
                 <div>
                   <span className="text-slate-400">Nature du bilan :</span>
-                  <div className="font-bold text-indigo-600">{selectedBilanForDetail.typeBilan === 'BILAN_6_ANS' ? 'Bilan 6 Ans Légal' : 'Entretien 2 Ans'}</div>
+                  <div className="font-bold text-blue-600">{selectedBilanForDetail.typeBilan === 'BILAN_6_ANS' ? 'Bilan 6 Ans Légal' : 'Entretien 2 Ans'}</div>
                 </div>
                 <div>
                   <span className="text-slate-400">Manager Référent :</span>
@@ -627,10 +627,10 @@ export function BilansCarriere() {
                 </div>
               </div>
 
-              <div className="p-3 bg-indigo-50 dark:bg-indigo-950/40 rounded-xl border border-indigo-200 dark:border-indigo-800 space-y-1">
-                <span className="font-bold text-indigo-800 dark:text-indigo-300">Projet Professionnel Exprimé :</span>
+              <div className="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-800 space-y-1">
+                <span className="font-bold text-blue-800 dark:text-blue-300">Projet Professionnel Exprimé :</span>
                 <p className="text-slate-800 dark:text-slate-200 font-medium">{selectedBilanForDetail.projetsAvenir}</p>
-                <div className="pt-2 text-indigo-700 dark:text-indigo-400">
+                <div className="pt-2 text-blue-700 dark:text-blue-400">
                   <strong>Formations souhaitées :</strong> {selectedBilanForDetail.formationsSouhaitees}
                 </div>
               </div>
@@ -649,7 +649,7 @@ export function BilansCarriere() {
                 </div>
                 <div className="text-right">
                   <div className="font-semibold text-slate-500">Pour la Direction RH :</div>
-                  <div className="mt-6 font-mono text-[10px] text-indigo-700 font-bold border border-dashed border-indigo-600 p-1 inline-block">
+                  <div className="mt-6 font-mono text-[10px] text-blue-700 font-bold border border-dashed border-blue-600 p-1 inline-block">
                     VISA RH CERTIFIÉ
                   </div>
                 </div>
@@ -664,7 +664,7 @@ export function BilansCarriere() {
                 </button>
                 <button
                   onClick={() => window.print()}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm flex items-center gap-1.5"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Imprimer le Compte-Rendu Légal</span>

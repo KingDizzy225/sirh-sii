@@ -59,7 +59,7 @@ export function ShiftScheduler() {
                 </div>
                 <button 
                     onClick={handleAddShift}
-                    className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
                 >
                     <Plus size={16} /> Créer un planning
                 </button>
@@ -68,7 +68,7 @@ export function ShiftScheduler() {
             <Card className="shadow-sm border-slate-200">
                 <CardHeader className="bg-slate-50 border-b border-slate-100">
                     <CardTitle className="text-lg flex items-center gap-2">
-                        <Calendar className="text-indigo-500" size={18} /> Semaine en cours
+                        <Calendar className="text-blue-500" size={18} /> Semaine en cours
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-6">
@@ -78,7 +78,7 @@ export function ShiftScheduler() {
                                 <h3 className="font-semibold text-slate-700 mb-2 border-b pb-2">{day}</h3>
                                 <div className="flex-1 flex flex-col gap-2 relative">
                                     {shifts.filter(s => new Date(s.date).getDay() === (idx + 1) % 7).map(s => (
-                                        <div key={s.id} className={`p-2 rounded text-xs font-medium text-left border-l-4 ${s.type === 'Night' ? 'bg-indigo-50 border-indigo-500 text-indigo-700' : 'bg-emerald-50 border-emerald-500 text-emerald-700'}`}>
+                                        <div key={s.id} className={`p-2 rounded text-xs font-medium text-left border-l-4 ${s.type === 'Night' ? 'bg-blue-50 border-blue-500 text-blue-700' : 'bg-emerald-50 border-emerald-500 text-emerald-700'}`}>
                                             <p className="font-bold">{s.employee?.firstName} {s.employee?.lastName}</p>
                                             <p className="flex items-center gap-1 mt-1 opacity-80"><Clock size={10} /> {s.startTime} - {s.endTime}</p>
                                         </div>

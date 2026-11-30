@@ -98,8 +98,8 @@ export function Onboarding() {
                 startDate: new Date(emp.hireDate).toLocaleDateString('fr-FR'),
                 progress,
                 status,
-                iconBg: progress === 100 ? 'bg-emerald-100' : 'bg-indigo-100',
-                iconColor: progress === 100 ? 'text-emerald-600' : 'text-indigo-600',
+                iconBg: progress === 100 ? 'bg-emerald-100' : 'bg-blue-100',
+                iconColor: progress === 100 ? 'text-emerald-600' : 'text-blue-600',
                 tasks: emp.onboardingTasks.map(t => ({
                     id: t.id,
                     name: t.taskName,
@@ -176,11 +176,11 @@ export function Onboarding() {
 
                             <div className="px-6 py-6 overflow-y-auto">
                                 <form id="add-plan-form" onSubmit={handleCreatePlanSubmit} className="space-y-4">
-                                    <div className="p-4 bg-indigo-50 rounded-lg border border-indigo-100 flex gap-3">
-                                        <div className="text-indigo-600 mt-0.5"><Users size={18} /></div>
+                                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-100 flex gap-3">
+                                        <div className="text-blue-600 mt-0.5"><Users size={18} /></div>
                                         <div>
-                                            <p className="text-sm text-indigo-800 font-medium">Modèle de Plan Standard</p>
-                                            <p className="text-xs text-indigo-700/80 mt-0.5">Cela générera automatiquement les tâches d'intégration standards (Accès informatiques, Contrat de travail, Point d'intégration) pour le collaborateur sélectionné.</p>
+                                            <p className="text-sm text-blue-800 font-medium">Modèle de Plan Standard</p>
+                                            <p className="text-xs text-blue-700/80 mt-0.5">Cela générera automatiquement les tâches d'intégration standards (Accès informatiques, Contrat de travail, Point d'intégration) pour le collaborateur sélectionné.</p>
                                         </div>
                                     </div>
 
@@ -195,7 +195,7 @@ export function Onboarding() {
                                                 value={selectedEmployeeId}
                                                 onChange={(e) => setSelectedEmployeeId(e.target.value)}
                                                 required
-                                                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                                                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                                             >
                                                 <option value="">-- Choisir un collaborateur --</option>
                                                 {eligibleEmployees.map(emp => (
@@ -215,7 +215,7 @@ export function Onboarding() {
                                     type="submit" 
                                     form="add-plan-form" 
                                     disabled={eligibleEmployees.length === 0} 
-                                    className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm font-medium"
+                                    className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm font-medium"
                                 >
                                     Générer le Plan
                                 </Button>
@@ -233,7 +233,7 @@ export function Onboarding() {
                 <div className="flex items-center space-x-2">
                     <Button
                         onClick={() => setIsModalOpen(true)}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm flex items-center gap-2 font-medium"
+                        className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm flex items-center gap-2 font-medium"
                     >
                         <Plus size={18} /> Nouveau Plan
                     </Button>
@@ -295,7 +295,7 @@ export function Onboarding() {
                     <CardContent className="pt-6">
                         <div className="space-y-6">
                             {filteredPlans.map((hire) => (
-                                <div key={hire.id} className="border border-slate-200 rounded-lg p-5 hover:border-indigo-200 transition-colors bg-white shadow-sm">
+                                <div key={hire.id} className="border border-slate-200 rounded-lg p-5 hover:border-blue-200 transition-colors bg-white shadow-sm">
                                     <div className="flex items-center justify-between mb-4">
                                         <div className="flex items-center gap-4">
                                             <div className={`w-12 h-12 rounded-full flex items-center justify-center ${hire.iconBg} ${hire.iconColor} font-bold text-lg shadow-sm`}>
@@ -314,7 +314,7 @@ export function Onboarding() {
                                                 <span className="font-bold font-mono">{hire.progress}%</span>
                                                 <div className="w-24 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
                                                     <div
-                                                        className={`h-full rounded-full ${hire.progress === 100 ? 'bg-emerald-500' : 'bg-indigo-500'}`}
+                                                        className={`h-full rounded-full ${hire.progress === 100 ? 'bg-emerald-500' : 'bg-blue-500'}`}
                                                         style={{ width: `${hire.progress}%` }}
                                                     ></div>
                                                 </div>
@@ -335,7 +335,7 @@ export function Onboarding() {
                                                 {task.status !== 'completed' && (
                                                     <button
                                                         onClick={() => handleMarkDone(hire.id, task.id)}
-                                                        className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 px-2 py-1 bg-white border border-slate-200 shadow-sm rounded active:scale-95 transition-transform"
+                                                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 px-2 py-1 bg-white border border-slate-200 shadow-sm rounded active:scale-95 transition-transform"
                                                     >
                                                         Valider
                                                     </button>

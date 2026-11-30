@@ -21,7 +21,7 @@ import { api } from '../lib/api.js';
 const SOURCES = {
     LEGAL_FIXE: { libelle: 'Fixe', classe: 'bg-slate-100 text-slate-600 border-slate-200' },
     LEGAL_MOBILE: { libelle: 'Mobile', classe: 'bg-sky-50 text-sky-700 border-sky-200' },
-    DECRET: { libelle: 'Décret', classe: 'bg-violet-50 text-violet-700 border-violet-200' },
+    DECRET: { libelle: 'Décret', classe: 'bg-sky-50 text-sky-700 border-sky-200' },
     ENTREPRISE: { libelle: 'Entreprise', classe: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
 };
 
@@ -92,7 +92,7 @@ export function JoursFeries() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-black tracking-tight text-slate-900 flex items-center gap-3">
-                        <CalendarDays className="text-indigo-600" size={32} />
+                        <CalendarDays className="text-blue-600" size={32} />
                         Jours fériés
                     </h2>
                     <p className="text-slate-500 font-medium max-w-2xl">

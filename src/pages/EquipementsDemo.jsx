@@ -63,7 +63,7 @@ export function EquipementsDemo() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
                 <div>
                     <div className="flex items-center gap-3">
-                        <span className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600">
+                        <span className="p-2.5 rounded-xl bg-blue-500/10 text-blue-600">
                             <Tag className="w-6 h-6" />
                         </span>
                         <div>
@@ -76,7 +76,7 @@ export function EquipementsDemo() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <Button onClick={() => setModalOuverte(true)} className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2 font-bold shadow-md">
+                    <Button onClick={() => setModalOuverte(true)} className="bg-blue-600 hover:bg-blue-700 text-white gap-2 font-bold shadow-md">
                         <Plus className="w-4 h-4" /> Assigner un Appareil de Démo
                     </Button>
                 </div>
@@ -111,7 +111,7 @@ export function EquipementsDemo() {
                                     size="sm" 
                                     variant="outline" 
                                     onClick={() => restituerCoffre(eq.imei)}
-                                    className="w-full text-xs text-indigo-700 hover:bg-indigo-50 border-indigo-200"
+                                    className="w-full text-xs text-blue-700 hover:bg-blue-50 border-blue-200"
                                 >
                                     <Lock className="w-3.5 h-3.5 mr-1.5" /> Réintégrer au coffre le soir
                                 </Button>
@@ -148,7 +148,7 @@ export function EquipementsDemo() {
 
                             <div className="flex justify-end gap-2 pt-2">
                                 <Button type="button" variant="outline" onClick={() => setModalOuverte(false)}>Annuler</Button>
-                                <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Valider l'assignation</Button>
+                                <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-bold">Valider l'assignation</Button>
                             </div>
                         </form>
                     </motion.div>

@@ -63,7 +63,7 @@ function construireDiapos(b, montrerRemuneration, setMontrerRemuneration, identi
     );
     if (b.arriveeCetteAnnee) {
         diapos.push(
-            <Diapo key="arrivee" fond="bg-gradient-to-br from-sky-500 to-indigo-700">
+            <Diapo key="arrivee" fond="bg-gradient-to-br from-sky-500 to-blue-700">
                 <Petit>Tout a commencé le</Petit>
                 <p className="text-5xl font-black my-4">{new Date(b.arriveeCetteAnnee).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</p>
                 <Petit>Bienvenue dans l'équipe. C'était votre première année.</Petit>
@@ -89,7 +89,7 @@ function construireDiapos(b, montrerRemuneration, setMontrerRemuneration, identi
     }
     if (b.formations) {
         diapos.push(
-            <Diapo key="formations" fond="bg-gradient-to-br from-violet-500 to-fuchsia-700">
+            <Diapo key="formations" fond="bg-gradient-to-br from-sky-500 to-emerald-700">
                 <Petit>Vous avez appris</Petit>
                 <Grand><Compteur valeur={b.formations.heures} decimales={1} /> h</Grand>
                 <Petit>{b.formations.nombre} formation{b.formations.nombre > 1 ? 's' : ''}, dont :</Petit>
@@ -117,7 +117,7 @@ function construireDiapos(b, montrerRemuneration, setMontrerRemuneration, identi
     }
     if (b.reconnaissance?.envoyes > 0) {
         diapos.push(
-            <Diapo key="donne" fond="bg-gradient-to-br from-pink-500 to-purple-700">
+            <Diapo key="donne" fond="bg-gradient-to-br from-emerald-500 to-sky-700">
                 <Petit>Et vous avez remercié</Petit>
                 <Grand><Compteur valeur={b.reconnaissance.colleguesRemercies} /></Grand>
                 <Petit>collègue{b.reconnaissance.colleguesRemercies > 1 ? 's' : ''}. La reconnaissance, ça se partage.</Petit>
@@ -243,7 +243,7 @@ export function MonAnnee() {
 
     if (!bilan) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-orange-900 text-white flex items-center justify-center p-6">
+            <div className="min-h-screen bg-gradient-to-br from-slate-950 via-sky-950 to-orange-900 text-white flex items-center justify-center p-6">
                 <div className="w-full max-w-sm text-center">
                     {accueil ? (
                         <>

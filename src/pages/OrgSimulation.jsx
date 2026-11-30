@@ -77,7 +77,7 @@ export function OrgSimulation() {
             <div className="flex items-center justify-between space-y-2">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-                        <Network className="text-indigo-600" /> Simulateur d'Organigramme
+                        <Network className="text-blue-600" /> Simulateur d'Organigramme
                     </h2>
                     <p className="text-slate-500 mt-1">Créez des "Brouillons" pour simuler de nouvelles structures organisationnelles.</p>
                 </div>
@@ -104,7 +104,7 @@ export function OrgSimulation() {
                                     placeholder="Objectifs de cette restructuration..."
                                 />
                             </div>
-                            <Button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white">
+                            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
                                 <Plus size={16} className="mr-2"/> Créer le scénario
                             </Button>
                         </form>
@@ -132,7 +132,7 @@ export function OrgSimulation() {
                                         <p className="text-sm text-slate-500 mb-4 line-clamp-2 min-h-[40px]">{sim.description || "Aucune description"}</p>
                                         <div className="flex items-center text-xs text-slate-400 font-medium">
                                             <span>Modifié le {new Date(sim.updatedAt).toLocaleDateString()}</span>
-                                            <div className="ml-auto flex items-center text-indigo-600">
+                                            <div className="ml-auto flex items-center text-blue-600">
                                                 Ouvrir l'éditeur <ChevronRight size={14} className="ml-1" />
                                             </div>
                                         </div>
@@ -220,7 +220,7 @@ function SandboxView({ simulation, onBack, token, reload }) {
                 <div 
                     className={cn(
                         "flex items-center p-2 rounded-lg cursor-pointer transition-colors border",
-                        isSelected ? "bg-indigo-50 border-indigo-200" : "bg-white border-slate-100 hover:border-slate-300",
+                        isSelected ? "bg-blue-50 border-blue-200" : "bg-white border-slate-100 hover:border-slate-300",
                         level > 0 && "ml-6 mt-2 relative before:absolute before:-left-4 before:top-1/2 before:w-4 before:border-t-2 before:border-slate-200"
                     )}
                     onClick={() => {
@@ -244,7 +244,7 @@ function SandboxView({ simulation, onBack, token, reload }) {
                             {!node.isVacant && node.employee && (
                                 <>
                                     <span>•</span>
-                                    <span className="text-indigo-600 font-medium">{node.employee.firstName} {node.employee.lastName}</span>
+                                    <span className="text-blue-600 font-medium">{node.employee.firstName} {node.employee.lastName}</span>
                                 </>
                             )}
                         </div>
@@ -279,7 +279,7 @@ function SandboxView({ simulation, onBack, token, reload }) {
                     </div>
                 </div>
                 <div className="flex items-center gap-4 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200">
-                    <Calculator size={18} className="text-indigo-600" />
+                    <Calculator size={18} className="text-blue-600" />
                     <div>
                         <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Masse Salariale Projetée</div>
                         <div className="text-lg font-black text-slate-900 font-mono">{calculateTotalCost().toLocaleString()} FCFA <span className="text-xs text-slate-500 font-sans font-medium">/mois</span></div>
@@ -303,7 +303,7 @@ function SandboxView({ simulation, onBack, token, reload }) {
                     <div className="p-4 border-b border-slate-100 flex items-center justify-between">
                         <h3 className="font-bold text-slate-800">Éditeur de Nœud</h3>
                         {!isAddingMode && selectedNode && (
-                            <Button variant="ghost" size="sm" onClick={() => { setIsAddingMode(true); setFormTitle(''); setFormDept(''); setFormSalary(0); }} className="text-indigo-600 h-8 px-2">
+                            <Button variant="ghost" size="sm" onClick={() => { setIsAddingMode(true); setFormTitle(''); setFormDept(''); setFormSalary(0); }} className="text-blue-600 h-8 px-2">
                                 <Plus size={14} className="mr-1" /> Sous-Poste
                             </Button>
                         )}
@@ -342,7 +342,7 @@ function SandboxView({ simulation, onBack, token, reload }) {
                                 )}
 
                                 <div className="pt-4 flex gap-2">
-                                    <Button onClick={handleSaveNode} className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white">
+                                    <Button onClick={handleSaveNode} className="flex-1 bg-blue-600 hover:bg-blue-700 text-white">
                                         Sauvegarder
                                     </Button>
                                     {!isAddingMode && selectedNode && (

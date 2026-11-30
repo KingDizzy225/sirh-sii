@@ -163,7 +163,7 @@ export function SmartAutomations() {
         <div className="flex items-center gap-3">
           <Button
             onClick={handleRunAllNow}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs gap-2 font-semibold text-sm"
+            className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xs gap-2 font-semibold text-sm"
           >
             <Play size={16} /> Exécuter le Scan Maintenant
           </Button>
@@ -275,7 +275,7 @@ export function SmartAutomations() {
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <div className={`p-2 rounded-xl ${auto.active ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-100 text-slate-400'}`}>
+                  <div className={`p-2 rounded-xl ${auto.active ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-400'}`}>
                     <Zap size={18} />
                   </div>
                   <div>
@@ -330,7 +330,7 @@ export function SmartAutomations() {
               </span>
               <button
                 onClick={() => showToast(`Test manuel de déclenchement exécuté pour « ${auto.title} ».`)}
-                className="text-indigo-600 hover:text-indigo-800 font-bold text-xs flex items-center gap-1"
+                className="text-blue-600 hover:text-blue-800 font-bold text-xs flex items-center gap-1"
               >
                 Tester Déclencheur <ArrowRight size={13} />
               </button>
@@ -343,7 +343,7 @@ export function SmartAutomations() {
       <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-indigo-600" />
+            <Clock className="w-5 h-5 text-blue-600" />
             <h3 className="text-lg font-bold text-slate-900">Journal d'Exécution en Temps Réel</h3>
           </div>
           <span className="text-xs text-slate-400 font-medium">Synchronisation continue</span>

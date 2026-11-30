@@ -155,7 +155,7 @@ export function WorkflowBuilder() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-                        <Workflow className="h-8 w-8 text-violet-600" />
+                        <Workflow className="h-8 w-8 text-sky-600" />
                         Parcours d'intégration et de départ
                     </h2>
                     <p className="text-slate-500 mt-1">
@@ -218,7 +218,7 @@ export function WorkflowBuilder() {
                         ) : modeles.map(m => (
                             <button key={m.id} onClick={() => choisir(m)}
                                 className={cn('w-full text-left rounded-lg border p-3 transition-colors',
-                                    selection?.id === m.id ? 'border-violet-400 bg-violet-50' : 'border-slate-200 hover:bg-slate-50')}>
+                                    selection?.id === m.id ? 'border-sky-400 bg-sky-50' : 'border-slate-200 hover:bg-slate-50')}>
                                 <div className="flex items-center justify-between gap-2">
                                     <span className="font-semibold text-sm text-slate-800 truncate">{m.nom}</span>
                                     <Badge variant="outline" className={cn('text-[10px] shrink-0',
@@ -316,7 +316,7 @@ export function WorkflowBuilder() {
                                     <Plus size={15} className="mr-1.5" /> Ajouter une tâche
                                 </Button>
                                 <Button onClick={enregistrer} disabled={enregistrement}
-                                    className="bg-violet-600 hover:bg-violet-700">
+                                    className="bg-sky-600 hover:bg-sky-700">
                                     <Save size={15} className="mr-1.5" />
                                     {enregistrement ? 'Enregistrement…' : 'Enregistrer le modèle'}
                                 </Button>

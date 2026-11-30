@@ -284,10 +284,10 @@ export function InnovationParticipative() {
         {/* KPI 4 : Taux de Participation */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
               Participation Collaborative
             </span>
-            <div className="p-2 bg-purple-500/10 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 rounded-lg">
+            <div className="p-2 bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 rounded-lg">
               <Users className="w-5 h-5" />
             </div>
           </div>
@@ -393,7 +393,7 @@ export function InnovationParticipative() {
                   </span>
                 )}
                 {idea.statut === 'PILOTE_APPROUVE' && (
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                     Projet Pilote
                   </span>
                 )}

@@ -110,7 +110,7 @@ export function ConseillerJuridique() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-5">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <Scale className="w-7 h-7 text-indigo-600" />
+                        <Scale className="w-7 h-7 text-blue-600" />
                         Conseiller Juridique & Code du Travail CI
                     </h1>
                     <p className="text-slate-500 text-sm mt-1">
@@ -120,19 +120,19 @@ export function ConseillerJuridique() {
                 <div className="flex gap-2 bg-slate-100 p-1.5 rounded-xl border">
                     <button
                         onClick={() => setOnglet('chat')}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${onglet === 'chat' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                        className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${onglet === 'chat' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
                     >
                         <MessageSquare className="w-4 h-4" /> Consultation IA
                     </button>
                     <button
                         onClick={() => setOnglet('courriers')}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${onglet === 'courriers' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                        className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${onglet === 'courriers' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
                     >
                         <FileText className="w-4 h-4" /> Actes & Courriers
                     </button>
                     <button
                         onClick={() => { setOnglet('calculateur'); if (!resultatCalc) calculerBareme(); }}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${onglet === 'calculateur' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                        className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${onglet === 'calculateur' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
                     >
                         <Calculator className="w-4 h-4" /> Barèmes & Préavis
                     </button>
@@ -145,7 +145,7 @@ export function ConseillerJuridique() {
                     <div className="lg:col-span-2 flex flex-col h-[650px] bg-white rounded-2xl border shadow-sm overflow-hidden">
                         <div className="p-4 border-b bg-slate-50 flex items-center justify-between">
                             <span className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
-                                <Sparkles className="w-4 h-4 text-indigo-500" /> Expert Juridique Virtuel (Droit Social Ivoirien)
+                                <Sparkles className="w-4 h-4 text-blue-500" /> Expert Juridique Virtuel (Droit Social Ivoirien)
                             </span>
                             <span className="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-medium">
                                 En ligne
@@ -155,7 +155,7 @@ export function ConseillerJuridique() {
                         <div className="flex-1 overflow-y-auto p-5 space-y-4">
                             {messages.map((m, i) => (
                                 <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                    <div className={`max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed whitespace-pre-wrap ${m.role === 'user' ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-slate-100 text-slate-800 rounded-tl-none border border-slate-200'}`}>
+                                    <div className={`max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed whitespace-pre-wrap ${m.role === 'user' ? 'bg-blue-600 text-white rounded-tr-none' : 'bg-slate-100 text-slate-800 rounded-tl-none border border-slate-200'}`}>
                                         {m.content}
                                     </div>
                                 </div>
@@ -163,7 +163,7 @@ export function ConseillerJuridique() {
                             {chargementChat && (
                                 <div className="flex justify-start">
                                     <div className="bg-slate-100 rounded-2xl p-4 text-sm text-slate-500 flex items-center gap-2">
-                                        <RefreshCw className="w-4 h-4 animate-spin text-indigo-600" /> Analyse des articles du Code du travail en cours…
+                                        <RefreshCw className="w-4 h-4 animate-spin text-blue-600" /> Analyse des articles du Code du travail en cours…
                                     </div>
                                 </div>
                             )}
@@ -175,9 +175,9 @@ export function ConseillerJuridique() {
                                     value={question}
                                     onChange={(e) => setQuestion(e.target.value)}
                                     placeholder="Ex: Procédure en cas d'abandon de poste de 3 jours..."
-                                    className="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                                    className="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
                                 />
-                                <Button type="submit" disabled={chargementChat || !question.trim()} className="bg-indigo-600 hover:bg-indigo-700 text-white">
+                                <Button type="submit" disabled={chargementChat || !question.trim()} className="bg-blue-600 hover:bg-blue-700 text-white">
                                     <Send className="w-4 h-4" />
                                 </Button>
                             </form>
@@ -185,10 +185,10 @@ export function ConseillerJuridique() {
                     </div>
 
                     <div className="space-y-4">
-                        <Card className="border-indigo-100 bg-indigo-50/40">
+                        <Card className="border-blue-100 bg-blue-50/40">
                             <CardHeader className="pb-3">
-                                <CardTitle className="text-sm font-bold text-indigo-900 flex items-center gap-2">
-                                    <BookOpen className="w-4 h-4 text-indigo-600" /> Questions Fréquentes RH
+                                <CardTitle className="text-sm font-bold text-blue-900 flex items-center gap-2">
+                                    <BookOpen className="w-4 h-4 text-blue-600" /> Questions Fréquentes RH
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-2">
@@ -196,7 +196,7 @@ export function ConseillerJuridique() {
                                     <button
                                         key={idx}
                                         onClick={() => envoyerQuestion(q)}
-                                        className="w-full text-left p-2.5 rounded-lg bg-white border border-indigo-100 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition"
+                                        className="w-full text-left p-2.5 rounded-lg bg-white border border-blue-100 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition"
                                     >
                                         💬 {q}
                                     </button>
@@ -227,7 +227,7 @@ export function ConseillerJuridique() {
                     <Card>
                         <CardHeader>
                             <CardTitle className="text-base flex items-center gap-2">
-                                <FileText className="w-5 h-5 text-indigo-600" /> Paramètres du document
+                                <FileText className="w-5 h-5 text-blue-600" /> Paramètres du document
                             </CardTitle>
                             <CardDescription>
                                 L'acte est rédigé selon les formules obligatoires du droit du travail ivoirien.
@@ -296,7 +296,7 @@ export function ConseillerJuridique() {
                                     />
                                 </div>
 
-                                <Button type="submit" disabled={chargementCourrier} className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium">
+                                <Button type="submit" disabled={chargementCourrier} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium">
                                     {chargementCourrier ? 'Rédaction de l\'acte…' : '📄 Rédiger l\'acte officiel'}
                                 </Button>
                             </form>
@@ -343,7 +343,7 @@ export function ConseillerJuridique() {
                     <Card>
                         <CardHeader>
                             <CardTitle className="text-base flex items-center gap-2">
-                                <Calculator className="w-5 h-5 text-indigo-600" /> Données du salarié
+                                <Calculator className="w-5 h-5 text-blue-600" /> Données du salarié
                             </CardTitle>
                             <CardDescription>Barème conventionnel CCNI Art. 31 et 34</CardDescription>
                         </CardHeader>
@@ -383,7 +383,7 @@ export function ConseillerJuridique() {
                                 </select>
                             </div>
 
-                            <Button onClick={calculerBareme} disabled={chargementCalc} className="w-full bg-indigo-600 hover:bg-indigo-700 text-white">
+                            <Button onClick={calculerBareme} disabled={chargementCalc} className="w-full bg-blue-600 hover:bg-blue-700 text-white">
                                 {chargementCalc ? 'Calcul…' : 'Calculer les indemnités'}
                             </Button>
                         </CardContent>
@@ -393,12 +393,12 @@ export function ConseillerJuridique() {
                         {resultatCalc && (
                             <>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div className="bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-6 rounded-2xl shadow-lg">
-                                        <p className="text-xs uppercase font-bold tracking-wider text-indigo-300">Indemnité de Licenciement (CCNI Art. 34)</p>
+                                    <div className="bg-gradient-to-br from-blue-900 to-slate-900 text-white p-6 rounded-2xl shadow-lg">
+                                        <p className="text-xs uppercase font-bold tracking-wider text-blue-300">Indemnité de Licenciement (CCNI Art. 34)</p>
                                         <p className="text-4xl font-extrabold mt-2 text-white font-mono">
                                             {resultatCalc.recapitulatif.montantIndemniteLicenciement.toLocaleString('fr-FR')} FCFA
                                         </p>
-                                        <p className="text-xs text-indigo-200 mt-2">
+                                        <p className="text-xs text-blue-200 mt-2">
                                             Pour {resultatCalc.recapitulatif.anciennete} an(s) d'ancienneté
                                         </p>
                                     </div>
@@ -433,7 +433,7 @@ export function ConseillerJuridique() {
                                                     {resultatCalc.indemnites.tranches.map((t, idx) => (
                                                         <tr key={idx} className="border-b last:border-0">
                                                             <td className="py-2.5 font-medium">{t.tranche}</td>
-                                                            <td className="py-2.5 text-indigo-600 font-semibold">{t.taux}</td>
+                                                            <td className="py-2.5 text-blue-600 font-semibold">{t.taux}</td>
                                                             <td className="py-2.5">{t.annees} an(s)</td>
                                                             <td className="py-2.5 text-right font-mono font-bold text-slate-800">{t.montant.toLocaleString('fr-FR')} FCFA</td>
                                                         </tr>

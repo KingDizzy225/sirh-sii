@@ -287,10 +287,10 @@ export function EmployeeProfile() {
             {/* Top Section : Identité Visuelle */}
             <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 relative overflow-hidden">
                 {/* Background Pattern */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-full blur-3xl -z-0 -mr-20 -mt-20"></div>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-50 to-blue-50 rounded-full blur-3xl -z-0 -mr-20 -mt-20"></div>
                 
                 <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
-                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white text-4xl font-bold shadow-xl border-4 border-white">
+                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-600 to-blue-600 flex items-center justify-center text-white text-4xl font-bold shadow-xl border-4 border-white">
                         {employee?.firstName?.[0] || ''}{employee?.lastName?.[0] || ''}
                     </div>
                     
@@ -364,7 +364,7 @@ export function EmployeeProfile() {
                     <Card className="border-slate-100 shadow-sm">
                         <CardHeader className="bg-slate-50/50 border-b border-slate-100">
                             <CardTitle className="text-lg flex items-center gap-2 text-slate-800">
-                                <Award size={20} className="text-indigo-600" />
+                                <Award size={20} className="text-blue-600" />
                                 Cartographie des Compétences
                             </CardTitle>
                         </CardHeader>
@@ -372,7 +372,7 @@ export function EmployeeProfile() {
                             {employee.skills && employee.skills.length > 0 ? (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {employee.skills.map((skill) => (
-                                        <div key={skill.id} className="flex justify-between items-center p-3 rounded-lg border border-slate-100 bg-white hover:border-indigo-200 transition-colors">
+                                        <div key={skill.id} className="flex justify-between items-center p-3 rounded-lg border border-slate-100 bg-white hover:border-blue-200 transition-colors">
                                             <span className="font-medium text-slate-700">{skill.skillName}</span>
                                             <Badge variant={
                                                 skill.proficiencyLevel === 'Expert' ? 'success' : 
@@ -397,7 +397,7 @@ export function EmployeeProfile() {
                                             <PolarGrid stroke="#e2e8f0" />
                                             <PolarAngleAxis dataKey="subject" tick={{ fill: '#64748b', fontSize: 12 }} />
                                             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                                            <Radar name="Employé" dataKey="A" stroke="#6366f1" fill="#818cf8" fillOpacity={0.5} />
+                                            <Radar name="Employé" dataKey="A" stroke="#002B7F" fill="#818cf8" fillOpacity={0.5} />
                                         </RadarChart>
                                     </ResponsiveContainer>
                                 </div>
@@ -421,7 +421,7 @@ export function EmployeeProfile() {
                                             <div className="space-y-1">
                                                 <label className="text-sm font-medium text-slate-700">Intitulé du document</label>
                                                 <input
-                                                    className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                                    className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
                                                     placeholder="ex: Contrat CDI 2024"
                                                     value={uploadForm.title}
                                                     onChange={e => setUploadForm(f => ({ ...f, title: e.target.value }))}
@@ -431,7 +431,7 @@ export function EmployeeProfile() {
                                             <div className="space-y-1">
                                                 <label className="text-sm font-medium text-slate-700">Catégorie</label>
                                                 <select
-                                                    className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                                    className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
                                                     value={uploadForm.type}
                                                     onChange={e => setUploadForm(f => ({ ...f, type: e.target.value }))}
                                                 >
@@ -442,7 +442,7 @@ export function EmployeeProfile() {
                                             </div>
                                             <div className="space-y-1">
                                                 <label className="text-sm font-medium text-slate-700">Fichier (PDF, image)</label>
-                                                <label className="block border-2 border-dashed border-slate-300 rounded-lg p-4 text-center cursor-pointer hover:border-indigo-400 transition-colors">
+                                                <label className="block border-2 border-dashed border-slate-300 rounded-lg p-4 text-center cursor-pointer hover:border-blue-400 transition-colors">
                                                     <input type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setUploadFile(e.target.files[0])} />
                                                     {uploadFile ? (
                                                         <p className="text-sm font-medium text-emerald-600">✅ {uploadFile.name}</p>
@@ -453,7 +453,7 @@ export function EmployeeProfile() {
                                             </div>
                                             <div className="flex justify-end gap-3 pt-2">
                                                 <Button type="button" variant="outline" onClick={() => setShowUploadModal(false)}>Annuler</Button>
-                                                <Button type="submit" disabled={isUploading || !uploadFile} className="bg-indigo-600 hover:bg-indigo-700 text-white">
+                                                <Button type="submit" disabled={isUploading || !uploadFile} className="bg-blue-600 hover:bg-blue-700 text-white">
                                                     {isUploading ? 'Envoi...' : 'Enregistrer'}
                                                 </Button>
                                             </div>
@@ -469,14 +469,14 @@ export function EmployeeProfile() {
                                     </CardTitle>
                                     <div className="flex gap-2">
                                         {(user?.role === 'HR' || user?.role === 'ADMIN' || user?.id === id) && (
-                                            <Button size="sm" variant="outline" className="text-indigo-600 border-indigo-200 hover:bg-indigo-50 gap-2" onClick={() => {
+                                            <Button size="sm" variant="outline" className="text-blue-600 border-blue-200 hover:bg-blue-50 gap-2" onClick={() => {
                                                 window.open(`${API_URL}/api/documents/generate-attestation/${id}?token=${token}`, '_blank');
                                             }}>
                                                 <FileText size={14} /> Attestation
                                             </Button>
                                         )}
                                         {(user?.role === 'HR' || user?.role === 'ADMIN') && (
-                                            <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2" onClick={() => setShowUploadModal(true)}>
+                                            <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white gap-2" onClick={() => setShowUploadModal(true)}>
                                                 <Upload size={14} /> Ajouter
                                             </Button>
                                         )}
@@ -504,7 +504,7 @@ export function EmployeeProfile() {
                                                         href={`${API_URL}${doc.filePath}`}
                                                         target="_blank"
                                                         rel="noreferrer"
-                                                        className="flex-shrink-0 flex items-center gap-1.5 text-indigo-600 hover:text-indigo-700 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors"
+                                                        className="flex-shrink-0 flex items-center gap-1.5 text-blue-600 hover:text-blue-700 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors"
                                                     >
                                                         <Download size={14} /> Télécharger
                                                     </a>
@@ -829,7 +829,7 @@ export function EmployeeProfile() {
                             )}
                             {employee.phone && (
                                 <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                    <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
                                         <Phone size={14} />
                                     </div>
                                     <div>
@@ -857,12 +857,12 @@ export function EmployeeProfile() {
                     
                     {/* Carte Talent Profile */}
                     <Card className="border-slate-100 shadow-sm overflow-hidden relative">
-                        <div className="absolute top-0 right-0 p-4 opacity-5 text-purple-600">
+                        <div className="absolute top-0 right-0 p-4 opacity-5 text-sky-600">
                             <TrendingUp size={100} />
                         </div>
                         <CardHeader className="bg-slate-50/50 border-b border-slate-100 relative z-10">
                             <CardTitle className="text-lg flex items-center gap-2 text-slate-800">
-                                <Star size={20} className="text-purple-600" />
+                                <Star size={20} className="text-sky-600" />
                                 Profil Talent (GPEC)
                             </CardTitle>
                         </CardHeader>
@@ -884,7 +884,7 @@ export function EmployeeProfile() {
                                         </Badge>
                                     </div>
                                     {employee.talentProfile.readyForPromotion && (
-                                        <div className="mt-4 p-3 bg-purple-50 border border-purple-100 rounded-lg text-purple-700 font-medium flex items-center gap-2 text-sm">
+                                        <div className="mt-4 p-3 bg-sky-50 border border-sky-100 rounded-lg text-sky-700 font-medium flex items-center gap-2 text-sm">
                                             <TrendingUp size={16} />
                                             Prêt(e) pour une promotion
                                         </div>

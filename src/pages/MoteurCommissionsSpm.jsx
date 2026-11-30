@@ -57,7 +57,7 @@ export function MoteurCommissionsSpm() {
             case 'SOUMIS_CONTROLE_GESTION':
                 return <Badge className="bg-blue-600">2. En Audit Contrôle de Gestion</Badge>;
             case 'VALIDE_DRH_PRET_PAIE':
-                return <Badge className="bg-purple-600">3. Validé DRH (Prêt pour Paie)</Badge>;
+                return <Badge className="bg-sky-600">3. Validé DRH (Prêt pour Paie)</Badge>;
             case 'INJECTE_BULLETIN':
                 return <Badge className="bg-emerald-600">4. Injecté sur Bulletins</Badge>;
             default:
@@ -124,14 +124,14 @@ export function MoteurCommissionsSpm() {
                     </CardContent>
                 </Card>
 
-                <Card className="bg-gradient-to-br from-purple-50 to-white border-purple-200">
+                <Card className="bg-gradient-to-br from-sky-50 to-white border-sky-200">
                     <CardContent className="p-4 flex items-center gap-3">
-                        <div className="p-3 bg-purple-100 text-purple-600 rounded-xl">
+                        <div className="p-3 bg-sky-100 text-sky-600 rounded-xl">
                             <Zap className="w-6 h-6" />
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 font-medium">CA Généré par la Force de Vente</p>
-                            <p className="text-xl font-bold text-purple-700">{fcfa(synthese.impactDirectChiffreAffairesCfa || 0)}</p>
+                            <p className="text-xl font-bold text-sky-700">{fcfa(synthese.impactDirectChiffreAffairesCfa || 0)}</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -211,7 +211,7 @@ export function MoteurCommissionsSpm() {
                                     <td className="px-4 py-3 font-mono text-xs">{b.periode}</td>
                                     <td className="px-4 py-3 text-xs">
                                         <span className="font-semibold text-slate-800">{b.totalVentesSim} SIM</span> •{' '}
-                                        <span className="text-indigo-600 font-semibold">{b.totalVentesFibre} Fibres</span> •{' '}
+                                        <span className="text-blue-600 font-semibold">{b.totalVentesFibre} Fibres</span> •{' '}
                                         <span className="text-emerald-600 font-semibold">{b.totalOuverturesOM} OM</span>
                                     </td>
                                     <td className="px-4 py-3 font-mono font-bold text-amber-700 text-sm">
@@ -240,7 +240,7 @@ export function MoteurCommissionsSpm() {
                                                 size="sm" 
                                                 disabled={actionEnCours}
                                                 onClick={() => validerEtapeWorkflow(b.id, 'Contrôleur de Gestion')}
-                                                className="bg-purple-600 hover:bg-purple-700 text-white text-xs"
+                                                className="bg-sky-600 hover:bg-sky-700 text-white text-xs"
                                             >
                                                 Valider Audit Chiffres
                                             </Button>

@@ -81,7 +81,7 @@ const DEFAULT_CANDIDATES = [
 
 const STAGES = [
     { id: 'SCREENING', label: 'Sélection & CV', color: 'text-blue-700', bg: 'bg-[#EFF6FF] border-[#DBEAFE]' },
-    { id: 'INTERVIEW', label: 'Entretiens', color: 'text-purple-700', bg: 'bg-[#F5F3FF] border-[#EDE9FE]' },
+    { id: 'INTERVIEW', label: 'Entretiens', color: 'text-sky-700', bg: 'bg-[#F5F3FF] border-[#EDE9FE]' },
     { id: 'OFFER', label: 'Offre Émise', color: 'text-amber-700', bg: 'bg-[#FFFBEB] border-[#FEF3C7]' },
     { id: 'HIRED', label: 'Embauché', color: 'text-emerald-700', bg: 'bg-[#ECFDF5] border-[#D1FAE5]' }
 ];
@@ -312,13 +312,13 @@ export function Recruitment() {
                 </div>
 
                 <div className="bg-[#F5F3FF] border border-[#EDE9FE] rounded-2xl p-5 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-purple-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <div className="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-xs">
                         <Calendar size={20} />
                     </div>
                     <div>
                         <p className="text-xs font-semibold text-slate-600">Entretiens en Cours</p>
                         <p className="text-3xl font-black text-slate-900 mt-0.5">14</p>
-                        <p className="text-[11px] text-purple-700 font-semibold">Taux de conversion : 68%</p>
+                        <p className="text-[11px] text-sky-700 font-semibold">Taux de conversion : 68%</p>
                     </div>
                 </div>
 
@@ -432,7 +432,7 @@ export function Recruitment() {
                                                 
                                                 {c.aiScore && (
                                                     <div className="pt-2 border-t border-slate-50 flex items-center justify-between text-[11px]">
-                                                        <span className="text-indigo-600 font-semibold flex items-center gap-1">
+                                                        <span className="text-blue-600 font-semibold flex items-center gap-1">
                                                             <Sparkles size={11} /> Match IA : {c.aiScore}%
                                                         </span>
                                                         <span className="text-slate-400 text-[10px]">Glisser ⇄</span>

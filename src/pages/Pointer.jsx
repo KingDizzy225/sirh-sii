@@ -158,7 +158,7 @@ export function Pointer() {
     };
 
     return (
-        <div className={`min-h-screen text-white flex flex-col items-center justify-center p-8 text-center gap-5 ${isOffline ? 'bg-amber-600' : arrivee ? 'bg-emerald-600' : 'bg-indigo-600'}`}>
+        <div className={`min-h-screen text-white flex flex-col items-center justify-center p-8 text-center gap-5 ${isOffline ? 'bg-amber-600' : arrivee ? 'bg-emerald-600' : 'bg-blue-600'}`}>
             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 220 }}>
                 {arrivee ? <CheckCircle2 className="w-24 h-24" /> : <LogOut className="w-24 h-24" />}
             </motion.div>
@@ -204,7 +204,7 @@ export function Pointer() {
             )}
 
             {!arrivee && humeurVotee && (
-                <p className="text-sm bg-white/15 px-4 py-2 rounded-full text-indigo-100">
+                <p className="text-sm bg-white/15 px-4 py-2 rounded-full text-blue-100">
                     ✨ Merci pour ton ressenti ! Repose-toi bien.
                 </p>
             )}
@@ -267,7 +267,7 @@ export function Emarger() {
     }
     const depart = etat.action === 'DEPART';
     return (
-        <div className={`min-h-screen text-white flex flex-col items-center justify-center p-8 text-center gap-5 ${depart ? 'bg-indigo-600' : 'bg-sky-600'}`}>
+        <div className={`min-h-screen text-white flex flex-col items-center justify-center p-8 text-center gap-5 ${depart ? 'bg-blue-600' : 'bg-sky-600'}`}>
             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 220 }}>
                 {depart ? <LogOut className="w-24 h-24" /> : <CheckCircle2 className="w-24 h-24" />}
             </motion.div>

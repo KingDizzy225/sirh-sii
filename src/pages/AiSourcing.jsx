@@ -102,7 +102,7 @@ function AiSourcingContent() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-black tracking-tight text-slate-900 flex items-center gap-3">
-                        <BrainCircuit className="text-indigo-600" size={32} />
+                        <BrainCircuit className="text-blue-600" size={32} />
                         Sourcing Intelligent IA
                     </h2>
                     <p className="text-slate-500 font-medium">Analysez et scorez vos candidats instantanément grâce à l'IA générative.</p>
@@ -121,14 +121,14 @@ function AiSourcingContent() {
                         <Card className="border-none shadow-sm h-full">
                             <CardHeader>
                                 <CardTitle className="text-lg font-black flex items-center gap-2 text-slate-800">
-                                    <FileText size={18} className="text-indigo-600" />
+                                    <FileText size={18} className="text-blue-600" />
                                     Poste à pourvoir
                                 </CardTitle>
                                 <CardDescription>Copiez-collez la description du poste ou les critères clés.</CardDescription>
                             </CardHeader>
                             <CardContent>
                                 <textarea 
-                                    className="w-full h-[500px] bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/5 transition-all resize-none"
+                                    className="w-full h-[500px] bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/5 transition-all resize-none"
                                     placeholder="Ex: Nous recherchons un développeur Fullstack avec 5 ans d'expérience en React et Node.js. Compétences requises: AWS, Docker, Typescript..."
                                     value={jobDescription}
                                     onChange={(e) => setJobDescription(e.target.value)}
@@ -141,7 +141,7 @@ function AiSourcingContent() {
                     <div className="lg:col-span-2 space-y-6">
                         <div className="flex items-center justify-between">
                             <h3 className="font-black text-slate-800 flex items-center gap-2">
-                                <Users size={20} className="text-indigo-600" />
+                                <Users size={20} className="text-blue-600" />
                                 Candidats à évaluer ({candidates.length})
                             </h3>
                             <Button onClick={addCandidate} variant="outline" size="sm" className="bg-white gap-2">
@@ -178,7 +178,7 @@ function AiSourcingContent() {
                                                     </Button>
                                                 </div>
                                                 <textarea 
-                                                    className="w-full h-32 bg-slate-50 border-none rounded-xl p-3 text-xs outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                                                    className="w-full h-32 bg-slate-50 border-none rounded-xl p-3 text-xs outline-none focus:ring-2 focus:ring-blue-500 resize-none"
                                                     placeholder="Collez ici le contenu du CV (texte brut)..."
                                                     value={candidate.resumeText}
                                                     onChange={(e) => updateCandidate(idx, 'resumeText', e.target.value)}
@@ -203,7 +203,7 @@ function AiSourcingContent() {
                                     </div>
                                 ) : (
                                     <>
-                                        <Sparkles className="text-indigo-400" size={20} />
+                                        <Sparkles className="text-blue-400" size={20} />
                                         Lancer l'Analyse Comparative
                                     </>
                                 )}
@@ -243,7 +243,7 @@ function AiSourcingContent() {
                                     <CardContent className="p-6 space-y-6 flex-1 flex flex-col">
                                         <div className="space-y-2">
                                             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                                                <Sparkles size={12} className="text-indigo-500" /> Résumé IA
+                                                <Sparkles size={12} className="text-blue-500" /> Résumé IA
                                             </p>
                                             <p className="text-sm text-slate-700 leading-relaxed font-medium bg-slate-50 p-3 rounded-xl border border-slate-100 italic">
                                                 "{res?.summary || res?.recommendation || 'Pas de résumé'}"
@@ -274,14 +274,14 @@ function AiSourcingContent() {
                                             </div>
 
                                             {res?.interviewQuestions && res.interviewQuestions.length > 0 && (
-                                                <div className="space-y-2 bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100 mt-2">
-                                                    <p className="text-[10px] font-black text-indigo-800 uppercase tracking-widest flex items-center gap-1.5">
-                                                        <BrainCircuit size={13} className="text-indigo-600" /> Questions d'Entretien Ciblées (IA)
+                                                <div className="space-y-2 bg-blue-50/70 p-3.5 rounded-xl border border-blue-100 mt-2">
+                                                    <p className="text-[10px] font-black text-blue-800 uppercase tracking-widest flex items-center gap-1.5">
+                                                        <BrainCircuit size={13} className="text-blue-600" /> Questions d'Entretien Ciblées (IA)
                                                     </p>
                                                     <ul className="space-y-1.5 text-xs text-slate-700 font-medium">
                                                         {res.interviewQuestions.map((q, qIdx) => (
                                                             <li key={qIdx} className="flex items-start gap-1.5">
-                                                                <span className="text-indigo-600 font-bold shrink-0">Q{qIdx + 1}:</span>
+                                                                <span className="text-blue-600 font-bold shrink-0">Q{qIdx + 1}:</span>
                                                                 <span className="leading-snug text-slate-700">{q}</span>
                                                             </li>
                                                         ))}
@@ -291,7 +291,7 @@ function AiSourcingContent() {
                                         </div>
 
                                         <div className="pt-6 mt-auto border-t border-slate-100 flex gap-2">
-                                            <Button className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl text-xs h-10">
+                                            <Button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-xl text-xs h-10">
                                                 Voir Profil
                                             </Button>
                                             <Button variant="outline" className="flex-1 border-slate-200 text-slate-600 font-bold rounded-xl text-xs h-10">
@@ -304,14 +304,14 @@ function AiSourcingContent() {
                         ))}
                     </div>
 
-                    <Card className="border-none shadow-sm bg-indigo-50">
+                    <Card className="border-none shadow-sm bg-blue-50">
                         <CardContent className="p-6 flex items-center gap-4">
-                            <div className="h-12 w-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center">
+                            <div className="h-12 w-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center">
                                 <BarChart3 size={24} />
                             </div>
                             <div>
-                                <h4 className="font-black text-indigo-900">Analyse de Gaps Global</h4>
-                                <p className="text-sm text-indigo-700 font-medium">L'IA suggère que pour ce poste, la compétence "Architecture Cloud" est la plus rare parmi vos candidats.</p>
+                                <h4 className="font-black text-blue-900">Analyse de Gaps Global</h4>
+                                <p className="text-sm text-blue-700 font-medium">L'IA suggère que pour ce poste, la compétence "Architecture Cloud" est la plus rare parmi vos candidats.</p>
                             </div>
                         </CardContent>
                     </Card>
