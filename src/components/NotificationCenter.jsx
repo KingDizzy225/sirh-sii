@@ -51,7 +51,7 @@ export function NotificationCenter() {
                 onClick={() => setIsOpen(!isOpen)}
                 className="relative p-2 rounded-xl hover:bg-slate-100 transition-colors group"
             >
-                <Bell size={20} className="text-slate-600 group-hover:text-indigo-600 transition-colors" />
+                <Bell size={20} className="text-slate-600 group-hover:text-[#002B7F] transition-colors" />
                 {alerts.length > 0 && (
                     <span className="absolute top-1 right-1 w-4 h-4 bg-rose-500 text-white text-[10px] font-black flex items-center justify-center rounded-full ring-2 ring-white animate-pulse">
                         {alerts.length}
@@ -74,7 +74,7 @@ export function NotificationCenter() {
                         >
                             <div className="px-5 py-4 border-b border-slate-50 flex items-center justify-between bg-slate-50/50">
                                 <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-                                    <ShieldAlert size={16} className="text-indigo-600" />
+                                    <ShieldAlert size={16} className="text-[#002B7F]" />
                                     Alertes Critiques RH
                                 </h3>
                                 <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{alerts.length} NOUVELLES</span>
@@ -118,7 +118,7 @@ export function NotificationCenter() {
                                 <Link 
                                     to="/analytics" 
                                     onClick={() => setIsOpen(false)}
-                                    className="block p-3 text-center text-[11px] font-black text-indigo-600 bg-indigo-50/50 hover:bg-indigo-50 transition-colors uppercase tracking-widest"
+                                    className="block p-3 text-center text-[11px] font-black text-[#002B7F] bg-blue-50/50 hover:bg-blue-50 transition-colors uppercase tracking-widest"
                                 >
                                     Voir tout le tableau de bord
                                 </Link>

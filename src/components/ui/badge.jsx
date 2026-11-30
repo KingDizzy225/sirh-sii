@@ -8,8 +8,8 @@ const badgeVariants = {
     outline: "text-slate-950 border border-slate-200",
     success: "bg-emerald-100 text-emerald-700 hover:bg-emerald-100/80",
     warning: "bg-amber-100 text-amber-700 hover:bg-amber-100/80",
-    blue: "bg-blue-100 text-blue-700 hover:bg-blue-100/80",
-    purple: "bg-purple-100 text-purple-700 hover:bg-purple-100/80",
+    blue: "bg-blue-100 text-[#002B7F] hover:bg-blue-100/80",
+    navy: "bg-[#002B7F]/10 text-[#002B7F] hover:bg-[#002B7F]/15",
 }
 
 function Badge({ className, variant = "default", ...props }) {

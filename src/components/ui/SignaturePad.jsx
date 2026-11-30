@@ -39,7 +39,7 @@ export function SignaturePad({ onSign, onCancel }) {
                         Annuler
                     </Button>
                 )}
-                <Button onClick={save} className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2">
+                <Button onClick={save} className="bg-[#002B7F] hover:bg-[#001F5C] text-white gap-2">
                     <Check size={16} />
                     Valider la Signature
                 </Button>

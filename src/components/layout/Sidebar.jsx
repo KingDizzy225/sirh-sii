@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { cn } from '@/lib/utils';
+import { prefetchRoute } from '@/lib/routePrefetch';
 import { 
     Home, Users, User, Network, Calendar, DollarSign, Settings, LogOut, FileText, Bell, 
     Target, BookOpen, Heart, Shield, CheckSquare, Award, Clock, Receipt, HeartPulse, 
@@ -483,6 +484,8 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                 <Link
                                     key={`fav-${item.path}`}
                                     to={item.path}
+                                    onMouseEnter={() => prefetchRoute(item.path)}
+                                    onFocus={() => prefetchRoute(item.path)}
                                     onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
                                     className={cn(
                                         'flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all group',
@@ -516,6 +519,8 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                         <Link
                                             key={`rec-${item.path}`}
                                             to={item.path}
+                                            onMouseEnter={() => prefetchRoute(item.path)}
+                                            onFocus={() => prefetchRoute(item.path)}
                                             onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
                                             className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-[#002B7F] text-slate-600 truncate max-w-[120px] transition-colors"
                                             title={item.name}
@@ -552,15 +557,17 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                 <Link
                                     key={item.name}
                                     to={item.path}
+                                    onMouseEnter={() => prefetchRoute(item.path)}
+                                    onFocus={() => prefetchRoute(item.path)}
                                     onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
                                     className={cn(
                                         'flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all group',
                                         isActive
-                                            ? 'bg-blue-600 text-white font-bold shadow-sm'
+                                            ? 'bg-[#002B7F] text-white font-bold shadow-sm'
                                             : 'text-slate-700 hover:bg-slate-100/80 hover:text-slate-900'
                                     )}
                                 >
-                                    <item.icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-white' : 'text-slate-400 group-hover:text-blue-600')} />
+                                    <item.icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#002B7F]')} />
                                     <span>{item.name}</span>
                                 </Link>
                             );
@@ -624,6 +631,8 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                                 <Link
                                                     key={`${item.domain}-${item.name}`}
                                                     to={item.path}
+                                                    onMouseEnter={() => prefetchRoute(item.path)}
+                                                    onFocus={() => prefetchRoute(item.path)}
                                                     onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
                                                     className={cn(
                                                         'flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all group',
@@ -673,6 +682,8 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                 {['ADMIN', 'Administrator', 'HR'].includes(userRole) && (
                     <Link
                         to="/settings"
+                        onMouseEnter={() => prefetchRoute('/settings')}
+                        onFocus={() => prefetchRoute('/settings')}
                         onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
                         className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 transition-colors"
                     >
@@ -683,10 +694,12 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                 {['ADMIN', 'Administrator'].includes(userRole) && (
                     <Link
                         to="/audit-logs"
+                        onMouseEnter={() => prefetchRoute('/audit-logs')}
+                        onFocus={() => prefetchRoute('/audit-logs')}
                         onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
                         className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 transition-colors"
                     >
-                        <ShieldAlert className="h-4 w-4 text-blue-500" />
+                        <ShieldAlert className="h-4 w-4 text-[#002B7F]" />
                         Piste d'Audit
                     </Link>
                 )}
