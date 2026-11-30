@@ -267,7 +267,18 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
     const { t } = useTranslation();
 
     const [recherche, setRecherche] = useState('');
-    const [openCategories, setOpenCategories] = useState({});
+    const [openCategories, setOpenCategories] = useState(() => {
+        try {
+            const saved = localStorage.getItem('sirh_sidebar_categories');
+            return saved ? JSON.parse(saved) : {};
+        } catch {
+            return {};
+        }
+    });
+
+    useEffect(() => {
+        try { localStorage.setItem('sirh_sidebar_categories', JSON.stringify(openCategories)); } catch {}
+    }, [openCategories]);
     const [favorites, setFavorites] = useState(() => {
         try {
             const saved = localStorage.getItem('sirh_nav_favorites');

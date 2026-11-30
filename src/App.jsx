@@ -1,10 +1,12 @@
 import React, { lazy, Suspense, useState, useEffect, useRef, useMemo } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronRight, Home, WifiOff, Wifi, ArrowUp } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronRight, Home, WifiOff, Wifi, ArrowUp, Eye, EyeOff } from 'lucide-react';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { ToastProvider } from './components/ui/ToastProvider';
+import { ConfirmProvider } from './components/ui/ConfirmDialog';
 
 import { Sidebar, getAllNavItems } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
@@ -311,8 +313,17 @@ const AppContent = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [goChordActive, setGoChordActive] = useState(false);
+  const [privacyMode, setPrivacyMode] = useState(() => {
+    try { return localStorage.getItem('sirh_privacy_mode') === 'true'; } catch { return false; }
+  });
+  const [routeProgress, setRouteProgress] = useState(false);
   const goChordTimerRef = useRef(null);
   const mainRef = useRef(null);
+
+  useEffect(() => {
+    document.body.classList.toggle('privacy-mode', privacyMode);
+    try { localStorage.setItem('sirh_privacy_mode', String(privacyMode)); } catch {}
+  }, [privacyMode]);
 
   // Surveillance temps réel de la connexion réseau (agences 4G / terrain)
   useEffect(() => {
@@ -345,12 +356,15 @@ const AppContent = () => {
     }
   }, [user]);
 
-  // Titre d'onglet dynamique + Scroll-to-Top automatique à chaque changement de page
+  // Titre d'onglet dynamique + Scroll-to-Top + Barre de progression fine de transition
   useEffect(() => {
     document.title = activeNavItem ? `${activeNavItem.name} · SIRH-SII` : 'SIRH-SII · Côte d\'Ivoire';
     if (mainRef.current) {
       mainRef.current.scrollTo({ top: 0, behavior: 'instant' });
     }
+    setRouteProgress(true);
+    const tmr = setTimeout(() => setRouteProgress(false), 320);
+    return () => clearTimeout(tmr);
   }, [location.pathname, activeNavItem]);
 
   // Raccourcis clavier globaux : ⌘B (Sidebar), ? (Aide), G+touche (Navigation éclair)
@@ -369,6 +383,11 @@ const AppContent = () => {
     };
 
     const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        setPrivacyMode((prev) => !prev);
+        return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
         e.preventDefault();
         setIsSidebarCollapsed((prev) => !prev);
@@ -380,6 +399,16 @@ const AppContent = () => {
         return;
       }
       if (isTypingTarget() || e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === '/') {
+        const searchEl = mainRef.current?.querySelector('input[type="text"], input[type="search"], input:not([type])');
+        if (searchEl) {
+          e.preventDefault();
+          searchEl.focus();
+          searchEl.select?.();
+          return;
+        }
+      }
 
       if (e.key === '?') {
         e.preventDefault();
@@ -526,6 +555,18 @@ const AppContent = () => {
 
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-slate-50 font-sans relative">
+      {/* Lien d'accessibilité clavier : Aller au contenu principal */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[10001] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#002B7F] focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
+      >
+        Aller au contenu principal
+      </a>
+
+      {/* Barre de progression fine de transition d'écran */}
+      {routeProgress && (
+        <div className="fixed top-0 left-0 right-0 h-[2.5px] z-[9999] bg-gradient-to-r from-[#002B7F] via-sky-500 to-[#008000] animate-pulse pointer-events-none no-print" />
+      )}
 
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
@@ -553,6 +594,7 @@ const AppContent = () => {
         />
         
         <main
+          id="main-content"
           ref={mainRef}
           onScroll={(e) => setShowScrollTop(e.currentTarget.scrollTop > 400)}
           className="flex-1 overflow-y-auto bg-slate-50/50 pb-20 md:pb-6"
@@ -632,17 +674,34 @@ const AppContent = () => {
               </nav>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowShortcuts(true)}
-              className="hidden xl:inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 hover:text-[#002B7F] shrink-0 cursor-pointer transition-colors"
-              title="Afficher tous les raccourcis clavier (?)"
-            >
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">⌘K</kbd>
-              <span>Recherche</span>
-              <span>·</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">⌘B</kbd>
-              <span>Menu</span>
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setPrivacyMode((p) => !p)}
+                title={privacyMode ? 'Désactiver le mode confidentialité (⌘⇧P)' : 'Masquer les données sensibles en open-space (⌘⇧P)'}
+                className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer border ${
+                  privacyMode
+                    ? 'bg-amber-50 text-amber-800 border-amber-200'
+                    : 'text-slate-400 hover:text-[#002B7F] hover:bg-blue-50 border-transparent'
+                }`}
+              >
+                {privacyMode ? <EyeOff size={13} /> : <Eye size={13} />}
+                <span className="hidden lg:inline">{privacyMode ? 'Confidentiel actif' : 'Discrétion'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowShortcuts(true)}
+                className="hidden xl:inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 hover:text-[#002B7F] shrink-0 cursor-pointer transition-colors"
+                title="Afficher tous les raccourcis clavier (?)"
+              >
+                <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">⌘K</kbd>
+                <span>Recherche</span>
+                <span>·</span>
+                <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">/</kbd>
+                <span>Filtrer</span>
+              </button>
+            </div>
               <span>·</span>
               <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">?</kbd>
             </button>
@@ -2027,8 +2086,10 @@ const AppContent = () => {
             </div>
             <div className="p-5 space-y-2.5 text-xs">
               {[
-                { key: '⌘K / Ctrl+K', desc: 'Ouvrir la Recherche Universelle (254 modules & salariés)' },
+                { key: '⌘K / Ctrl+K', desc: 'Ouvrir la Recherche Universelle (254 modules, actions & salariés)' },
+                { key: '/', desc: 'Placer le curseur dans la barre de recherche de la page' },
                 { key: '⌘B / Ctrl+B', desc: 'Masquer / Afficher la barre latérale (mode pleine largeur)' },
+                { key: '⌘⇧P / Ctrl+⇧+P', desc: 'Activer / Désactiver le Mode Confidentialité (open-space)' },
                 { key: 'G puis D / E / O', desc: 'Aller instantanément à Accueil, Employés ou Organigramme' },
                 { key: 'G puis P / C / R', desc: 'Aller instantanément à Paie, Congés ou Recrutement' },
                 { key: '?', desc: 'Afficher ou masquer cette aide des raccourcis' },
@@ -2069,11 +2130,15 @@ function EcranEnChargement() {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Suspense fallback={<EcranEnChargement />}>
-          <AppContent />
-        </Suspense>
-      </BrowserRouter>
+      <ToastProvider>
+        <ConfirmProvider>
+          <BrowserRouter>
+            <Suspense fallback={<EcranEnChargement />}>
+              <AppContent />
+            </Suspense>
+          </BrowserRouter>
+        </ConfirmProvider>
+      </ToastProvider>
     </AuthProvider>
   );
 }

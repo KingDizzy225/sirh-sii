@@ -276,23 +276,38 @@ export function Dashboard() {
                         </p>
                     </div>
 
-                    {/* Capsule Télémétrie Présence Live */}
-                    <div className="flex items-center gap-3 bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/15 shadow-inner">
-                        <div className="px-3 border-r border-white/15 text-left">
+                    {/* Capsule Télémétrie Présence Live (cliquable vers l'annuaire filtré) */}
+                    <div className="flex items-center gap-1 bg-white/10 backdrop-blur-xl p-2 rounded-2xl border border-white/15 shadow-inner">
+                        <button
+                            type="button"
+                            onClick={() => navigate('/employees?status=Actif')}
+                            title="Voir les collaborateurs actifs"
+                            className="px-3 py-2 rounded-xl hover:bg-white/10 transition-colors border-r border-white/15 text-left cursor-pointer"
+                        >
                             <span className="text-[10px] text-slate-300 uppercase font-bold tracking-wider">Présents ce matin</span>
-                            <div className="text-2xl font-black text-emerald-400 flex items-center gap-1.5 mt-0.5">
+                            <div className="text-2xl font-black text-emerald-400 flex items-center gap-1.5 mt-0.5 tabular-nums">
                                 <span>{stats.presentsToday}</span>
                                 <span className="text-xs text-slate-300 font-normal">/ {stats.totalEmployees}</span>
                             </div>
-                        </div>
-                        <div className="px-3 border-r border-white/15 text-left">
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => navigate('/employees')}
+                            title="Voir tout l'annuaire collaborateurs"
+                            className="px-3 py-2 rounded-xl hover:bg-white/10 transition-colors border-r border-white/15 text-left cursor-pointer"
+                        >
                             <span className="text-[10px] text-slate-300 uppercase font-bold tracking-wider">Télétravail</span>
-                            <div className="text-2xl font-black text-sky-400 mt-0.5">{stats.remoteWork}</div>
-                        </div>
-                        <div className="px-3 text-left">
+                            <div className="text-2xl font-black text-sky-400 mt-0.5 tabular-nums">{stats.remoteWork}</div>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => navigate('/employees?status=En+cong%C3%A9')}
+                            title="Filtrer les collaborateurs en congé"
+                            className="px-3 py-2 rounded-xl hover:bg-white/10 transition-colors text-left cursor-pointer"
+                        >
                             <span className="text-[10px] text-slate-300 uppercase font-bold tracking-wider">En Congé</span>
-                            <div className="text-2xl font-black text-amber-400 mt-0.5">{stats.onLeave}</div>
-                        </div>
+                            <div className="text-2xl font-black text-amber-400 mt-0.5 tabular-nums">{stats.onLeave}</div>
+                        </button>
                     </div>
                 </div>
 

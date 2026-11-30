@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { RequirePermission } from '../components/auth/ProtectedRoute';
 import { api } from '../lib/api.js';
 import { useDebounce } from '../hooks/useDebounce';
+import { useConfirm } from '../components/ui/ConfirmDialog';
 
 const normalizeText = (str) =>
     (str || '')
@@ -28,6 +29,7 @@ const roleLabels = {
 
 export function Employees() {
     const navigate = useNavigate();
+    const { confirm: askConfirm } = useConfirm();
     const [searchParams, setSearchParams] = useSearchParams();
     const [employees, setEmployees] = useState([]);
     const [notification, setNotification] = useState(null);
@@ -362,11 +364,13 @@ export function Employees() {
 
     const handleDeleteSelected = async () => {
         if (selectedEmployees.length === 0) return;
-        if (!confirm(
-            `Supprimer ${selectedEmployees.length} salarié(s) ?\n\n` +
-            "Leurs paies, congés, pointages et dossiers médicaux partent avec eux à la " +
-            "corbeille, d'où ils pourront être restaurés pendant 30 jours."
-        )) return;
+        const ok = await askConfirm({
+            title: `Supprimer ${selectedEmployees.length} salarié(s) ?`,
+            description: "Leurs paies, congés, pointages et dossiers médicaux partent avec eux à la corbeille, d'où ils pourront être restaurés pendant 30 jours.",
+            confirmLabel: `Supprimer (${selectedEmployees.length})`,
+            variant: 'danger'
+        });
+        if (!ok) return;
 
         try {
             await api.delete('/employees/bulk', { ids: selectedEmployees }); // api.delete ne prend pas de body natif dans notre wrapper, on fera autrement si besoin, mais pour le mock ça passera.
@@ -471,15 +475,13 @@ export function Employees() {
 
     const handleDeleteOne = async (emp) => {
         closeContextMenu();
-        // La suppression n'est plus définitive : le dossier complet est copié
-        // dans la corbeille et reste restaurable. Le dire évite deux erreurs
-        // opposées — l'hésitation devant un geste réversible, et la fausse
-        // sécurité une fois le délai passé.
-        if (!confirm(
-            `Supprimer ${emp.name} ?\n\n` +
-            "Le dossier complet (paies, congés, dossier médical) part à la corbeille " +
-            "et pourra être restauré pendant 30 jours."
-        )) return;
+        const ok = await askConfirm({
+            title: `Supprimer ${emp.name} ?`,
+            description: "Le dossier complet (paies, congés, dossier médical) part à la corbeille et pourra être restauré pendant 30 jours.",
+            confirmLabel: 'Mettre à la corbeille',
+            variant: 'danger'
+        });
+        if (!ok) return;
         try {
             await api.delete(`/employees/${emp.id}`);
             loadEmployees();
@@ -847,9 +849,14 @@ export function Employees() {
                 </div>
             </div>
 
-            {/* 4 CARTES KPI PASTEL */}
+            {/* 4 CARTES KPI PASTEL (cliquables pour filtrer directement) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-[#EFF6FF] border border-[#DBEAFE] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
+                <button
+                    type="button"
+                    onClick={() => setStatusFilter('Actif')}
+                    title="Filtrer les collaborateurs actifs"
+                    className="bg-[#EFF6FF] border border-[#DBEAFE] hover:border-[#002B7F]/40 hover:shadow-md rounded-2xl p-4 shadow-xs flex items-center gap-3.5 text-left transition-all cursor-pointer"
+                >
                     <div className="w-10 h-10 rounded-xl bg-[#002B7F] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
                         👥
                     </div>
@@ -858,7 +865,7 @@ export function Employees() {
                         <p className="text-2xl font-black text-slate-900">{kpiMetrics.total}</p>
                         <p className="text-[11px] text-[#008000] font-semibold">{kpiMetrics.active} actifs ({kpiMetrics.activePct}%)</p>
                     </div>
-                </div>
+                </button>
 
                 <div className="bg-[#ECFDF5] border border-[#D1FAE5] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
                     <div className="w-10 h-10 rounded-xl bg-[#008000] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
@@ -1201,6 +1208,36 @@ export function Employees() {
                     )}
                 </CardContent>
             </Card>
+
+            {/* Barre d'actions groupées flottante (dès qu'1+ collaborateur est sélectionné) */}
+            {selectedEmployees.length > 0 && (
+                <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[#002B7F] text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-3 text-xs font-semibold no-print animate-in fade-in slide-in-from-bottom-3 duration-200">
+                    <span className="px-2 py-0.5 rounded-lg bg-white/15 font-black tabular-nums">
+                        {selectedEmployees.length} sélectionné{selectedEmployees.length > 1 ? 's' : ''}
+                    </span>
+                    <button
+                        type="button"
+                        onClick={handleExport}
+                        className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
+                    >
+                        Exporter CSV
+                    </button>
+                    <button
+                        type="button"
+                        onClick={handleDeleteSelected}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition-colors"
+                    >
+                        <Trash2 size={13} /> Supprimer
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setSelectedEmployees([])}
+                        className="text-blue-200 hover:text-white underline text-[11px]"
+                    >
+                        Tout désélectionner
+                    </button>
+                </div>
+            )}
         </div>
     );
 }

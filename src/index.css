@@ -161,6 +161,18 @@
 }
 
 
+/* Mode Confidentialité Open-Space (⌘⇧P) : floute les montants et champs numériques sensibles */
+body.privacy-mode .sensitive-value,
+body.privacy-mode input[type="number"] {
+  filter: blur(5px);
+  transition: filter 150ms ease;
+}
+body.privacy-mode .sensitive-value:hover,
+body.privacy-mode input[type="number"]:focus,
+body.privacy-mode input[type="number"]:hover {
+  filter: blur(0);
+}
+
 /* Respect de la préférence système de réduction des animations (Accessibilité WCAG) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
