@@ -12,13 +12,13 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221 83% 53%; /* Vibrant Royal Blue */
+    --primary: 220 100% 25%; /* SII Deep Navy #002B7F */
     --primary-foreground: 210 40% 98%;
     --secondary: 214 32% 91%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 214 32% 91%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 262 83% 58%; /* Vibrant Purple for highlights */
+    --accent: 120 100% 25%; /* SII Emerald Green #008000 */
     --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
@@ -41,7 +41,7 @@
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 262 83% 58%;
+    --accent: 142 71% 35%; /* SII Emerald */
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
@@ -139,4 +139,38 @@
 /* Zone sûre iOS (encoche et barre gestuelle) */
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+
+/* ------------------------------------------------------------------
+   Mode Impression A4 Professionnel (@media print)
+   Masque automatiquement le Header, la Sidebar, le fil d'Ariane et
+   les widgets flottants pour n'imprimer que le document juridique/RH.
+   ------------------------------------------------------------------ */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  header,
+  nav,
+  aside,
+  .no-print,
+  .fixed {
+    display: none !important;
+  }
+
+  html, body, #root, main {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
 }

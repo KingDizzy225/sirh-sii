@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const zlib = require('zlib');
 
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
@@ -30,8 +31,25 @@ app.disable('x-powered-by');
 app.use(helmet()); // Protect HTTP headers
 
 // Éviter la mise en cache intermédiaire des données RH/Paie sensibles
+// + Compression Gzip native (zlib) pour les réponses JSON > 1 Ko (-80% bande passante 4G)
 app.use('/api', (req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
+    const acceptEncoding = req.headers['accept-encoding'] || '';
+    if (acceptEncoding.includes('gzip')) {
+        const origJson = res.json.bind(res);
+        res.json = (body) => {
+            const payload = Buffer.from(JSON.stringify(body), 'utf8');
+            if (payload.length < 1024) return origJson(body);
+            zlib.gzip(payload, (err, compressed) => {
+                if (err) return origJson(body);
+                res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                res.setHeader('Content-Encoding', 'gzip');
+                res.setHeader('Vary', 'Accept-Encoding');
+                res.send(compressed);
+            });
+            return res;
+        };
+    }
     next();
 });
 

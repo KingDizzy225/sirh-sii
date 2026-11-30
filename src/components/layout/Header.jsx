@@ -24,9 +24,11 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
     const [isQuickActionOpen, setIsQuickActionOpen] = useState(false);
     const [notifications, setNotifications] = useState([]);
 
-    // Synchronisation automatique du domaine actif dans le Header quand l'utilisateur
-    // ouvre une page d'un autre domaine via ⌘K, un favori ou un lien direct
+    // Fermer les menus déroulants automatiquement à chaque changement de page
     useEffect(() => {
+        setIsDropdownOpen(false);
+        setIsNotifOpen(false);
+        setIsQuickActionOpen(false);
         const items = getAllNavItems(t);
         const match = items.find((i) => i.path === location.pathname);
         if (match && match.domain && match.domain !== currentDomain && setCurrentDomain) {
@@ -142,11 +144,11 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                     </span>
                 </button>
 
-                {/* Bouton Action Rapide (+ Nouveau) - Corporate Blue */}
+                {/* Bouton Action Rapide (+ Nouveau) - Corporate SII Navy */}
                 <div className="relative">
                     <button
                         onClick={() => setIsQuickActionOpen(!isQuickActionOpen)}
-                        className="h-9 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm shadow-blue-600/20 cursor-pointer"
+                        className="h-9 px-3 rounded-xl bg-[#002B7F] hover:bg-blue-900 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
                     >
                         <Plus className="h-3.5 w-3.5" />
                         <span className="hidden sm:inline">Action</span>
@@ -154,34 +156,48 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                     </button>
 
                     {isQuickActionOpen && (
-                        <div className="absolute right-0 top-full mt-2 w-56 rounded-2xl border border-slate-200 bg-white shadow-xl p-2 z-50 text-slate-800 animate-in fade-in-50">
+                        <div className="absolute right-0 top-full mt-2 w-60 rounded-2xl border border-slate-200 bg-white shadow-xl p-2 z-50 text-slate-800 animate-in fade-in-50">
                             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 py-1">
-                                Créations rapides
+                                Accès & Créations Rapides
                             </div>
                             <button
-                                onClick={() => { setIsQuickActionOpen(false); navigate('/employees'); }}
-                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-600 rounded-lg transition-colors text-left"
+                                onClick={() => { setIsQuickActionOpen(false); navigate('/org-chart'); }}
+                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#002B7F] rounded-lg transition-colors text-left"
                             >
-                                <UserPlus size={14} className="text-blue-600" />
+                                <Users size={14} className="text-[#002B7F]" />
+                                Organigramme Complet
+                            </button>
+                            <button
+                                onClick={() => { setIsQuickActionOpen(false); navigate('/employees'); }}
+                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#002B7F] rounded-lg transition-colors text-left"
+                            >
+                                <UserPlus size={14} className="text-[#002B7F]" />
                                 Nouveau collaborateur
                             </button>
                             <button
-                                onClick={() => { setIsQuickActionOpen(false); navigate('/leaves'); }}
-                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-600 rounded-lg transition-colors text-left"
+                                onClick={() => { setIsQuickActionOpen(false); navigate('/ouverture-poste-headcount'); }}
+                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#002B7F] rounded-lg transition-colors text-left"
                             >
-                                <Calendar size={14} className="text-blue-600" />
+                                <FileText size={14} className="text-[#008000]" />
+                                Demande d'ouverture de poste
+                            </button>
+                            <button
+                                onClick={() => { setIsQuickActionOpen(false); navigate('/leaves'); }}
+                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#002B7F] rounded-lg transition-colors text-left"
+                            >
+                                <Calendar size={14} className="text-[#002B7F]" />
                                 Poser une absence / congé
                             </button>
                             <button
-                                onClick={() => { setIsQuickActionOpen(false); navigate('/compliance-conflits-interets'); }}
-                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-600 rounded-lg transition-colors text-left"
+                                onClick={() => { setIsQuickActionOpen(false); navigate('/audit-anomalies-pre-paie'); }}
+                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#002B7F] rounded-lg transition-colors text-left"
                             >
-                                <ShieldCheck size={14} className="text-emerald-600" />
-                                Déclarer cadeau / intérêt
+                                <ShieldCheck size={14} className="text-[#008000]" />
+                                Contrôle Qualité Pré-Paie
                             </button>
                             <button
                                 onClick={() => { setIsQuickActionOpen(false); navigate('/payroll-simulation'); }}
-                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-600 rounded-lg transition-colors text-left"
+                                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#002B7F] rounded-lg transition-colors text-left"
                             >
                                 <Zap size={14} className="text-amber-600" />
                                 Simuler masse salariale

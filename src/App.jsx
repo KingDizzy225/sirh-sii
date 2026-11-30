@@ -520,7 +520,7 @@ const AppContent = () => {
           </div>
 
           <div className="p-4 md:p-6">
-          <ErrorBoundary>
+          <ErrorBoundary key={location.pathname}>
           <Suspense fallback={<EcranEnChargement />}>
           <Routes>
             {/* Redirect root based on role */}
