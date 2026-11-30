@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
-import { Check, X, Calendar as CalendarIcon, CheckCircle2, Plus, List, User, Users } from 'lucide-react';
+import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, Plus, List, User, Users, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, dateFnsLocalizer } from 'react-big-calendar';
@@ -31,7 +31,7 @@ const localizer = dateFnsLocalizer({
 export function Leaves() {
     const { user } = useAuth();
     const userRole = user?.role || 'EMPLOYEE';
-    const isManagerOrAdmin = userRole === 'MANAGER' || userRole === 'ADMIN' || userRole === 'HR';
+    const isManagerOrAdmin = ['MANAGER', 'Manager', 'ADMIN', 'Administrator', 'HR'].includes(userRole);
     const currentUserFullName = user?.name || '';
 
     const [activeTab, setActiveTab] = useState(isManagerOrAdmin ? 'approvals' : 'calendar');
@@ -41,6 +41,10 @@ export function Leaves() {
     const [isLeaveModalOpen, setIsLeaveModalOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [employeeProfile, setEmployeeProfile] = useState(null);
+    const [teamSearch, setTeamSearch] = useState('');
+    const [teamStatusFilter, setTeamStatusFilter] = useState('ALL');
+    const [teamPage, setTeamPage] = useState(1);
+    const TEAM_PAGE_SIZE = 15;
 
     // Aperçu de la demande : ce qu'elle coûtera en jours ouvrables, et qui
     // sera absent en même temps. Sans lui, le décompte se découvre après
@@ -81,6 +85,8 @@ export function Leaves() {
         } catch (error) {
             console.warn("Using fallback demo leaves", error);
             setLeaveRequests(DEFAULT_LEAVES);
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -434,19 +440,19 @@ END:VCALENDAR`;
                     </div>
                     <div>
                         <p className="text-xs font-semibold text-slate-600">En Attente Validation</p>
-                        <p className="text-2xl font-black text-slate-900">5 <span className="text-sm font-bold text-slate-600">demandes</span></p>
+                        <p className="text-2xl font-black text-slate-900">{pendingApprovals.length} <span className="text-sm font-bold text-slate-600">demande{pendingApprovals.length > 1 ? 's' : ''}</span></p>
                         <p className="text-[11px] text-amber-700 font-semibold">À traiter sous 48h</p>
                     </div>
                 </div>
 
-                <div className="bg-[#F5F3FF] border border-[#EDE9FE] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
+                <div className="bg-sky-50 border border-sky-200/80 rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#002B7F] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
                         ⚖️
                     </div>
                     <div>
                         <p className="text-xs font-semibold text-slate-600">Solde Moyen d'Équipe</p>
                         <p className="text-2xl font-black text-slate-900">22.4 <span className="text-sm font-bold text-slate-600">j</span></p>
-                        <p className="text-[11px] text-sky-700 font-semibold">Droits annuels acquis</p>
+                        <p className="text-[11px] text-[#002B7F] font-semibold">Droits annuels acquis</p>
                     </div>
                 </div>
             </div>
@@ -488,7 +494,7 @@ END:VCALENDAR`;
                         </Card>
                         <Card>
                             <CardHeader className="pb-2 text-sm font-medium text-slate-500">En cours d'examen</CardHeader>
-                            <CardContent className="text-3xl font-bold text-amber-600">{myLeaves.filter(req => req.status === 'En attente').length}</CardContent>
+                            <CardContent className="text-3xl font-bold text-amber-600">{myLeaves.filter(req => req.status.includes('En attente')).length}</CardContent>
                         </Card>
                         <Card>
                             <CardHeader className="pb-2 text-sm font-medium text-slate-500">Posés cette année</CardHeader>
@@ -542,9 +548,24 @@ END:VCALENDAR`;
             )}
 
             {/* Tab: Approvals */}
-            {isManagerOrAdmin && activeTab === 'approvals' && (
+            {isManagerOrAdmin && activeTab === 'approvals' && (() => {
+                const normalize = (s = '') => s.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+                const teamAll = allLeaves.filter(req => req.employee !== currentUserFullName);
+                const q = normalize(teamSearch.trim());
+                const teamFiltered = teamAll.filter(req => {
+                    if (teamStatusFilter === 'PENDING' && !req.status.includes('En attente')) return false;
+                    if (teamStatusFilter === 'APPROVED' && req.status !== 'Approuvé') return false;
+                    if (teamStatusFilter === 'REJECTED' && req.status !== 'Rejeté') return false;
+                    if (!q) return true;
+                    return normalize(`${req.employee} ${req.type} ${req.duration} ${req.status}`).includes(q);
+                });
+                const totalTeamPages = Math.max(1, Math.ceil(teamFiltered.length / TEAM_PAGE_SIZE));
+                const safeTeamPage = Math.min(teamPage, totalTeamPages);
+                const teamPaginated = teamFiltered.slice((safeTeamPage - 1) * TEAM_PAGE_SIZE, safeTeamPage * TEAM_PAGE_SIZE);
+
+                return (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                     <Card className="bg-gradient-to-br from-blue-500 to-blue-700 text-white border-0 shadow-md">
+                     <Card className="bg-gradient-to-br from-[#002B7F] to-blue-800 text-white border-0 shadow-md">
                         <CardHeader className="pb-2 text-sm font-medium text-blue-100">Actions d'Approbation</CardHeader>
                         <CardContent>
                             <div className="text-4xl font-bold">{pendingApprovals.length}</div>
@@ -552,14 +573,59 @@ END:VCALENDAR`;
                         </CardContent>
                     </Card>
 
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="text-lg">Toutes les demandes de l'équipe</CardTitle>
+                    <Card className="rounded-2xl overflow-hidden">
+                        <CardHeader className="space-y-3 border-b border-slate-100 bg-slate-50/40">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div className="flex items-center gap-2">
+                                    <CardTitle className="text-lg">Toutes les demandes de l'équipe</CardTitle>
+                                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#002B7F]/10 text-[#002B7F]">
+                                        {teamFiltered.length}
+                                    </span>
+                                </div>
+                                <div className="relative w-full sm:w-64">
+                                    <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                                    <Input
+                                        placeholder="Collaborateur, type..."
+                                        value={teamSearch}
+                                        onChange={(e) => { setTeamSearch(e.target.value); setTeamPage(1); }}
+                                        className="pl-9 pr-8 h-9 rounded-xl text-xs bg-white"
+                                    />
+                                    {teamSearch && (
+                                        <button type="button" onClick={() => { setTeamSearch(''); setTeamPage(1); }} className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-700">
+                                            <X className="h-3.5 w-3.5" />
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                {[
+                                    { key: 'ALL', label: 'Toutes', count: teamAll.length },
+                                    { key: 'PENDING', label: 'En attente', count: teamAll.filter(r => r.status.includes('En attente')).length },
+                                    { key: 'APPROVED', label: 'Approuvées', count: teamAll.filter(r => r.status === 'Approuvé').length },
+                                    { key: 'REJECTED', label: 'Rejetées', count: teamAll.filter(r => r.status === 'Rejeté').length },
+                                ].map((pill) => (
+                                    <button
+                                        key={pill.key}
+                                        type="button"
+                                        onClick={() => { setTeamStatusFilter(pill.key); setTeamPage(1); }}
+                                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                                            teamStatusFilter === pill.key
+                                                ? 'bg-[#002B7F] text-white shadow-xs'
+                                                : 'bg-white text-slate-600 border border-slate-200 hover:border-[#002B7F]/40 hover:text-[#002B7F]'
+                                        }`}
+                                    >
+                                        <span>{pill.label}</span>
+                                        <span className={`text-[10px] px-1.5 rounded-full ${teamStatusFilter === pill.key ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                                            {pill.count}
+                                        </span>
+                                    </button>
+                                ))}
+                            </div>
                         </CardHeader>
-                        <CardContent>
+                        <CardContent className="p-0">
                             <Table>
                                 <TableHeader>
-                                    <TableRow>
+                                    <TableRow className="bg-slate-50/70">
                                         <TableHead>Employé</TableHead>
                                         <TableHead>Type de Congé</TableHead>
                                         <TableHead>Durée</TableHead>
@@ -568,7 +634,7 @@ END:VCALENDAR`;
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {allLeaves.filter(req => req.employee !== currentUserFullName).map((req) => (
+                                    {teamPaginated.map((req) => (
                                         <TableRow key={req.id}>
                                             <TableCell className="font-medium text-slate-900">{req.employee}</TableCell>
                                             <TableCell className="text-slate-600">{req.type}</TableCell>
@@ -579,13 +645,13 @@ END:VCALENDAR`;
                                                 </Badge>
                                             </TableCell>
                                             <TableCell className="text-right">
-                                                {((userRole === 'Manager' && req.rawStatus === 'PENDING') || 
-                                                  ((userRole === 'HR' || userRole === 'ADMIN' || userRole === 'Administrator') && (req.rawStatus === 'PENDING' || req.rawStatus === 'PENDING_HR'))) ? (
+                                                {((userRole === 'Manager' || userRole === 'MANAGER') && req.rawStatus === 'PENDING') ||
+                                                  (['HR', 'ADMIN', 'Administrator'].includes(userRole) && (req.rawStatus === 'PENDING' || req.rawStatus === 'PENDING_HR')) ? (
                                                     <div className="flex justify-end gap-2">
                                                         <Button
                                                             size="sm"
                                                             onClick={() => handleApprove(req.id)}
-                                                            className="h-8 bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                                                            className="h-8 bg-[#008000] hover:bg-emerald-700 text-white font-bold"
                                                         >
                                                             <Check size={14} className="mr-1" /> Valider
                                                         </Button>
@@ -603,15 +669,29 @@ END:VCALENDAR`;
                                             </TableCell>
                                         </TableRow>
                                     ))}
-                                    {allLeaves.filter(req => req.employee !== currentUserFullName).length === 0 && (
-                                        <TableRow><TableCell colSpan={5} className="text-center py-6 text-slate-500">Aucune demande d'équipe.</TableCell></TableRow>
+                                    {teamPaginated.length === 0 && (
+                                        <TableRow><TableCell colSpan={5} className="text-center py-8 text-slate-500">Aucune demande correspondante.</TableCell></TableRow>
                                     )}
                                 </TableBody>
                             </Table>
+                            {totalTeamPages > 1 && (
+                                <div className="flex items-center justify-between px-4 py-3 border-t border-slate-100 bg-slate-50/40 text-xs text-slate-600">
+                                    <span>Page <strong>{safeTeamPage}</strong> / {totalTeamPages} ({teamFiltered.length} demandes)</span>
+                                    <div className="flex items-center gap-1.5">
+                                        <Button variant="outline" size="sm" className="h-7 px-2 text-xs" disabled={safeTeamPage <= 1} onClick={() => setTeamPage(p => Math.max(1, p - 1))}>
+                                            <ChevronLeft className="h-3.5 w-3.5" /> Précédent
+                                        </Button>
+                                        <Button variant="outline" size="sm" className="h-7 px-2 text-xs" disabled={safeTeamPage >= totalTeamPages} onClick={() => setTeamPage(p => Math.min(totalTeamPages, p + 1))}>
+                                            Suivant <ChevronRight className="h-3.5 w-3.5" />
+                                        </Button>
+                                    </div>
+                                </div>
+                            )}
                         </CardContent>
                     </Card>
                 </div>
-            )}
+                );
+            })()}
 
             {/* Tab: Calendar */}
             {activeTab === 'calendar' && (

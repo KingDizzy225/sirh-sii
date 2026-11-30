@@ -501,6 +501,25 @@ io.on('connection', (socket) => {
     });
 });
 
+// Tuning Keep-Alive pour Render.com (évite les 502 Bad Gateway derrière le proxy 60s)
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
+
+// Arrêt propre lors des redéploiements zero-downtime (Render / Docker)
+const gracefulShutdown = (signal) => {
+    console.log(`[SERVER] Signal ${signal} reçu, arrêt gracieux en cours...`);
+    server.close(async () => {
+        try {
+            const prisma = require('./prismaClient');
+            await prisma.$disconnect();
+        } catch {}
+        process.exit(0);
+    });
+    setTimeout(() => process.exit(1), 10000).unref();
+};
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+
 // Start the server
 server.listen(PORT, '0.0.0.0', async () => {
     console.log(`🚀 SIRH Backend Server running on port ${PORT}`);
