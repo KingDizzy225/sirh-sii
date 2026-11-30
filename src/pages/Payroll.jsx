@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { useAuth } from '../context/AuthContext';
+import { useDebounce } from '../hooks/useDebounce';
 import { 
     Download, PlayCircle, FileText, CheckCircle2, Search, UserCheck, 
     Eye, PiggyBank, Calculator, Briefcase, AlertCircle, Save, Sparkles,
@@ -21,9 +22,10 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 export function Payroll() {
     const { token, user } = useAuth();
     const navigate = useNavigate();
+    const [searchParams, setSearchParams] = useSearchParams();
     const isHR = user?.role === 'HR' || user?.role === 'ADMIN' || user?.role === 'Administrator';
 
-    const [activeTab, setActiveTab] = useState('run-payroll');
+    const [activeTab, setActiveTab] = useState(() => searchParams.get('tab') || 'run-payroll');
     const [notification, setNotification] = useState(null);
 
     // Dynamic Lists from Backend (Payrolls & Employees)
@@ -52,10 +54,19 @@ export function Payroll() {
     // Payroll variables form for HR (employeeId -> {variables})
     const [payrollVariables, setPayrollVariables] = useState({});
     // Recherche, filtre département et pagination EVP (évite 1000+ inputs simultanés dans le DOM)
-    const [evpSearch, setEvpSearch] = useState('');
-    const [evpDept, setEvpDept] = useState('ALL');
+    const [evpSearch, setEvpSearch] = useState(() => searchParams.get('q') || '');
+    const debouncedEvpSearch = useDebounce(evpSearch, 180);
+    const [evpDept, setEvpDept] = useState(() => searchParams.get('dept') || 'ALL');
     const [evpPage, setEvpPage] = useState(1);
     const [evpPageSize, setEvpPageSize] = useState(20);
+
+    useEffect(() => {
+        const next = new URLSearchParams();
+        if (activeTab && activeTab !== 'run-payroll') next.set('tab', activeTab);
+        if (debouncedEvpSearch.trim()) next.set('q', debouncedEvpSearch.trim());
+        if (evpDept !== 'ALL') next.set('dept', evpDept);
+        setSearchParams(next, { replace: true });
+    }, [activeTab, debouncedEvpSearch, evpDept, setSearchParams]);
 
     const evpDepartments = useMemo(() => {
         const set = new Set();
@@ -65,13 +76,13 @@ export function Payroll() {
 
     const filteredEvpEmployees = useMemo(() => {
         const norm = (s = '') => s.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-        const q = norm(evpSearch.trim());
+        const q = norm(debouncedEvpSearch.trim());
         return employees.filter(emp => {
             if (evpDept !== 'ALL' && emp.department !== evpDept) return false;
             if (!q) return true;
             return norm(`${emp.firstName || ''} ${emp.lastName || ''} ${emp.positionTitle || ''} ${emp.department || ''} ${emp.matricule || ''}`).includes(q);
         });
-    }, [employees, evpSearch, evpDept]);
+    }, [employees, debouncedEvpSearch, evpDept]);
 
     const totalEvpPages = evpPageSize === 0 ? 1 : Math.max(1, Math.ceil(filteredEvpEmployees.length / evpPageSize));
     const safeEvpPage = Math.min(evpPage, totalEvpPages);

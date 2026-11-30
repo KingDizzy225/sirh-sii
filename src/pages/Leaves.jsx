@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, Plus, List, User, Users, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useDebounce } from '../hooks/useDebounce';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, dateFnsLocalizer } from 'react-big-calendar';
@@ -30,21 +32,32 @@ const localizer = dateFnsLocalizer({
 
 export function Leaves() {
     const { user } = useAuth();
+    const [searchParams, setSearchParams] = useSearchParams();
     const userRole = user?.role || 'EMPLOYEE';
     const isManagerOrAdmin = ['MANAGER', 'Manager', 'ADMIN', 'Administrator', 'HR'].includes(userRole);
     const currentUserFullName = user?.name || '';
 
-    const [activeTab, setActiveTab] = useState(isManagerOrAdmin ? 'approvals' : 'calendar');
+    const defaultTab = isManagerOrAdmin ? 'approvals' : 'calendar';
+    const [activeTab, setActiveTab] = useState(() => searchParams.get('tab') || defaultTab);
     const [leaveRequests, setLeaveRequests] = useState([]);
     const [employeesList, setEmployeesList] = useState([]);
     const [notification, setNotification] = useState(null);
     const [isLeaveModalOpen, setIsLeaveModalOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [employeeProfile, setEmployeeProfile] = useState(null);
-    const [teamSearch, setTeamSearch] = useState('');
-    const [teamStatusFilter, setTeamStatusFilter] = useState('ALL');
+    const [teamSearch, setTeamSearch] = useState(() => searchParams.get('q') || '');
+    const debouncedTeamSearch = useDebounce(teamSearch, 180);
+    const [teamStatusFilter, setTeamStatusFilter] = useState(() => searchParams.get('status') || 'ALL');
     const [teamPage, setTeamPage] = useState(1);
     const TEAM_PAGE_SIZE = 15;
+
+    useEffect(() => {
+        const next = new URLSearchParams();
+        if (activeTab && activeTab !== defaultTab) next.set('tab', activeTab);
+        if (debouncedTeamSearch.trim()) next.set('q', debouncedTeamSearch.trim());
+        if (teamStatusFilter !== 'ALL') next.set('status', teamStatusFilter);
+        setSearchParams(next, { replace: true });
+    }, [activeTab, debouncedTeamSearch, teamStatusFilter, defaultTab, setSearchParams]);
 
     // Aperçu de la demande : ce qu'elle coûtera en jours ouvrables, et qui
     // sera absent en même temps. Sans lui, le décompte se découvre après
@@ -551,7 +564,7 @@ END:VCALENDAR`;
             {isManagerOrAdmin && activeTab === 'approvals' && (() => {
                 const normalize = (s = '') => s.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
                 const teamAll = allLeaves.filter(req => req.employee !== currentUserFullName);
-                const q = normalize(teamSearch.trim());
+                const q = normalize(debouncedTeamSearch.trim());
                 const teamFiltered = teamAll.filter(req => {
                     if (teamStatusFilter === 'PENDING' && !req.status.includes('En attente')) return false;
                     if (teamStatusFilter === 'APPROVED' && req.status !== 'Approuvé') return false;

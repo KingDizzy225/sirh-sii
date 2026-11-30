@@ -44,6 +44,8 @@ export function Employees() {
     const [currentPage, setCurrentPage] = useState(() => Math.max(1, Number(searchParams.get('page')) || 1));
     const [pageSize, setPageSize] = useState(20);
     const [copiedValue, setCopiedValue] = useState(null);
+    const [quickViewEmp, setQuickViewEmp] = useState(null);
+    const lastCheckedIndexRef = useRef(null);
     const [contextMenu, setContextMenu] = useState(null); // { emp, x, y }
     const [editModal, setEditModal] = useState(null); // employee being edited
     const [editForm, setEditForm] = useState({});
@@ -354,12 +356,24 @@ export function Employees() {
         }
     };
 
-    const handleSelectEmployee = (id, checked) => {
-        if (checked) {
-            setSelectedEmployees(prev => [...prev, id]);
+    const handleSelectEmployee = (id, checked, rowIndex, shiftKey = false) => {
+        if (shiftKey && lastCheckedIndexRef.current !== null && rowIndex !== undefined) {
+            const start = Math.min(lastCheckedIndexRef.current, rowIndex);
+            const end = Math.max(lastCheckedIndexRef.current, rowIndex);
+            const rangeIds = paginatedEmployees.slice(start, end + 1).map(e => e.id);
+            setSelectedEmployees(prev => {
+                if (checked) return Array.from(new Set([...prev, ...rangeIds]));
+                const rangeSet = new Set(rangeIds);
+                return prev.filter(empId => !rangeSet.has(empId));
+            });
         } else {
-            setSelectedEmployees(prev => prev.filter(empId => empId !== id));
+            if (checked) {
+                setSelectedEmployees(prev => (prev.includes(id) ? prev : [...prev, id]));
+            } else {
+                setSelectedEmployees(prev => prev.filter(empId => empId !== id));
+            }
         }
+        if (rowIndex !== undefined) lastCheckedIndexRef.current = rowIndex;
     };
 
     const handleDeleteSelected = async () => {
@@ -1081,7 +1095,14 @@ export function Employees() {
                                                 type="checkbox"
                                                 className="rounded border-slate-300 w-4 h-4 cursor-pointer accent-[#002B7F]"
                                                 checked={selectedEmployees.includes(emp.id)}
-                                                onChange={(e) => handleSelectEmployee(emp.id, e.target.checked)}
+                                                onClick={(e) => {
+                                                    if (e.shiftKey) {
+                                                        e.preventDefault();
+                                                        handleSelectEmployee(emp.id, !selectedEmployees.includes(emp.id), index, true);
+                                                    }
+                                                }}
+                                                onChange={(e) => handleSelectEmployee(emp.id, e.target.checked, index, false)}
+                                                title="Cliquer ou Shift+Clic pour sélectionner une plage"
                                             />
                                         </TableCell>
                                         <TableCell>
@@ -1148,9 +1169,20 @@ export function Employees() {
                                             </Badge>
                                         </TableCell>
                                         <TableCell className="pr-4">
-                                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => openContextMenu(e, emp)}>
-                                                <MoreHorizontal size={16} />
-                                            </Button>
+                                            <div className="flex items-center justify-end gap-1">
+                                                <Button
+                                                    variant="ghost"
+                                                    size="icon"
+                                                    className="h-8 w-8 text-slate-400 hover:text-[#002B7F]"
+                                                    title="Aperçu rapide sans quitter la liste"
+                                                    onClick={() => setQuickViewEmp(emp)}
+                                                >
+                                                    <Eye size={15} />
+                                                </Button>
+                                                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => openContextMenu(e, emp)}>
+                                                    <MoreHorizontal size={16} />
+                                                </Button>
+                                            </div>
                                         </TableCell>
                                     </TableRow>
                                     );
@@ -1236,6 +1268,114 @@ export function Employees() {
                     >
                         Tout désélectionner
                     </button>
+                </div>
+            )}
+
+            {/* Tiroir latéral d'aperçu rapide salarié (Slide-over Drawer) */}
+            {quickViewEmp && (
+                <div
+                    role="dialog"
+                    aria-modal="true"
+                    onClick={() => setQuickViewEmp(null)}
+                    className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex justify-end no-print"
+                >
+                    <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-full max-w-md bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col animate-in slide-in-from-right duration-200"
+                    >
+                        <div className="p-5 bg-[#002B7F] text-white flex items-start justify-between gap-3">
+                            <div className="flex items-center gap-3 min-w-0">
+                                <div className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center font-black text-base shrink-0">
+                                    {(quickViewEmp.name || 'E').split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                                </div>
+                                <div className="min-w-0">
+                                    <h3 className="text-base font-extrabold truncate">{quickViewEmp.name}</h3>
+                                    <p className="text-xs text-blue-200 truncate">{quickViewEmp.role}</p>
+                                    <div className="mt-1 flex items-center gap-1.5">
+                                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15">{quickViewEmp.department}</span>
+                                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#008000] text-white">{quickViewEmp.status}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setQuickViewEmp(null)}
+                                aria-label="Fermer l'aperçu"
+                                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white"
+                            >
+                                <X size={16} />
+                            </button>
+                        </div>
+
+                        <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+                            <div className="grid grid-cols-2 gap-3">
+                                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <p className="text-[10px] font-bold uppercase text-slate-400">Matricule</p>
+                                    <button
+                                        type="button"
+                                        onClick={(e) => copyToClipboard(e, quickViewEmp.matricule)}
+                                        className="mt-1 font-bold text-slate-900 hover:text-[#002B7F] inline-flex items-center gap-1"
+                                    >
+                                        <span>{quickViewEmp.matricule || 'Non renseigné'}</span>
+                                        {quickViewEmp.matricule && (copiedValue === quickViewEmp.matricule ? <Check size={11} className="text-[#008000]" /> : <Copy size={11} className="text-slate-400" />)}
+                                    </button>
+                                </div>
+                                <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                                    <p className="text-[10px] font-bold uppercase text-emerald-700">Solde Congés</p>
+                                    <p className="mt-1 text-base font-black text-[#008000] tabular-nums">{quickViewEmp.annualLeaveBalance ?? 24} j</p>
+                                </div>
+                            </div>
+
+                            <div className="rounded-xl border border-slate-100 divide-y divide-slate-100">
+                                {[
+                                    { label: 'Email', value: quickViewEmp.email, copy: true },
+                                    { label: 'Téléphone', value: quickViewEmp.phone || 'Non renseigné', copy: Boolean(quickViewEmp.phone) },
+                                    { label: 'N° CNPS', value: quickViewEmp.cnpsNumber || 'Non renseigné', copy: Boolean(quickViewEmp.cnpsNumber) },
+                                    { label: 'Banque', value: quickViewEmp.bankName || 'Non renseignée' },
+                                    { label: 'Compte / RIB', value: quickViewEmp.bankAccount || 'Non renseigné', sensitive: true, copy: Boolean(quickViewEmp.bankAccount) },
+                                    { label: 'Nationalité', value: quickViewEmp.nationality || 'Non renseignée' },
+                                    { label: 'Enfants à charge', value: String(quickViewEmp.childrenCount ?? 0) }
+                                ].map((row) => (
+                                    <div key={row.label} className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                        <span className="text-slate-500 font-medium">{row.label}</span>
+                                        <div className="flex items-center gap-1.5 min-w-0">
+                                            <span className={`font-semibold text-slate-900 truncate ${row.sensitive ? 'sensitive-value' : ''}`}>{row.value}</span>
+                                            {row.copy && (
+                                                <button
+                                                    type="button"
+                                                    onClick={(e) => copyToClipboard(e, row.value)}
+                                                    title={`Copier ${row.label}`}
+                                                    className="text-slate-400 hover:text-[#002B7F] shrink-0"
+                                                >
+                                                    {copiedValue === row.value ? <Check size={12} className="text-[#008000]" /> : <Copy size={12} />}
+                                                </button>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-2">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                className="rounded-xl text-xs gap-1.5"
+                                onClick={() => { const target = quickViewEmp; setQuickViewEmp(null); openEdit(target); }}
+                            >
+                                <Pencil size={13} /> Modifier
+                            </Button>
+                            <Button
+                                type="button"
+                                size="sm"
+                                className="rounded-xl text-xs bg-[#002B7F] hover:bg-[#001F5C] text-white font-bold gap-1.5"
+                                onClick={() => { const id = quickViewEmp.id; setQuickViewEmp(null); navigate(`/employees/${id}`); }}
+                            >
+                                <Eye size={13} /> Ouvrir le dossier complet
+                            </Button>
+                        </div>
+                    </div>
                 </div>
             )}
         </div>
