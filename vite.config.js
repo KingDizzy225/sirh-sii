@@ -76,6 +76,8 @@ export default defineConfig({
           if (id.includes('recharts') || id.includes('d3-')) return 'graphiques';
           if (id.includes('leaflet')) return 'cartographie';
           if (id.includes('jspdf') || id.includes('html2canvas')) return 'documents';
+          if (id.includes('framer-motion')) return 'animations';
+          if (id.includes('lucide-react')) return 'icones';
           return 'vendor';
         }
       }

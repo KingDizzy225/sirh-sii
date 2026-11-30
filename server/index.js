@@ -26,7 +26,14 @@ app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
 // Security Middleware
+app.disable('x-powered-by');
 app.use(helmet()); // Protect HTTP headers
+
+// Éviter la mise en cache intermédiaire des données RH/Paie sensibles
+app.use('/api', (req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+});
 
 // Global Rate Limiting
 const limiter = rateLimit({
