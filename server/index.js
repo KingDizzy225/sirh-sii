@@ -80,9 +80,14 @@ app.use((req, res, next) => {
     next();
 });
 
-// Middleware
+// Middleware CORS (supporte une liste d'origines séparées par virgules dans FRONTEND_URL)
+const allowedOrigins = (process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
 const corsOptions = {
-    origin: process.env.FRONTEND_URL || '*', // Autoriser le frontend en prod ou tout le monde en dev
+    origin: allowedOrigins.length > 0 ? allowedOrigins : '*',
     optionsSuccessStatus: 200
 };
 app.use(cors(corsOptions)); // Allow cross-origin requests from the React frontend
@@ -141,6 +146,7 @@ const documentRoutes = require('./routes/documentRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const assetRoutes = require('./routes/assetRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
+const digestRoutes = require('./routes/digestRoutes');
 const supportRoutes = require('./routes/supportRoutes');
 const timeLogRoutes = require('./routes/timeLogRoutes');
 const careerRoutes = require('./routes/careerRoutes');
@@ -173,6 +179,7 @@ app.use('/api/documents', verifyToken, documentRoutes);
 app.use('/api/notifications', verifyToken, notificationRoutes);
 app.use('/api/assets', verifyToken, assetRoutes);
 app.use('/api/dashboard', verifyToken, dashboardRoutes);
+app.use('/api/digest', verifyToken, digestRoutes);
 app.use('/api/support/tickets', verifyToken, supportRoutes);
 app.use('/api/career', careerRoutes); // verifyToken appliqué route par route (/catalog est public)
 app.use('/api/webhooks', webhookRoutes);
