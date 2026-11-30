@@ -80,7 +80,7 @@ export function FeedbackWidget() {
                                             value={title}
                                             onChange={(e) => setTitle(e.target.value)}
                                             placeholder="Ex: Le bouton paie ne marche pas" 
-                                            className="w-full text-sm border-slate-200 rounded-lg p-2 focus:ring-indigo-500"
+                                            className="w-full text-sm border-slate-200 rounded-lg p-2 focus:ring-[#002B7F]"
                                         />
                                     </div>
                                     <div>
@@ -90,7 +90,7 @@ export function FeedbackWidget() {
                                             value={description}
                                             onChange={(e) => setDescription(e.target.value)}
                                             placeholder="Que faisiez-vous avant le bug ?" 
-                                            className="w-full text-sm border-slate-200 rounded-lg p-2 h-24 resize-none focus:ring-indigo-500"
+                                            className="w-full text-sm border-slate-200 rounded-lg p-2 h-24 resize-none focus:ring-[#002B7F]"
                                         />
                                     </div>
                                     <Button disabled={loading} type="submit" className="w-full bg-slate-900 text-white h-10 font-bold gap-2">

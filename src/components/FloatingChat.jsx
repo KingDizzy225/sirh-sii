@@ -139,7 +139,7 @@ export function FloatingChat() {
                         className="fixed bottom-44 md:bottom-24 right-6 z-[200] w-[calc(100vw-3rem)] max-w-sm md:w-96 h-[500px] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
                     >
                         {/* Header */}
-                        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 flex items-center gap-3">
+                        <div className="bg-gradient-to-r from-[#002B7F] to-[#001f5c] p-4 flex items-center gap-3">
                             <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
                                 <Bot size={20} className="text-white" />
                             </div>

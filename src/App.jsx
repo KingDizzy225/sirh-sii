@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useState, useEffect, useRef, useMemo } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PanelLeftClose, PanelLeftOpen, ChevronRight, Home } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, ChevronRight, Home, WifiOff, Wifi, ArrowUp } from 'lucide-react';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -298,7 +298,29 @@ const AppContent = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [currentDomain, setCurrentDomain] = useState('Accueil');
+  const [isOffline, setIsOffline] = useState(!navigator.onLine);
+  const [justReconnected, setJustReconnected] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const mainRef = useRef(null);
+
+  // Surveillance temps réel de la connexion réseau (agences 4G / terrain)
+  useEffect(() => {
+    const handleOffline = () => {
+      setIsOffline(true);
+      setJustReconnected(false);
+    };
+    const handleOnline = () => {
+      setIsOffline(false);
+      setJustReconnected(true);
+      setTimeout(() => setJustReconnected(false), 3500);
+    };
+    window.addEventListener('offline', handleOffline);
+    window.addEventListener('online', handleOnline);
+    return () => {
+      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('online', handleOnline);
+    };
+  }, []);
 
   const activeNavItem = useMemo(() => {
     const items = getAllNavItems(t);
@@ -468,7 +490,24 @@ const AppContent = () => {
           currentDomain={currentDomain}
         />
         
-        <main ref={mainRef} className="flex-1 overflow-y-auto bg-slate-50/50 pb-20 md:pb-6">
+        <main
+          ref={mainRef}
+          onScroll={(e) => setShowScrollTop(e.currentTarget.scrollTop > 400)}
+          className="flex-1 overflow-y-auto bg-slate-50/50 pb-20 md:pb-6"
+        >
+          {/* Alerte réseau hors-ligne / reconnexion */}
+          {isOffline && (
+            <div className="bg-amber-600 text-white px-4 py-2 text-xs font-bold flex items-center justify-center gap-2 no-print">
+              <WifiOff size={14} />
+              <span>Connexion réseau interrompue — Passage en mode hors-ligne. Vos écrans restent consultables.</span>
+            </div>
+          )}
+          {justReconnected && (
+            <div className="bg-[#008000] text-white px-4 py-2 text-xs font-bold flex items-center justify-center gap-2 no-print">
+              <Wifi size={14} />
+              <span>Connexion rétablie — Synchronisation temps réel active.</span>
+            </div>
+          )}
           {/* Barre contextuelle : Rétractation Sidebar (⌘B) + Fil d'Ariane */}
           <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 md:px-6 py-2 flex items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 min-w-0">
@@ -1839,6 +1878,18 @@ const AppContent = () => {
           </Suspense>
           </ErrorBoundary>
           </div>
+
+          {showScrollTop && (
+            <button
+              type="button"
+              onClick={() => mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+              title="Revenir en haut de la page"
+              className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-30 px-3 py-1.5 rounded-full bg-[#002B7F] hover:bg-blue-900 text-white text-xs font-bold shadow-lg flex items-center gap-1.5 transition-all no-print"
+            >
+              <ArrowUp size={13} />
+              <span>Haut de page</span>
+            </button>
+          )}
         </main>
       </div>
       
