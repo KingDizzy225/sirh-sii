@@ -28,23 +28,34 @@ export function Dashboard() {
     const openExecutiveDigest = async () => {
         setDigestOpen(true);
         setDigestLoading(true);
+        const fallbackDigest = {
+            generatedAt: new Date().toISOString(),
+            company: "SII Côte d'Ivoire",
+            headcount: {
+                total: stats.totalEmployees,
+                active: stats.presentsToday + stats.remoteWork,
+                onLeave: stats.onLeave,
+                presenceRate: stats.tauxPresence
+            },
+            departments: [],
+            approvals: { pendingLeaves: approvalItems.length },
+            payroll: {
+                latestPeriod: 'Mois en cours',
+                payslipsCount: stats.totalEmployees,
+                totalGross: stats.masseSalarialeMois,
+                totalNet: Math.round(stats.masseSalarialeMois * 0.78)
+            }
+        };
         try {
-            const { data } = await api.get('/digest/executive');
-            setDigestData(data);
+            const res = await api.get('/digest/executive');
+            const payload = res?.data;
+            if (payload && payload.headcount && typeof payload.headcount.total === 'number') {
+                setDigestData(payload);
+            } else {
+                setDigestData(fallbackDigest);
+            }
         } catch {
-            setDigestData({
-                generatedAt: new Date().toISOString(),
-                company: "SII Côte d'Ivoire",
-                headcount: {
-                    total: stats.totalEmployees,
-                    active: stats.presentsToday + stats.remoteWork,
-                    onLeave: stats.onLeave,
-                    presenceRate: stats.tauxPresence
-                },
-                departments: [],
-                approvals: { pendingLeaves: approvalItems.length },
-                payroll: { latestPeriod: 'Mois en cours', payslipsCount: stats.totalEmployees, totalGross: stats.masseSalarialeMois, totalNet: Math.round(stats.masseSalarialeMois * 0.78) }
-            });
+            setDigestData(fallbackDigest);
         } finally {
             setDigestLoading(false);
         }
@@ -313,20 +324,20 @@ export function Dashboard() {
                                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                         <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-100">
                                             <p className="text-[10px] font-bold uppercase text-slate-500">Effectif Total</p>
-                                            <p className="text-2xl font-black text-[#002B7F] mt-1 tabular-nums">{digestData.headcount.total}</p>
+                                            <p className="text-2xl font-black text-[#002B7F] mt-1 tabular-nums">{digestData.headcount?.total ?? stats.totalEmployees}</p>
                                         </div>
                                         <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100">
                                             <p className="text-[10px] font-bold uppercase text-slate-500">Taux Présence</p>
-                                            <p className="text-2xl font-black text-[#008000] mt-1 tabular-nums">{digestData.headcount.presenceRate}%</p>
+                                            <p className="text-2xl font-black text-[#008000] mt-1 tabular-nums">{digestData.headcount?.presenceRate ?? stats.tauxPresence}%</p>
                                         </div>
                                         <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-100">
                                             <p className="text-[10px] font-bold uppercase text-slate-500">Congés à valider</p>
-                                            <p className="text-2xl font-black text-amber-700 mt-1 tabular-nums">{digestData.approvals.pendingLeaves}</p>
+                                            <p className="text-2xl font-black text-amber-700 mt-1 tabular-nums">{digestData.approvals?.pendingLeaves ?? 0}</p>
                                         </div>
                                         <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                                            <p className="text-[10px] font-bold uppercase text-slate-500">Masse Nette ({digestData.payroll.latestPeriod || 'N/A'})</p>
+                                            <p className="text-[10px] font-bold uppercase text-slate-500">Masse Nette ({digestData.payroll?.latestPeriod || 'Mois en cours'})</p>
                                             <p className="text-base font-black text-slate-900 mt-1.5 tabular-nums sensitive-value">
-                                                {new Intl.NumberFormat('fr-FR').format(digestData.payroll.totalNet)} F
+                                                {new Intl.NumberFormat('fr-FR').format(digestData.payroll?.totalNet ?? 0)} F
                                             </p>
                                         </div>
                                     </div>
