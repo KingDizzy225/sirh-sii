@@ -700,11 +700,10 @@ const AppContent = () => {
                 <span>·</span>
                 <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">/</kbd>
                 <span>Filtrer</span>
+                <span>·</span>
+                <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">?</kbd>
               </button>
             </div>
-              <span>·</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">?</kbd>
-            </button>
           </div>
 
           <div className="p-4 md:p-6">
