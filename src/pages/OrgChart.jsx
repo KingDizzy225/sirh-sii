@@ -1,33 +1,31 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Badge } from '../components/ui/badge';
-import { 
-    ZoomIn, ZoomOut, Search, Building2, MapPin, Phone, Mail, 
-    UserCheck, Clock, Users, ArrowRight, Eye, ShieldCheck, 
-    Download, Printer, Filter, Network, LayoutGrid, CheckCircle2,
-    Briefcase, Calendar, ChevronRight, X, ExternalLink
+import {
+    ZoomIn, ZoomOut, Search, Building2, Phone, Mail,
+    Users, Printer, Network, LayoutGrid, ChevronRight,
+    ChevronDown, X, ExternalLink, Maximize2, Minimize2,
+    RotateCcw, Focus, ListTree, Layers, ChevronsDownUp,
+    ChevronsUpDown, MapPin, Briefcase
 } from 'lucide-react';
 import { Input } from '../components/ui/input';
 import { Button } from '../components/ui/button';
-import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { MOCK_190_EMPLOYEES } from '../constants/mockEmployees.js';
 
-// Liste des Agences officielles SII Côte d'Ivoire
 const AGENCES_SII = [
     { id: 'ALL', nom: 'Toutes les Agences', code: 'CI-GLOBAL' },
-    { id: 'Plateau', nom: 'Siège & Plateau Pyramide', code: 'AG-PLT', count: 52 },
-    { id: 'Cocody', nom: 'Cocody Riviera Palmeraie', code: 'AG-CDY', count: 44 },
-    { id: 'Yopougon', nom: 'Yopougon Bel Air Express', code: 'AG-YOP', count: 38 },
-    { id: 'San Pedro', nom: 'Délégation Régionale San Pedro', code: 'AG-SPD', count: 26 },
-    { id: 'Bassam', nom: 'Pôle Technique Grand-Bassam', code: 'AG-BSM', count: 34 }
+    { id: 'Plateau', nom: 'Siège & Plateau Pyramide', code: 'AG-PLT' },
+    { id: 'Cocody', nom: 'Cocody Riviera Palmeraie', code: 'AG-CDY' },
+    { id: 'Yopougon', nom: 'Yopougon Bel Air Express', code: 'AG-YOP' },
+    { id: 'San Pedro', nom: 'Délégation Régionale San Pedro', code: 'AG-SPD' },
+    { id: 'Bassam', nom: 'Pôle Technique Grand-Bassam', code: 'AG-BSM' }
 ];
 
-// Attribution déterministe d'agence selon l'ID ou l'adresse
 const assignAgency = (emp) => {
     if (!emp) return 'Siège & Plateau Pyramide';
-    const str = `${emp.address || ''} ${emp.department || ''} ${emp.id || ''}`.toLowerCase();
+    if (emp.agency) return emp.agency;
+    const str = `${emp.address || ''} ${emp.department || ''} ${emp.site || ''} ${emp.id || ''}`.toLowerCase();
     if (str.includes('cocody') || str.includes('riviera') || str.includes('palmeraie')) return 'Cocody Riviera Palmeraie';
     if (str.includes('yopougon') || str.includes('niangon') || str.includes('bel air')) return 'Yopougon Bel Air Express';
     if (str.includes('san pedro') || str.includes('port')) return 'Délégation Régionale San Pedro';
@@ -35,32 +33,28 @@ const assignAgency = (emp) => {
     return 'Siège & Plateau Pyramide';
 };
 
-// Attribution de statut de présence ce matin (réaliste)
 const getPresenceStatus = (emp) => {
-    const hash = (emp.id || emp.name || '').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
+    const hash = String(emp.id || emp.fullName || '').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
     const mod = hash % 20;
-    if (mod === 0) return { label: 'En congé', color: 'bg-amber-50 text-amber-700 border-amber-200', dot: 'bg-amber-400' };
-    if (mod === 1) return { label: 'Télétravail', color: 'bg-sky-50 text-sky-700 border-sky-200', dot: 'bg-sky-400' };
-    return { label: 'Présent en agence', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' };
+    if (mod === 0) return { label: 'En congé', color: 'bg-amber-50 text-amber-800 border-amber-200', dot: 'bg-amber-500' };
+    if (mod === 1) return { label: 'Télétravail', color: 'bg-sky-50 text-sky-800 border-sky-200', dot: 'bg-sky-500' };
+    return { label: 'Présent', color: 'bg-emerald-50 text-[#008000] border-emerald-200', dot: 'bg-[#008000]' };
 };
 
-// Construction de la hiérarchie pour l'arbre
-const buildExecutiveHierarchy = (rawEmployees) => {
-    if (!rawEmployees || rawEmployees.length === 0) return null;
+const getInitials = (name) => {
+    if (!name) return 'SI';
+    return name.split(' ').filter(Boolean).map(n => n[0]).join('').substring(0, 2).toUpperCase();
+};
 
-    // Normalisation des salariés
-    const normalized = rawEmployees.map(emp => ({
-        ...emp,
-        fullName: emp.name || `${emp.firstName || ''} ${emp.lastName || ''}`.trim() || 'Collaborateur SII',
-        agency: assignAgency(emp),
-        presence: getPresenceStatus(emp)
-    }));
+// Construit une hiérarchie COMPLÈTE (100% des collaborateurs, 0 troncature) :
+// N0: Direction Générale -> N1: 4 Directions de Pôle -> N2: Équipes / Agences -> N3: Tous les collaborateurs
+const buildCompleteHierarchy = (employees) => {
+    if (!employees || employees.length === 0) return null;
 
-    // Trouver ou créer le DG
-    let dg = normalized.find(e => 
-        (e.positionTitle || '').toLowerCase().includes('directeur général') || 
+    let dg = employees.find(e =>
+        (e.positionTitle || '').toLowerCase().includes('directeur général') ||
         (e.role || '').toLowerCase().includes('directeur général') ||
-        (e.name || '').toLowerCase().includes('marc koffi')
+        (e.fullName || '').toLowerCase().includes('marc koffi')
     );
 
     if (!dg) {
@@ -68,183 +62,449 @@ const buildExecutiveHierarchy = (rawEmployees) => {
             id: 'dir-gen-01',
             fullName: 'Marc Koffi',
             positionTitle: 'Directeur Général Télécom & Infrastructures',
-            department: 'Direction Générale & Stratégie',
-            role: 'DG',
+            department: 'Direction Générale',
             email: 'marc.koffi@sii-ci.com',
             phone: '+225 07 01 02 03 04',
             agency: 'Siège & Plateau Pyramide',
-            presence: { label: 'Présent au Siège', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' }
+            presence: { label: 'Présent', color: 'bg-emerald-50 text-[#008000] border-emerald-200', dot: 'bg-[#008000]' }
         };
     }
 
-    // Directeurs de pôle (N-1 du DG)
     const poles = [
         {
             id: 'dir-rh',
             fullName: 'Julie Konan',
             positionTitle: 'Directrice des Ressources Humaines & RSE',
-            department: 'Ressources Humaines',
+            department: 'Ressources Humaines & Juridique',
             email: 'julie.konan@sii-ci.com',
             phone: '+225 07 08 09 10 11',
             agency: 'Siège & Plateau Pyramide',
-            presence: { label: 'Présente au Siège', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' },
-            children: []
+            presence: { label: 'Présente', color: 'bg-emerald-50 text-[#008000] border-emerald-200', dot: 'bg-[#008000]' },
+            level: 1,
+            members: []
         },
         {
             id: 'dir-tech',
             fullName: 'Raïssa Fofana',
             positionTitle: 'Directrice des Systèmes & Réseaux Télécom',
-            department: 'Informatique & Systèmes d\'Information',
+            department: 'IT, Réseaux & Infrastructures',
             email: 'raissa.fofana@sii-ci.com',
             phone: '+225 07 45 41 38 27',
             agency: 'Pôle Technique Grand-Bassam',
-            presence: { label: 'Présente en Pôle Tech', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' },
-            children: []
+            presence: { label: 'Présente', color: 'bg-emerald-50 text-[#008000] border-emerald-200', dot: 'bg-[#008000]' },
+            level: 1,
+            members: []
         },
         {
             id: 'dir-com',
             fullName: 'Oumar Diallo',
             positionTitle: 'Directeur Commercial & Réseau Agences',
-            department: 'Commercial & Relation Client',
+            department: 'Commercial & Réseau Agences',
             email: 'oumar.diallo@sii-ci.com',
             phone: '+225 07 12 34 56 78',
             agency: 'Cocody Riviera Palmeraie',
-            presence: { label: 'En tournée Agences', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' },
-            children: []
+            presence: { label: 'Présent', color: 'bg-emerald-50 text-[#008000] border-emerald-200', dot: 'bg-[#008000]' },
+            level: 1,
+            members: []
         },
         {
             id: 'dir-fin',
             fullName: 'Blaise Koffi',
-            positionTitle: 'Directeur Financier & Contrôle de Gestion',
-            department: 'Finance & Comptabilité',
+            positionTitle: 'Directeur Financier & Opérations',
+            department: 'Finance, Risques & Support',
             email: 'blaise.koffi@sii-ci.com',
             phone: '+225 07 88 99 00 11',
             agency: 'Siège & Plateau Pyramide',
-            presence: { label: 'Présent au Siège', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' },
-            children: []
+            presence: { label: 'Présent', color: 'bg-emerald-50 text-[#008000] border-emerald-200', dot: 'bg-[#008000]' },
+            level: 1,
+            members: []
         }
     ];
 
-    // Répartir un échantillon représentatif de collaborateurs sous chaque directeur
-    normalized.forEach(emp => {
+    // Affecter 100% des collaborateurs (sans aucune limite) à leur pôle
+    employees.forEach(emp => {
         if (emp.id === dg.id) return;
         const dep = (emp.department || '').toLowerCase();
-        
-        if (dep.includes('ressources') || dep.includes('rh') || dep.includes('juridique')) {
-            if (poles[0].children.length < 5) poles[0].children.push(emp);
-        } else if (dep.includes('informatique') || dep.includes('technique') || dep.includes('cyber') || dep.includes('data')) {
-            if (poles[1].children.length < 5) poles[1].children.push(emp);
-        } else if (dep.includes('commercial') || dep.includes('marketing') || dep.includes('client')) {
-            if (poles[2].children.length < 5) poles[2].children.push(emp);
+        if (dep.includes('ressources') || dep.includes('rh') || dep.includes('juridique') || dep.includes('formation')) {
+            poles[0].members.push(emp);
+        } else if (dep.includes('informatique') || dep.includes('technique') || dep.includes('cyber') || dep.includes('data') || dep.includes('it') || dep.includes('réseau')) {
+            poles[1].members.push(emp);
+        } else if (dep.includes('commercial') || dep.includes('marketing') || dep.includes('client') || dep.includes('vente') || dep.includes('boutique') || dep.includes('agence')) {
+            poles[2].members.push(emp);
         } else {
-            if (poles[3].children.length < 5) poles[3].children.push(emp);
+            poles[3].members.push(emp);
         }
     });
 
-    return {
-        ...dg,
-        children: poles
+    // Sous chaque pôle, regrouper les membres par Agence / Unité (N2) avec un responsable d'équipe en tête
+    const poleNodes = poles.map(pole => {
+        const byAgency = new Map();
+        pole.members.forEach(emp => {
+            const key = emp.agency || 'Siège & Plateau Pyramide';
+            if (!byAgency.has(key)) byAgency.set(key, []);
+            byAgency.get(key).push(emp);
+        });
+
+        const teamNodes = Array.from(byAgency.entries()).map(([agencyName, teamMembers], idx) => {
+            // Identifier un responsable / senior comme chef d'équipe N2
+            const leadIndex = teamMembers.findIndex(m =>
+                /(chef|responsable|manager|lead|superviseur|directeur|principal|senior)/i.test(m.positionTitle || m.role || '')
+            );
+            const lead = leadIndex >= 0 ? teamMembers[leadIndex] : teamMembers[0];
+            const reports = teamMembers
+                .filter(m => m.id !== lead.id)
+                .map(m => ({ ...m, level: 3, children: [] }));
+
+            return {
+                ...lead,
+                id: lead.id || `${pole.id}-team-${idx}`,
+                teamLabel: agencyName,
+                level: 2,
+                children: reports
+            };
+        });
+
+        return {
+            ...pole,
+            children: teamNodes
+        };
+    }).filter(p => p.children.length > 0 || employees.length > 0);
+
+    // Calcul récursif du total d'effectif sous chaque nœud
+    const countSubtree = (node) => {
+        if (!node.children || node.children.length === 0) {
+            node.totalReports = 0;
+            return 1;
+        }
+        let sum = 0;
+        node.children.forEach(c => {
+            sum += countSubtree(c);
+        });
+        node.totalReports = sum;
+        return sum + 1;
     };
+
+    const root = {
+        ...dg,
+        level: 0,
+        children: poleNodes
+    };
+    countSubtree(root);
+    return root;
 };
 
-// Composant Nœud d'arbre avec palette Bleu Marine & Vert Émeraude (0 violet)
-const OrgTreeNode = ({ node, searchQuery, onSelectEmployee }) => {
+// Collecte tous les IDs de nœuds ayant des enfants
+const collectExpandableIds = (node, maxLevel = 99, acc = {}) => {
+    if (!node) return acc;
+    if (node.children && node.children.length > 0 && node.level <= maxLevel) {
+        acc[node.id] = true;
+        node.children.forEach(c => collectExpandableIds(c, maxLevel, acc));
+    }
+    return acc;
+};
+
+// Trouve les IDs ancêtres des nœuds correspondant à une recherche
+const findMatchedAncestors = (node, query, acc = {}) => {
+    if (!node || !query) return false;
+    const q = query.toLowerCase();
+    const selfMatch =
+        (node.fullName || '').toLowerCase().includes(q) ||
+        (node.positionTitle || '').toLowerCase().includes(q) ||
+        (node.department || '').toLowerCase().includes(q) ||
+        (node.agency || '').toLowerCase().includes(q);
+
+    let childMatched = false;
+    if (node.children && node.children.length > 0) {
+        node.children.forEach(c => {
+            if (findMatchedAncestors(c, query, acc)) {
+                childMatched = true;
+            }
+        });
+    }
+    if (childMatched) {
+        acc[node.id] = true;
+    }
+    return selfMatch || childMatched;
+};
+
+// Nœud de la Vue Arbre Hybride (N0/N1/N2 en arbre horizontal, N3 empilés verticalement pour rester compact et lisible !)
+const HybridTreeNode = ({
+    node,
+    expandedMap,
+    onToggleExpand,
+    searchQuery,
+    onSelectEmployee,
+    onFocusNode,
+    isRoot = false
+}) => {
     if (!node) return null;
 
-    const isMatched = searchQuery && (
-        (node.fullName && node.fullName.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (node.positionTitle && node.positionTitle.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (node.department && node.department.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (node.agency && node.agency.toLowerCase().includes(searchQuery.toLowerCase()))
+    const hasChildren = node.children && node.children.length > 0;
+    const isExpanded = !!expandedMap[node.id];
+    const q = searchQuery.trim().toLowerCase();
+    const isMatched = q && (
+        (node.fullName || '').toLowerCase().includes(q) ||
+        (node.positionTitle || '').toLowerCase().includes(q) ||
+        (node.department || '').toLowerCase().includes(q) ||
+        (node.agency || '').toLowerCase().includes(q)
     );
 
-    const initials = node.fullName
-        ? node.fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()
-        : 'SI';
+    // Si les enfants sont tous des feuilles (niveau 3), on les empile en liste verticale compacte sous le manager N2 !
+    const childrenAreLeaves = hasChildren && node.children.every(c => !c.children || c.children.length === 0);
+
+    const isExec = node.level === 0;
+    const isDirector = node.level === 1;
 
     return (
         <div className="flex flex-col items-center">
-            {/* Carte du Collaborateur */}
-            <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                onClick={() => onSelectEmployee(node)}
-                className={`relative w-72 rounded-2xl border p-4 shadow-xs transition-all cursor-pointer bg-white text-left group hover:shadow-lg ${
-                    isMatched 
-                        ? 'ring-4 ring-emerald-500/40 border-emerald-500 bg-emerald-50/20' 
-                        : 'border-slate-200 hover:border-[#002B7F]'
-                }`}
+            {/* Carte du nœud */}
+            <div
+                onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectEmployee(node);
+                }}
+                className={`relative rounded-xl border p-3 shadow-xs transition-all cursor-pointer bg-white text-left group hover:shadow-md ${
+                    isExec ? 'w-72 border-[#002B7F] ring-2 ring-[#002B7F]/15' : isDirector ? 'w-64 border-slate-300' : 'w-60 border-slate-200'
+                } ${isMatched ? 'ring-4 ring-[#008000]/40 border-[#008000] bg-emerald-50/30' : 'hover:border-[#002B7F]'}`}
             >
-                {/* Ligne de connexion supérieure */}
-                <div className="absolute -top-6 left-1/2 w-px h-6 bg-slate-300 -translate-x-1/2" />
+                {/* Bandeau supérieur coloré pour DG / Directeurs */}
+                {(isExec || isDirector) && (
+                    <div className={`absolute top-0 left-0 right-0 h-1 rounded-t-xl ${isExec ? 'bg-[#002B7F]' : 'bg-[#008000]'}`} />
+                )}
 
-                <div className="flex items-start gap-3">
-                    {/* Avatar aux couleurs officielles SII (Bleu Marine #002B7F) */}
-                    <div className="w-12 h-12 rounded-xl bg-[#002B7F] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-md shadow-blue-900/15 group-hover:scale-105 transition-transform">
-                        {initials}
+                <div className="flex items-start gap-2.5 pt-0.5">
+                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 text-white shadow-xs ${
+                        isExec ? 'bg-[#002B7F]' : isDirector ? 'bg-[#008000]' : 'bg-slate-700'
+                    }`}>
+                        {getInitials(node.fullName)}
                     </div>
-
                     <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-1">
-                            <h4 className="font-bold text-sm text-slate-900 truncate group-hover:text-[#002B7F] transition-colors">
-                                {node.fullName}
-                            </h4>
-                        </div>
-                        <p className="text-xs text-slate-500 font-medium truncate mt-0.5">
-                            {node.positionTitle || node.role || 'Collaborateur Télécom'}
+                        <h4 className="font-bold text-xs text-slate-900 truncate group-hover:text-[#002B7F]">
+                            {node.fullName}
+                        </h4>
+                        <p className="text-[11px] text-slate-500 font-medium truncate">
+                            {node.positionTitle || node.role || 'Collaborateur SII'}
                         </p>
-                        
-                        <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-[#002B7F] border border-blue-200/60 truncate max-w-[130px]">
-                                <Building2 size={10} className="shrink-0 text-blue-600" />
-                                <span className="truncate">{node.agency || 'Plateau'}</span>
+                        <div className="flex items-center gap-1 mt-1.5 flex-wrap">
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-[#002B7F] border border-blue-200/70 truncate max-w-[140px]">
+                                <Building2 size={9} className="shrink-0" />
+                                <span className="truncate">{node.teamLabel || node.agency}</span>
                             </span>
-
                             {node.presence && (
-                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${node.presence.color}`}>
-                                    <span className={`w-1.5 h-1.5 rounded-full ${node.presence.dot}`}></span>
-                                    <span className="truncate">{node.presence.label}</span>
-                                </span>
+                                <span className={`w-2 h-2 rounded-full ${node.presence.dot}`} title={node.presence.label} />
                             )}
                         </div>
                     </div>
                 </div>
 
-                {/* Micro indicateur d'équipe */}
-                {node.children && node.children.length > 0 && (
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                        <span className="font-semibold text-slate-600 flex items-center gap-1">
-                            <Users size={12} className="text-[#002B7F]" /> {node.children.length} rattachés directs
+                {/* Pied de carte : compteur effectif + boutons Plier/Déplier & Focus */}
+                {hasChildren && (
+                    <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px]">
+                        <span className="font-bold text-slate-600 flex items-center gap-1">
+                            <Users size={11} className="text-[#002B7F]" />
+                            {node.totalReports} pers. ({node.children.length} {childrenAreLeaves ? 'membres' : 'unités'})
                         </span>
-                        <ChevronRight size={14} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                        <div className="flex items-center gap-1">
+                            {!isRoot && (
+                                <button
+                                    type="button"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onFocusNode(node);
+                                    }}
+                                    title="Centrer l'organigramme sur cette branche"
+                                    className="p-1 rounded hover:bg-blue-50 text-slate-400 hover:text-[#002B7F] transition-colors"
+                                >
+                                    <Focus size={12} />
+                                </button>
+                            )}
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    onToggleExpand(node.id);
+                                }}
+                                className={`px-2 py-0.5 rounded font-bold border transition-colors flex items-center gap-0.5 ${
+                                    isExpanded
+                                        ? 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                                        : 'bg-[#002B7F] text-white border-[#002B7F] hover:bg-blue-900'
+                                }`}
+                            >
+                                {isExpanded ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
+                                <span>{isExpanded ? 'Replier' : 'Déplier'}</span>
+                            </button>
+                        </div>
                     </div>
                 )}
+            </div>
 
-                {/* Ligne de connexion inférieure */}
-                {node.children && node.children.length > 0 && (
-                    <div className="absolute -bottom-6 left-1/2 w-px h-6 bg-slate-300 -translate-x-1/2" />
-                )}
-            </motion.div>
+            {/* Enfants si déplié */}
+            {hasChildren && isExpanded && (
+                childrenAreLeaves ? (
+                    /* Empilement VERTICAL compact des membres d'équipe (évite les arbres de 10 000px de large !) */
+                    <div className="relative flex flex-col items-stretch mt-2 pt-2 pl-4 border-l-2 border-slate-300 w-60 space-y-1.5">
+                        {node.children.map((leaf, idx) => {
+                            const leafMatch = q && (
+                                (leaf.fullName || '').toLowerCase().includes(q) ||
+                                (leaf.positionTitle || '').toLowerCase().includes(q) ||
+                                (leaf.agency || '').toLowerCase().includes(q)
+                            );
+                            return (
+                                <div
+                                    key={leaf.id || idx}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onSelectEmployee(leaf);
+                                    }}
+                                    className={`relative flex items-center gap-2 p-2 rounded-lg border bg-white cursor-pointer transition-all hover:border-[#002B7F] hover:shadow-xs ${
+                                        leafMatch ? 'ring-2 ring-[#008000] border-[#008000] bg-emerald-50/40' : 'border-slate-200'
+                                    }`}
+                                >
+                                    {/* Trait horizontal de liaison */}
+                                    <div className="absolute -left-4 top-1/2 w-4 h-px bg-slate-300" />
+                                    <div className="w-7 h-7 rounded-md bg-slate-100 text-[#002B7F] font-bold text-[10px] flex items-center justify-center shrink-0 border border-slate-200">
+                                        {getInitials(leaf.fullName)}
+                                    </div>
+                                    <div className="flex-1 min-w-0 text-left">
+                                        <div className="text-[11px] font-bold text-slate-900 truncate">{leaf.fullName}</div>
+                                        <div className="text-[10px] text-slate-500 truncate">{leaf.positionTitle || leaf.role}</div>
+                                    </div>
+                                    {leaf.presence && (
+                                        <span className={`w-2 h-2 rounded-full shrink-0 ${leaf.presence.dot}`} title={leaf.presence.label} />
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                ) : (
+                    /* Branchement HORIZONTAL propre pour les niveaux de management (N0 -> N1 -> N2) */
+                    <div className="relative flex flex-col items-center pt-5">
+                        <div className="absolute top-0 left-1/2 w-px h-5 bg-slate-300 -translate-x-1/2" />
+                        <div className="relative flex gap-6 pt-5">
+                            {node.children.length > 1 && (
+                                <div className="absolute top-0 left-[120px] right-[120px] h-px bg-slate-300" />
+                            )}
+                            {node.children.map((child, idx) => (
+                                <div key={child.id || idx} className="relative flex flex-col items-center">
+                                    <div className="absolute -top-5 left-1/2 w-px h-5 bg-slate-300 -translate-x-1/2" />
+                                    <HybridTreeNode
+                                        node={child}
+                                        expandedMap={expandedMap}
+                                        onToggleExpand={onToggleExpand}
+                                        searchQuery={searchQuery}
+                                        onSelectEmployee={onSelectEmployee}
+                                        onFocusNode={onFocusNode}
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )
+            )}
+        </div>
+    );
+};
 
-            {/* Enfants récursifs */}
-            {node.children && node.children.length > 0 && (
-                <div className="relative flex justify-center pt-6 mt-6">
-                    {node.children.length > 1 && (
-                        <div className="absolute top-0 left-1/2 w-[calc(100%-18rem)] h-px bg-slate-300 -translate-x-1/2" />
+// Nœud de la Vue Explorateur Hiérarchique Complet (Arborescence Verticale 100% lisible sur tout écran)
+const ExplorerNode = ({ node, depth = 0, expandedMap, onToggleExpand, searchQuery, onSelectEmployee, selectedId }) => {
+    if (!node) return null;
+    const hasChildren = node.children && node.children.length > 0;
+    const isExpanded = !!expandedMap[node.id];
+    const q = searchQuery.trim().toLowerCase();
+    const isMatched = q && (
+        (node.fullName || '').toLowerCase().includes(q) ||
+        (node.positionTitle || '').toLowerCase().includes(q) ||
+        (node.department || '').toLowerCase().includes(q) ||
+        (node.agency || '').toLowerCase().includes(q)
+    );
+
+    return (
+        <div>
+            <div
+                style={{ paddingLeft: `${depth * 24 + 12}px` }}
+                onClick={() => onSelectEmployee(node)}
+                className={`flex items-center justify-between gap-3 py-2.5 pr-4 border-b border-slate-100 cursor-pointer transition-colors ${
+                    selectedId === node.id
+                        ? 'bg-blue-50/80 border-l-4 border-l-[#002B7F]'
+                        : isMatched
+                        ? 'bg-emerald-50/50 border-l-4 border-l-[#008000]'
+                        : 'hover:bg-slate-50'
+                }`}
+            >
+                <div className="flex items-center gap-2.5 min-w-0">
+                    {hasChildren ? (
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onToggleExpand(node.id);
+                            }}
+                            className="w-6 h-6 rounded-md flex items-center justify-center bg-slate-100 hover:bg-[#002B7F] hover:text-white text-slate-600 transition-colors shrink-0"
+                        >
+                            {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                        </button>
+                    ) : (
+                        <span className="w-6 h-6 flex items-center justify-center shrink-0">
+                            <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
+                        </span>
                     )}
 
-                    <div className="flex gap-8">
-                        {node.children.map((child, idx) => (
-                            <div key={child.id || idx} className="relative">
-                                <div className="absolute top-0 left-1/2 w-px h-6 -translate-y-full bg-slate-300 -translate-x-1/2" />
-                                <OrgTreeNode 
-                                    node={child} 
-                                    searchQuery={searchQuery} 
-                                    onSelectEmployee={onSelectEmployee} 
-                                />
-                            </div>
-                        ))}
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs text-white shrink-0 ${
+                        node.level === 0 ? 'bg-[#002B7F]' : node.level === 1 ? 'bg-[#008000]' : node.level === 2 ? 'bg-slate-700' : 'bg-slate-200 !text-[#002B7F]'
+                    }`}>
+                        {getInitials(node.fullName)}
                     </div>
+
+                    <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-bold text-xs sm:text-sm text-slate-900 truncate">{node.fullName}</span>
+                            {node.level === 0 && (
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#002B7F] text-white">Direction Générale</span>
+                            )}
+                            {node.level === 1 && (
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#008000] text-white">{node.department}</span>
+                            )}
+                            {node.level === 2 && node.teamLabel && (
+                                <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#002B7F] border border-blue-200">{node.teamLabel}</span>
+                            )}
+                        </div>
+                        <p className="text-xs text-slate-500 truncate">{node.positionTitle || node.role || 'Collaborateur SII'}</p>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-3 shrink-0">
+                    {hasChildren && (
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                            {node.totalReports} pers.
+                        </span>
+                    )}
+                    <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-500">
+                        <MapPin size={11} className="text-slate-400" />
+                        {node.agency}
+                    </span>
+                    {node.presence && (
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${node.presence.color}`}>
+                            <span className={`w-1.5 h-1.5 rounded-full ${node.presence.dot}`} />
+                            <span className="hidden sm:inline">{node.presence.label}</span>
+                        </span>
+                    )}
+                </div>
+            </div>
+
+            {hasChildren && isExpanded && (
+                <div>
+                    {node.children.map((child, idx) => (
+                        <ExplorerNode
+                            key={child.id || idx}
+                            node={child}
+                            depth={depth + 1}
+                            expandedMap={expandedMap}
+                            onToggleExpand={onToggleExpand}
+                            searchQuery={searchQuery}
+                            onSelectEmployee={onSelectEmployee}
+                            selectedId={selectedId}
+                        />
+                    ))}
                 </div>
             )}
         </div>
@@ -253,40 +513,37 @@ const OrgTreeNode = ({ node, searchQuery, onSelectEmployee }) => {
 
 export function OrgChart() {
     const navigate = useNavigate();
-    const [viewMode, setViewMode] = useState('tree'); // 'tree' ou 'directory'
+    const [viewMode, setViewMode] = useState('tree'); // 'tree' | 'explorer' | 'directory'
     const [selectedAgency, setSelectedAgency] = useState('ALL');
     const [selectedDepartment, setSelectedDepartment] = useState('ALL');
     const [searchQuery, setSearchQuery] = useState('');
     const [employeesList, setEmployeesList] = useState([]);
-    const [treeData, setTreeData] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [selectedEmployee, setSelectedEmployee] = useState(null);
+    const [focusedRoot, setFocusedRoot] = useState(null);
+    const [expandedMap, setExpandedMap] = useState({});
+    const [isFullscreen, setIsFullscreen] = useState(false);
 
-    // Zoom & Pan pour l'arbre
-    const [zoom, setZoom] = useState(1);
-    const [pan, setPan] = useState({ x: 0, y: 0 });
+    // Zoom & Pan pour le canvas graphique
+    const [zoom, setZoom] = useState(0.75);
+    const [pan, setPan] = useState({ x: 0, y: 20 });
     const [isDragging, setIsDragging] = useState(false);
     const [panStart, setPanStart] = useState({ x: 0, y: 0 });
-    const canvasContainerRef = useRef(null);
+    const canvasRef = useRef(null);
+    const treeContentRef = useRef(null);
 
-    // Chargement des données collaborateurs
     useEffect(() => {
         setIsLoading(true);
         api.get('/employees')
             .then(res => {
-                const apiEmployees = Array.isArray(res.data) && res.data.length > 0
-                    ? res.data
-                    : MOCK_190_EMPLOYEES;
-
-                const enriched = apiEmployees.map(emp => ({
+                const raw = Array.isArray(res.data) && res.data.length > 0 ? res.data : MOCK_190_EMPLOYEES;
+                const enriched = raw.map(emp => ({
                     ...emp,
                     fullName: emp.name || `${emp.firstName || ''} ${emp.lastName || ''}`.trim() || 'Collaborateur SII',
                     agency: assignAgency(emp),
                     presence: getPresenceStatus(emp)
                 }));
-
                 setEmployeesList(enriched);
-                setTreeData(buildExecutiveHierarchy(enriched));
             })
             .catch(() => {
                 const enriched = MOCK_190_EMPLOYEES.map(emp => ({
@@ -296,428 +553,494 @@ export function OrgChart() {
                     presence: getPresenceStatus(emp)
                 }));
                 setEmployeesList(enriched);
-                setTreeData(buildExecutiveHierarchy(enriched));
             })
             .finally(() => setIsLoading(false));
     }, []);
 
-    // Filtrage pour la vue Annuaire
+    // Filtrage unifié qui s'applique aux 3 vues (Arbre + Explorateur + Annuaire) !
     const filteredEmployees = useMemo(() => {
         return employeesList.filter(emp => {
-            const matchAgency = selectedAgency === 'ALL' || emp.agency.includes(selectedAgency);
+            const matchAgency = selectedAgency === 'ALL' || (emp.agency || '').includes(selectedAgency);
             const matchDept = selectedDepartment === 'ALL' || (emp.department || '').toLowerCase().includes(selectedDepartment.toLowerCase());
-            const matchSearch = !searchQuery.trim() || (
-                emp.fullName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                (emp.positionTitle || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-                (emp.email || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-                (emp.agency || '').toLowerCase().includes(searchQuery.toLowerCase())
-            );
-            return matchAgency && matchDept && matchSearch;
+            return matchAgency && matchDept;
         });
-    }, [employeesList, selectedAgency, selectedDepartment, searchQuery]);
+    }, [employeesList, selectedAgency, selectedDepartment]);
 
-    // Liste unique des départements
+    const directoryEmployees = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return filteredEmployees;
+        return filteredEmployees.filter(emp =>
+            emp.fullName.toLowerCase().includes(q) ||
+            (emp.positionTitle || '').toLowerCase().includes(q) ||
+            (emp.email || '').toLowerCase().includes(q) ||
+            (emp.agency || '').toLowerCase().includes(q) ||
+            (emp.department || '').toLowerCase().includes(q)
+        );
+    }, [filteredEmployees, searchQuery]);
+
+    // Arbre complet construit à partir des collaborateurs filtrés
+    const fullTree = useMemo(() => buildCompleteHierarchy(filteredEmployees), [filteredEmployees]);
+    const activeTree = focusedRoot || fullTree;
+
+    // Initialiser l'ouverture par défaut aux niveaux Directions + Chefs d'Agence (N0 et N1 ouverts)
+    useEffect(() => {
+        if (fullTree) {
+            setExpandedMap(collectExpandableIds(fullTree, 1));
+            setFocusedRoot(null);
+        }
+    }, [fullTree]);
+
+    // Auto-déplier les branches correspondant à une recherche
+    useEffect(() => {
+        if (searchQuery.trim() && activeTree) {
+            const matched = {};
+            findMatchedAncestors(activeTree, searchQuery.trim(), matched);
+            if (Object.keys(matched).length > 0) {
+                setExpandedMap(prev => ({ ...prev, ...matched }));
+            }
+        }
+    }, [searchQuery, activeTree]);
+
     const departments = useMemo(() => {
         const set = new Set();
-        employeesList.forEach(e => {
-            if (e.department) set.add(e.department);
-        });
-        return Array.from(set);
+        employeesList.forEach(e => { if (e.department) set.add(e.department); });
+        return Array.from(set).sort();
     }, [employeesList]);
 
-    // Zoom handlers
-    const handleZoomIn = () => setZoom(prev => Math.min(prev + 0.1, 1.8));
-    const handleZoomOut = () => setZoom(prev => Math.max(prev - 0.1, 0.4));
-    const handleZoomReset = () => { setZoom(1); setPan({ x: 0, y: 0 }); };
-    const handleFitScreen = () => { setZoom(0.7); setPan({ x: 0, y: 15 }); };
+    const toggleExpand = useCallback((id) => {
+        setExpandedMap(prev => ({ ...prev, [id]: !prev[id] }));
+    }, []);
 
-    // Pan handlers
+    const expandAll = () => {
+        if (activeTree) setExpandedMap(collectExpandableIds(activeTree, 99));
+    };
+
+    const collapseToDirections = () => {
+        if (activeTree) setExpandedMap(collectExpandableIds(activeTree, 0));
+    };
+
+    const expandToManagers = () => {
+        if (activeTree) setExpandedMap(collectExpandableIds(activeTree, 1));
+    };
+
+    // Vrai Auto-Fit calculé dynamiquement d'après la taille réelle du DOM
+    const handleFitToScreen = useCallback(() => {
+        if (!canvasRef.current || !treeContentRef.current) return;
+        const containerW = canvasRef.current.clientWidth - 48;
+        const containerH = canvasRef.current.clientHeight - 48;
+        const contentW = treeContentRef.current.scrollWidth;
+        const contentH = treeContentRef.current.scrollHeight;
+        if (contentW === 0 || contentH === 0) return;
+        const scale = Math.max(0.25, Math.min(1.05, Math.min(containerW / contentW, containerH / contentH)));
+        setZoom(Number(scale.toFixed(2)));
+        setPan({ x: 0, y: 16 });
+    }, []);
+
+    const handleWheel = (e) => {
+        if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? -0.08 : 0.08;
+            setZoom(prev => Math.max(0.25, Math.min(1.6, Number((prev + delta).toFixed(2)))));
+        }
+    };
+
     const handleMouseDown = (e) => {
+        if (e.button !== 0) return;
         setIsDragging(true);
         setPanStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
     };
 
     const handleMouseMove = (e) => {
         if (!isDragging) return;
-        e.preventDefault();
         setPan({ x: e.clientX - panStart.x, y: e.clientY - panStart.y });
     };
 
     const handleMouseUp = () => setIsDragging(false);
 
     return (
-        <div className="flex-1 flex flex-col bg-slate-50 min-h-screen text-slate-800 font-sans selection:bg-[#002B7F] selection:text-white">
-            
-            {/* ══════════════════════════════════════════════════════════════ */}
-            {/* EN-TÊTE PRINCIPAL : STYLE CLAIR & COULEURS LOGO SII           */}
-            {/* ══════════════════════════════════════════════════════════════ */}
-            <div className="p-5 sm:p-6 pb-4 bg-white border-b border-slate-200 shadow-xs z-20 shrink-0">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    
-                    {/* Titre & Identité */}
-                    <div className="flex items-center gap-3.5">
-                        <div className="p-2.5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center">
-                            <img src="/logo.png" alt="Logo SII" className="h-8 w-auto object-contain" />
+        <div className={`flex-1 flex flex-col bg-slate-50 text-slate-800 font-sans ${isFullscreen ? 'fixed inset-0 z-50 h-screen' : 'min-h-[calc(100vh-4rem)]'}`}>
+            {/* En-tête */}
+            <div className="p-4 sm:p-5 bg-white border-b border-slate-200 shadow-xs z-20 shrink-0 space-y-3">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center">
+                            <img src="/logo.png" alt="Logo SII" className="h-7 w-auto object-contain" />
                         </div>
                         <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                                    Organigramme & Annuaire National
+                            <div className="flex items-center gap-2 flex-wrap">
+                                <h1 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
+                                    Organigramme Complet & Hiérarchie SII
                                 </h1>
-                                <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">
-                                    194 Collaborateurs
+                                <span className="text-[11px] font-bold bg-emerald-50 text-[#008000] border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                                    {filteredEmployees.length} collaborateurs affichés (100%)
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-500 font-medium mt-0.5">
-                                Gouvernance hiérarchique, répartition des agences et présence terrain en temps réel
+                            <p className="text-xs text-slate-500">
+                                Arbre hybride pliable, explorateur hiérarchique complet et annuaire synchronisés
                             </p>
                         </div>
                     </div>
 
-                    {/* Contrôles du Haut : Sélecteur de Vue + Recherche + Actions */}
-                    <div className="flex flex-wrap items-center gap-2.5">
-                        
-                        {/* Sélecteur de mode : Arborescence vs Annuaire */}
+                    {/* Sélecteur des 3 vues */}
+                    <div className="flex flex-wrap items-center gap-2">
                         <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
                             <button
                                 onClick={() => setViewMode('tree')}
                                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                                    viewMode === 'tree'
-                                        ? 'bg-[#002B7F] text-white shadow-xs'
-                                        : 'text-slate-600 hover:text-slate-900'
+                                    viewMode === 'tree' ? 'bg-[#002B7F] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
                                 }`}
                             >
                                 <Network size={14} />
-                                <span>Arborescence</span>
+                                <span>Arbre Graphique</span>
+                            </button>
+                            <button
+                                onClick={() => setViewMode('explorer')}
+                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                                    viewMode === 'explorer' ? 'bg-[#002B7F] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                                }`}
+                            >
+                                <ListTree size={14} />
+                                <span>Explorateur Complet</span>
                             </button>
                             <button
                                 onClick={() => setViewMode('directory')}
                                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                                    viewMode === 'directory'
-                                        ? 'bg-[#002B7F] text-white shadow-xs'
-                                        : 'text-slate-600 hover:text-slate-900'
+                                    viewMode === 'directory' ? 'bg-[#002B7F] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
                                 }`}
                             >
                                 <LayoutGrid size={14} />
-                                <span>Annuaire Agences</span>
+                                <span>Annuaire</span>
                             </button>
                         </div>
 
-                        {/* Barre de recherche dynamique */}
-                        <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
-                            <Input
-                                placeholder="Nom, poste, agence..."
-                                value={searchQuery}
-                                onChange={e => setSearchQuery(e.target.value)}
-                                className="pl-9 pr-3 h-9 w-44 sm:w-56 bg-slate-50 border-slate-200 rounded-xl text-xs focus:bg-white focus:border-[#002B7F]"
-                            />
-                        </div>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setIsFullscreen(f => !f)}
+                            className="h-9 text-xs font-bold border-slate-200"
+                            title="Basculer Plein Écran"
+                        >
+                            {isFullscreen ? <Minimize2 size={14} className="mr-1.5" /> : <Maximize2 size={14} className="mr-1.5" />}
+                            {isFullscreen ? 'Quitter' : 'Plein Écran'}
+                        </Button>
 
-                        {/* Bouton Impression / Export */}
                         <Button
                             variant="outline"
                             size="sm"
                             onClick={() => window.print()}
-                            className="h-9 gap-1.5 text-xs font-bold border-slate-200 text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer"
+                            className="h-9 text-xs font-bold border-slate-200 hidden sm:inline-flex"
                         >
-                            <Printer size={14} className="text-[#002B7F]" />
-                            <span className="hidden sm:inline">Imprimer</span>
+                            <Printer size={14} className="mr-1.5" />
+                            Imprimer
                         </Button>
                     </div>
                 </div>
 
-                {/* Barre de filtres par Agence (Pilules Interactives) */}
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-3 overflow-x-auto pb-1 scrollbar-none">
-                    <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mr-1">
-                            <MapPin size={12} className="text-emerald-600" /> Agences :
-                        </span>
-                        {AGENCES_SII.map(ag => {
-                            const isSelected = selectedAgency === ag.id;
-                            return (
+                {/* Barre de filtres + Contrôles d'ouverture */}
+                <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+                    <div className="flex flex-wrap items-center gap-2 flex-1">
+                        <div className="relative w-full sm:w-64">
+                            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Input
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Rechercher nom, poste, agence..."
+                                className="pl-8 h-8 text-xs border-slate-200"
+                            />
+                            {searchQuery && (
                                 <button
-                                    key={ag.id}
-                                    onClick={() => setSelectedAgency(ag.id)}
-                                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
-                                        isSelected
-                                            ? 'bg-[#002B7F] text-white shadow-xs'
-                                            : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
-                                    }`}
+                                    onClick={() => setSearchQuery('')}
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
                                 >
-                                    <span>{ag.nom}</span>
-                                    {ag.count && (
-                                        <span className={`ml-1.5 text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                                            isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
-                                        }`}>
-                                            {ag.count}
-                                        </span>
-                                    )}
+                                    <X size={13} />
                                 </button>
-                            );
-                        })}
+                            )}
+                        </div>
+
+                        <select
+                            value={selectedAgency}
+                            onChange={(e) => setSelectedAgency(e.target.value)}
+                            className="h-8 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 focus:outline-none focus:ring-2 focus:ring-[#002B7F]"
+                        >
+                            {AGENCES_SII.map(ag => (
+                                <option key={ag.id} value={ag.id}>{ag.nom}</option>
+                            ))}
+                        </select>
+
+                        <select
+                            value={selectedDepartment}
+                            onChange={(e) => setSelectedDepartment(e.target.value)}
+                            className="h-8 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 focus:outline-none focus:ring-2 focus:ring-[#002B7F]"
+                        >
+                            <option value="ALL">Tous les Départements</option>
+                            {departments.map(d => (
+                                <option key={d} value={d}>{d}</option>
+                            ))}
+                        </select>
+
+                        {focusedRoot && (
+                            <button
+                                onClick={() => setFocusedRoot(null)}
+                                className="h-8 px-2.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1 hover:bg-amber-100"
+                            >
+                                <RotateCcw size={12} />
+                                Revenir à la Direction Générale ({focusedRoot.fullName})
+                            </button>
+                        )}
                     </div>
 
-                    {/* Zoom controls (Uniquement en mode Tree) */}
-                    {viewMode === 'tree' && (
-                        <div className="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
-                            <Button variant="ghost" size="sm" onClick={handleFitScreen} className="h-7 px-2 text-[11px] font-bold text-[#002B7F] hover:bg-white rounded-lg">Ajuster</Button>
-                            <div className="w-px h-3.5 bg-slate-300 mx-0.5"></div>
-                            <Button variant="ghost" size="icon" onClick={handleZoomOut} className="h-7 w-7 text-slate-600 hover:bg-white rounded-lg"><ZoomOut size={14} /></Button>
-                            <span className="text-[11px] font-mono font-bold text-slate-600 px-1">{Math.round(zoom * 100)}%</span>
-                            <Button variant="ghost" size="icon" onClick={handleZoomIn} className="h-7 w-7 text-slate-600 hover:bg-white rounded-lg"><ZoomIn size={14} /></Button>
-                            <Button variant="ghost" size="sm" onClick={handleZoomReset} className="h-7 px-2 text-[11px] text-slate-500 hover:bg-white rounded-lg">100%</Button>
+                    {/* Boutons de niveau d'ouverture (Arbre & Explorateur) */}
+                    {viewMode !== 'directory' && (
+                        <div className="flex items-center gap-1.5">
+                            <button
+                                onClick={collapseToDirections}
+                                className="h-8 px-2.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1"
+                            >
+                                <ChevronsDownUp size={13} />
+                                Directions
+                            </button>
+                            <button
+                                onClick={expandToManagers}
+                                className="h-8 px-2.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1"
+                            >
+                                <Layers size={13} />
+                                + Chefs d'Agence
+                            </button>
+                            <button
+                                onClick={expandAll}
+                                className="h-8 px-2.5 rounded-lg text-[11px] font-bold bg-[#008000] hover:bg-emerald-700 text-white flex items-center gap-1"
+                            >
+                                <ChevronsUpDown size={13} />
+                                Tout déplier (100%)
+                            </button>
                         </div>
                     )}
                 </div>
             </div>
 
-            {/* ══════════════════════════════════════════════════════════════ */}
-            {/* CORPS PRINCIPAL : VUE ARBORESCENTE OU ANNUAIRE EN CARTES       */}
-            {/* ══════════════════════════════════════════════════════════════ */}
-            {viewMode === 'tree' ? (
-                /* VUE ARBRE (Interactive avec Drag & Zoom) */
-                <div 
-                    ref={canvasContainerRef}
-                    onMouseDown={handleMouseDown}
-                    onMouseMove={handleMouseMove}
-                    onMouseUp={handleMouseUp}
-                    onMouseLeave={handleMouseUp}
-                    className={`flex-1 overflow-hidden bg-slate-50/70 p-8 relative min-h-[600px] ${
-                        isDragging ? 'cursor-grabbing select-none' : 'cursor-grab'
-                    }`}
-                >
+            {/* Contenu Principal */}
+            {isLoading ? (
+                <div className="flex-1 flex items-center justify-center p-12 text-sm text-slate-500 font-semibold">
+                    Chargement de l'organigramme complet...
+                </div>
+            ) : viewMode === 'tree' ? (
+                /* ═══ VUE 1 : ARBRE GRAPHIQUE HYBRIDE INTERACTIF ═══ */
+                <div className="relative flex-1 overflow-hidden bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] min-h-[600px]">
+                    {/* Contrôles Zoom & Fit flottants */}
+                    <div className="absolute bottom-5 right-5 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur border border-slate-200 p-1.5 rounded-xl shadow-lg">
+                        <button onClick={() => setZoom(z => Math.max(0.25, Number((z - 0.1).toFixed(2))))} className="p-2 hover:bg-slate-100 rounded-lg text-slate-700" title="Dézoomer">
+                            <ZoomOut size={15} />
+                        </button>
+                        <span className="text-xs font-mono font-bold text-[#002B7F] min-w-[46px] text-center">
+                            {Math.round(zoom * 100)}%
+                        </span>
+                        <button onClick={() => setZoom(z => Math.min(1.6, Number((z + 0.1).toFixed(2))))} className="p-2 hover:bg-slate-100 rounded-lg text-slate-700" title="Zoomer">
+                            <ZoomIn size={15} />
+                        </button>
+                        <div className="w-px h-5 bg-slate-200 mx-0.5" />
+                        <button
+                            onClick={handleFitToScreen}
+                            className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#002B7F] text-white hover:bg-blue-900"
+                            title="Ajuster tout l'organigramme à la fenêtre"
+                        >
+                            Ajuster à l'écran
+                        </button>
+                        <button
+                            onClick={() => { setZoom(0.8); setPan({ x: 0, y: 20 }); }}
+                            className="p-2 hover:bg-slate-100 rounded-lg text-slate-600"
+                            title="Réinitialiser la vue"
+                        >
+                            <RotateCcw size={14} />
+                        </button>
+                    </div>
+
+                    {/* Légende rapide */}
+                    <div className="absolute top-3 left-4 z-20 bg-white/90 backdrop-blur border border-slate-200 px-3 py-1.5 rounded-lg text-[11px] text-slate-600 shadow-xs flex items-center gap-3">
+                        <span className="flex items-center gap-1 font-semibold"><span className="w-2.5 h-2.5 rounded bg-[#002B7F]" /> DG</span>
+                        <span className="flex items-center gap-1 font-semibold"><span className="w-2.5 h-2.5 rounded bg-[#008000]" /> Directeurs Pôle</span>
+                        <span className="flex items-center gap-1 font-semibold"><span className="w-2.5 h-2.5 rounded bg-slate-700" /> Chefs d'Agence</span>
+                        <span className="hidden md:inline text-slate-400">• Glissez pour déplacer • Cliquez « Déplier » pour afficher l'équipe</span>
+                    </div>
+
                     <div
-                        className="absolute left-1/2 top-10 flex justify-center min-w-max min-h-max select-none transition-transform duration-75"
-                        style={{ 
-                            transform: `translate(calc(-50% + ${pan.x}px), ${pan.y}px) scale(${zoom})`, 
-                            transformOrigin: 'top center'
-                        }}
+                        ref={canvasRef}
+                        onMouseDown={handleMouseDown}
+                        onMouseMove={handleMouseMove}
+                        onMouseUp={handleMouseUp}
+                        onMouseLeave={handleMouseUp}
+                        onWheel={handleWheel}
+                        className={`w-full h-full min-h-[600px] overflow-auto flex justify-center items-start pt-14 pb-24 px-8 ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
                     >
-                        {isLoading ? (
-                            <div className="flex flex-col items-center justify-center p-16 text-slate-500">
-                                <span className="animate-spin h-10 w-10 border-4 border-[#002B7F] border-t-transparent rounded-full mb-4"></span>
-                                <p className="font-bold text-sm text-slate-700">Construction de l'Organigramme Hiérarchique...</p>
-                            </div>
-                        ) : (
-                            treeData && (
-                                <OrgTreeNode 
-                                    node={treeData} 
-                                    searchQuery={searchQuery} 
-                                    onSelectEmployee={setSelectedEmployee} 
+                        <div
+                            ref={treeContentRef}
+                            style={{
+                                transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+                                transformOrigin: 'top center',
+                                transition: isDragging ? 'none' : 'transform 150ms ease-out'
+                            }}
+                        >
+                            {activeTree ? (
+                                <HybridTreeNode
+                                    node={activeTree}
+                                    expandedMap={expandedMap}
+                                    onToggleExpand={toggleExpand}
+                                    searchQuery={searchQuery}
+                                    onSelectEmployee={setSelectedEmployee}
+                                    onFocusNode={(n) => {
+                                        setFocusedRoot(n);
+                                        setExpandedMap(collectExpandableIds(n, 2));
+                                        setPan({ x: 0, y: 16 });
+                                        setZoom(0.9);
+                                    }}
+                                    isRoot={!focusedRoot}
                                 />
-                            )
-                        )}
+                            ) : (
+                                <div className="p-8 bg-white rounded-xl border border-slate-200 text-sm text-slate-500">
+                                    Aucun collaborateur pour ce filtre.
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            ) : viewMode === 'explorer' ? (
+                /* ═══ VUE 2 : EXPLORATEUR HIÉRARCHIQUE COMPLET (100% LISIBLE SANS ZOOM) ═══ */
+                <div className="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6">
+                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs font-bold text-slate-600">
+                            <span>Arborescence Hiérarchique Complète (DG ➔ Pôles ➔ Agences ➔ Collaborateurs)</span>
+                            <span className="text-[#002B7F]">{filteredEmployees.length} personnes</span>
+                        </div>
+                        <div className="divide-y divide-slate-100">
+                            {activeTree && (
+                                <ExplorerNode
+                                    node={activeTree}
+                                    expandedMap={expandedMap}
+                                    onToggleExpand={toggleExpand}
+                                    searchQuery={searchQuery}
+                                    onSelectEmployee={setSelectedEmployee}
+                                    selectedId={selectedEmployee?.id}
+                                />
+                            )}
+                        </div>
                     </div>
                 </div>
             ) : (
-                /* VUE ANNUAIRE DES AGENCES (Trombinoscope & Cards) */
-                <div className="flex-1 p-6 max-w-7xl mx-auto w-full">
-                    
-                    {/* Barre d'état du filtrage */}
-                    <div className="flex items-center justify-between mb-5">
-                        <div className="text-xs text-slate-500">
-                            Affichage de <strong className="text-slate-800 font-bold">{filteredEmployees.length}</strong> collaborateurs sur 194
-                        </div>
-
-                        {/* Filtre département */}
-                        <div className="flex items-center gap-2">
-                            <label className="text-xs text-slate-500 font-semibold">Département :</label>
-                            <select
-                                value={selectedDepartment}
-                                onChange={e => setSelectedDepartment(e.target.value)}
-                                className="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-700 outline-none focus:border-[#002B7F]"
+                /* ═══ VUE 3 : ANNUAIRE COMPLET PAR CARTES ═══ */
+                <div className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                        {directoryEmployees.map((emp, i) => (
+                            <div
+                                key={emp.id || i}
+                                onClick={() => setSelectedEmployee(emp)}
+                                className="bg-white rounded-xl border border-slate-200 p-4 hover:border-[#002B7F] hover:shadow-md transition-all cursor-pointer flex items-start gap-3"
                             >
-                                <option value="ALL">Tous les départements</option>
-                                {departments.map(d => (
-                                    <option key={d} value={d}>{d}</option>
-                                ))}
-                            </select>
-                        </div>
-                    </div>
-
-                    {/* Grille des Salariés */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                        {filteredEmployees.map(emp => {
-                            const initials = emp.fullName
-                                ? emp.fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()
-                                : 'SI';
-
-                            return (
-                                <motion.div
-                                    key={emp.id}
-                                    initial={{ opacity: 0, y: 8 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    onClick={() => setSelectedEmployee(emp)}
-                                    className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs hover:shadow-md hover:border-[#002B7F] transition-all cursor-pointer flex flex-col justify-between group"
-                                >
-                                    <div>
-                                        <div className="flex items-start justify-between gap-2 mb-3">
-                                            <div className="w-11 h-11 rounded-xl bg-[#002B7F] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                                                {initials}
-                                            </div>
-                                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${emp.presence.color}`}>
-                                                <span className={`w-1.5 h-1.5 rounded-full ${emp.presence.dot}`}></span>
-                                                <span className="truncate">{emp.presence.label}</span>
+                                <div className="w-11 h-11 rounded-xl bg-[#002B7F] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                                    {getInitials(emp.fullName)}
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                    <h4 className="font-bold text-sm text-slate-900 truncate">{emp.fullName}</h4>
+                                    <p className="text-xs text-slate-500 truncate">{emp.positionTitle || emp.role}</p>
+                                    <div className="flex items-center gap-1.5 mt-2 flex-wrap">
+                                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#002B7F] border border-blue-200 truncate max-w-[140px]">
+                                            {emp.agency}
+                                        </span>
+                                        {emp.presence && (
+                                            <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${emp.presence.color}`}>
+                                                {emp.presence.label}
                                             </span>
-                                        </div>
-
-                                        <h3 className="font-bold text-sm text-slate-900 group-hover:text-[#002B7F] transition-colors truncate">
-                                            {emp.fullName}
-                                        </h3>
-                                        <p className="text-xs text-slate-500 font-medium truncate mt-0.5">
-                                            {emp.positionTitle || emp.role || 'Collaborateur Télécom'}
-                                        </p>
-
-                                        <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-500">
-                                            <div className="flex items-center gap-1.5 truncate">
-                                                <Building2 size={13} className="text-[#002B7F] shrink-0" />
-                                                <span className="truncate font-medium">{emp.agency}</span>
-                                            </div>
-                                            <div className="flex items-center gap-1.5 truncate">
-                                                <Briefcase size={13} className="text-emerald-600 shrink-0" />
-                                                <span className="truncate">{emp.department || 'Opérations'}</span>
-                                            </div>
-                                        </div>
+                                        )}
                                     </div>
-
-                                    <div className="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#002B7F] font-bold">
-                                        <span>Consulter la fiche</span>
-                                        <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                                    </div>
-                                </motion.div>
-                            );
-                        })}
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             )}
 
-            {/* ══════════════════════════════════════════════════════════════ */}
-            {/* TIROIR MODAL : FICHE DÉTAILLÉE DU COLLABORATEUR                */}
-            {/* ══════════════════════════════════════════════════════════════ */}
+            {/* Panneau Latéral Fiche Collaborateur */}
             <AnimatePresence>
                 {selectedEmployee && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95, y: 15 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-                            className="bg-white border border-slate-200 rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden"
-                        >
-                            {/* Header modal aux couleurs SII */}
-                            <div className="bg-[#002B7F] p-6 text-white relative">
-                                <button
-                                    onClick={() => setSelectedEmployee(null)}
-                                    className="absolute top-5 right-5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-1.5 rounded-full transition-colors cursor-pointer"
-                                >
-                                    <X size={18} />
-                                </button>
+                    <motion.div
+                        initial={{ opacity: 0, x: 40 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 40 }}
+                        className="fixed right-0 top-0 bottom-0 w-full max-w-sm bg-white border-l border-slate-200 shadow-2xl z-50 flex flex-col"
+                    >
+                        <div className="p-5 bg-gradient-to-r from-[#002B7F] to-[#001f5c] text-white flex items-start justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-black text-base">
+                                    {getInitials(selectedEmployee.fullName)}
+                                </div>
+                                <div>
+                                    <h3 className="font-bold text-base leading-tight">{selectedEmployee.fullName}</h3>
+                                    <p className="text-xs text-blue-100 mt-0.5">{selectedEmployee.positionTitle || selectedEmployee.role}</p>
+                                </div>
+                            </div>
+                            <button onClick={() => setSelectedEmployee(null)} className="p-1.5 rounded-lg hover:bg-white/15">
+                                <X size={18} />
+                            </button>
+                        </div>
 
-                                <div className="flex items-center gap-4">
-                                    <div className="w-16 h-16 rounded-2xl bg-white text-[#002B7F] font-black text-xl flex items-center justify-center shadow-lg">
-                                        {selectedEmployee.fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
-                                    </div>
-                                    <div>
-                                        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-1">
-                                            {selectedEmployee.presence?.label || 'Actif'}
-                                        </div>
-                                        <h3 className="text-xl font-bold">{selectedEmployee.fullName}</h3>
-                                        <p className="text-blue-100 text-xs mt-0.5">{selectedEmployee.positionTitle || 'Poste Assigné'}</p>
-                                    </div>
+                        <div className="p-5 flex-1 overflow-y-auto space-y-4 text-xs">
+                            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                                <div className="flex items-center gap-2 text-slate-700">
+                                    <Building2 size={14} className="text-[#002B7F]" />
+                                    <span><strong>Agence :</strong> {selectedEmployee.agency}</span>
+                                </div>
+                                <div className="flex items-center gap-2 text-slate-700">
+                                    <Briefcase size={14} className="text-[#008000]" />
+                                    <span><strong>Département :</strong> {selectedEmployee.department || 'Opérations SII'}</span>
+                                </div>
+                                <div className="flex items-center gap-2 text-slate-700">
+                                    <Mail size={14} className="text-slate-400" />
+                                    <span>{selectedEmployee.email || 'contact@sii-ci.com'}</span>
+                                </div>
+                                <div className="flex items-center gap-2 text-slate-700">
+                                    <Phone size={14} className="text-slate-400" />
+                                    <span>{selectedEmployee.phone || '+225 07 00 00 00 00'}</span>
                                 </div>
                             </div>
 
-                            {/* Contenu détaillé de la fiche */}
-                            <div className="p-6 space-y-5">
-                                
-                                {/* Grille d'attributs clés */}
-                                <div className="grid grid-cols-2 gap-3 text-xs">
-                                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                                        <span className="text-slate-400 font-semibold block text-[10px] uppercase">Agence d'affectation</span>
-                                        <span className="font-bold text-slate-800 mt-0.5 block flex items-center gap-1.5">
-                                            <Building2 size={13} className="text-[#002B7F]" />
-                                            {selectedEmployee.agency}
-                                        </span>
-                                    </div>
-
-                                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                                        <span className="text-slate-400 font-semibold block text-[10px] uppercase">Département</span>
-                                        <span className="font-bold text-slate-800 mt-0.5 block truncate">
-                                            {selectedEmployee.department || 'Opérations Télécom'}
-                                        </span>
-                                    </div>
-
-                                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                                        <span className="text-slate-400 font-semibold block text-[10px] uppercase">Matricule Salarié</span>
-                                        <span className="font-bold text-slate-800 mt-0.5 block font-mono">
-                                            {selectedEmployee.matricule || 'EMP-2024-089'}
-                                        </span>
-                                    </div>
-
-                                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                                        <span className="text-slate-400 font-semibold block text-[10px] uppercase">Contrat / Statut</span>
-                                        <span className="font-bold text-emerald-700 mt-0.5 block">
-                                            CDI Temps Plein
-                                        </span>
-                                    </div>
-                                </div>
-
-                                {/* Coordonnées de contact rapide */}
-                                <div className="space-y-2 pt-2 border-t border-slate-100">
-                                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                        Coordonnées Professionnelles
-                                    </h4>
-                                    
-                                    <div className="space-y-2">
-                                        <a 
-                                            href={`mailto:${selectedEmployee.email || 'rh@sii-ci.com'}`}
-                                            className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-200 text-xs font-semibold text-slate-700 hover:text-[#002B7F] transition-all group"
+                            {selectedEmployee.children && selectedEmployee.children.length > 0 && (
+                                <div className="p-3.5 rounded-xl bg-blue-50/50 border border-blue-200 space-y-2">
+                                    <div className="font-bold text-[#002B7F] flex items-center justify-between">
+                                        <span>Équipe rattachée ({selectedEmployee.totalReports || selectedEmployee.children.length})</span>
+                                        <button
+                                            onClick={() => {
+                                                setFocusedRoot(selectedEmployee);
+                                                setExpandedMap(collectExpandableIds(selectedEmployee, 2));
+                                                setSelectedEmployee(null);
+                                            }}
+                                            className="text-[11px] underline font-bold text-[#008000]"
                                         >
-                                            <span className="flex items-center gap-2">
-                                                <Mail size={15} className="text-[#002B7F]" />
-                                                <span>{selectedEmployee.email || `${selectedEmployee.firstName?.toLowerCase()}.${selectedEmployee.lastName?.toLowerCase()}@sii-ci.com`}</span>
-                                            </span>
-                                            <ExternalLink size={13} className="text-slate-400 group-hover:text-[#002B7F]" />
-                                        </a>
-
-                                        <a 
-                                            href={`tel:${selectedEmployee.phone || '+225 07 00 00 00 00'}`}
-                                            className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-200 text-xs font-semibold text-slate-700 hover:text-emerald-800 transition-all group"
-                                        >
-                                            <span className="flex items-center gap-2">
-                                                <Phone size={15} className="text-emerald-600" />
-                                                <span>{selectedEmployee.phone || '+225 07 08 09 10 11 (Flotte Télécom)'}</span>
-                                            </span>
-                                            <ExternalLink size={13} className="text-slate-400 group-hover:text-emerald-700" />
-                                        </a>
+                                            Centrer l'arbre ici
+                                        </button>
+                                    </div>
+                                    <div className="space-y-1 max-h-48 overflow-y-auto">
+                                        {selectedEmployee.children.map((c, i) => (
+                                            <div key={c.id || i} className="text-[11px] text-slate-700 flex items-center justify-between py-1 border-b border-blue-100 last:border-0">
+                                                <span className="font-semibold">{c.fullName}</span>
+                                                <span className="text-slate-500 truncate max-w-[130px]">{c.teamLabel || c.positionTitle}</span>
+                                            </div>
+                                        ))}
                                     </div>
                                 </div>
+                            )}
+                        </div>
 
-                                {/* Actions directes */}
-                                <div className="pt-3 border-t border-slate-100 flex gap-2">
-                                    <Button
-                                        onClick={() => {
-                                            setSelectedEmployee(null);
-                                            navigate(`/employees/${selectedEmployee.id}`);
-                                        }}
-                                        className="flex-1 bg-[#002B7F] hover:bg-[#001F5C] text-white font-bold h-11 text-xs rounded-xl shadow-md shadow-blue-900/15 cursor-pointer"
-                                    >
-                                        Consulter le Dossier RH Complet
-                                    </Button>
-
-                                    <Button
-                                        variant="outline"
-                                        onClick={() => setSelectedEmployee(null)}
-                                        className="border-slate-200 text-slate-700 hover:bg-slate-100 h-11 px-4 text-xs font-bold rounded-xl cursor-pointer"
-                                    >
-                                        Fermer
-                                    </Button>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </div>
+                        <div className="p-4 border-t border-slate-200 bg-slate-50 flex gap-2">
+                            <Button
+                                onClick={() => navigate(`/employees/${selectedEmployee.id}`)}
+                                className="flex-1 bg-[#002B7F] hover:bg-blue-900 text-white text-xs font-bold"
+                            >
+                                <ExternalLink size={14} className="mr-1.5" />
+                                Ouvrir Dossier Complet
+                            </Button>
+                        </div>
+                    </motion.div>
                 )}
             </AnimatePresence>
         </div>
     );
 }
+export default OrgChart;
