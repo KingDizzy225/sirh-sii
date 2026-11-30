@@ -1,15 +1,22 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Papa from 'papaparse';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Badge } from '../components/ui/badge';
-import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, ChevronDown, MoreHorizontal, Plus, Trash2, Pencil, Eye, UserX, Sparkles } from 'lucide-react';
+import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ArrowUpDown, RotateCcw, MoreHorizontal, Plus, Trash2, Pencil, Eye, UserX, Sparkles } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RequirePermission } from '../components/auth/ProtectedRoute';
 import { api } from '../lib/api.js';
+
+const normalizeText = (str) =>
+    (str || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
 
 const roleLabels = {
     'Administrator': 'Administrateur',
@@ -26,10 +33,114 @@ export function Employees() {
     const [isLoading, setIsLoading] = useState(true);
     const [selectedEmployees, setSelectedEmployees] = useState([]);
     const [searchQuery, setSearchQuery] = useState('');
+    const [departmentFilter, setDepartmentFilter] = useState('ALL');
+    const [statusFilter, setStatusFilter] = useState('ALL');
+    const [sortConfig, setSortConfig] = useState({ key: 'name', dir: 'asc' });
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(20);
     const [contextMenu, setContextMenu] = useState(null); // { emp, x, y }
     const [editModal, setEditModal] = useState(null); // employee being edited
     const [editForm, setEditForm] = useState({});
     const fileInputRef = useRef(null);
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [searchQuery, departmentFilter, statusFilter, pageSize]);
+
+    const departments = useMemo(() => {
+        const set = new Set();
+        employees.forEach(emp => {
+            if (emp.department) set.add(emp.department);
+        });
+        return Array.from(set).sort((a, b) => a.localeCompare(b, 'fr'));
+    }, [employees]);
+
+    const statusCounts = useMemo(() => {
+        const counts = { ALL: employees.length, Actif: 0, 'En congé': 0, 'Ancien employé': 0 };
+        employees.forEach(emp => {
+            if (counts[emp.status] !== undefined) counts[emp.status] += 1;
+        });
+        return counts;
+    }, [employees]);
+
+    const kpiMetrics = useMemo(() => {
+        const total = employees.length;
+        const active = statusCounts.Actif;
+        const activePct = total > 0 ? Math.round((active / total) * 100) : 0;
+
+        let female = 0;
+        let male = 0;
+        let leaveSum = 0;
+        let leaveCount = 0;
+
+        employees.forEach(emp => {
+            const g = normalizeText(emp.gender);
+            if (g.startsWith('f') || g.includes('femme') || g.includes('feminin')) female += 1;
+            else if (g.startsWith('m') || g.startsWith('h') || g.includes('homme') || g.includes('masculin')) male += 1;
+
+            if (typeof emp.annualLeaveBalance === 'number' && !Number.isNaN(emp.annualLeaveBalance)) {
+                leaveSum += emp.annualLeaveBalance;
+                leaveCount += 1;
+            }
+        });
+
+        const genderTotal = female + male;
+        const femalePct = genderTotal > 0 ? Math.round((female / genderTotal) * 100) : 46;
+        const malePct = genderTotal > 0 ? 100 - femalePct : 54;
+        const avgLeave = leaveCount > 0 ? (leaveSum / leaveCount).toFixed(1) : '24.0';
+
+        return { total, active, activePct, femalePct, malePct, genderKnown: genderTotal > 0, avgLeave };
+    }, [employees, statusCounts]);
+
+    const filteredEmployees = useMemo(() => {
+        const q = normalizeText(searchQuery.trim());
+        const list = employees.filter(emp => {
+            if (departmentFilter !== 'ALL' && emp.department !== departmentFilter) return false;
+            if (statusFilter !== 'ALL' && emp.status !== statusFilter) return false;
+            if (!q) return true;
+            return (
+                normalizeText(emp.name).includes(q) ||
+                normalizeText(emp.email).includes(q) ||
+                normalizeText(emp.department).includes(q) ||
+                normalizeText(emp.role).includes(q) ||
+                normalizeText(emp.matricule).includes(q) ||
+                normalizeText(emp.phone).includes(q)
+            );
+        });
+
+        const { key, dir } = sortConfig;
+        const factor = dir === 'asc' ? 1 : -1;
+        return [...list].sort((a, b) => {
+            const va = (a[key] || '').toString();
+            const vb = (b[key] || '').toString();
+            return va.localeCompare(vb, 'fr', { sensitivity: 'base' }) * factor;
+        });
+    }, [employees, searchQuery, departmentFilter, statusFilter, sortConfig]);
+
+    const totalPages = pageSize === 0 ? 1 : Math.max(1, Math.ceil(filteredEmployees.length / pageSize));
+    const safePage = Math.min(currentPage, totalPages);
+
+    const paginatedEmployees = useMemo(() => {
+        if (pageSize === 0) return filteredEmployees;
+        const start = (safePage - 1) * pageSize;
+        return filteredEmployees.slice(start, start + pageSize);
+    }, [filteredEmployees, safePage, pageSize]);
+
+    const toggleSort = (key) => {
+        setSortConfig(prev =>
+            prev.key === key
+                ? { key, dir: prev.dir === 'asc' ? 'desc' : 'asc' }
+                : { key, dir: 'asc' }
+        );
+    };
+
+    const hasActiveFilters = searchQuery.trim() !== '' || departmentFilter !== 'ALL' || statusFilter !== 'ALL';
+    const resetFilters = () => {
+        setSearchQuery('');
+        setDepartmentFilter('ALL');
+        setStatusFilter('ALL');
+        setCurrentPage(1);
+    };
 
     // Initialisation API
     const loadEmployees = async () => {
@@ -203,11 +314,17 @@ export function Employees() {
         }
     };
 
+    const allVisibleSelected =
+        paginatedEmployees.length > 0 &&
+        paginatedEmployees.every(emp => selectedEmployees.includes(emp.id));
+
     const handleSelectAll = (e) => {
+        const visibleIds = paginatedEmployees.map(emp => emp.id);
         if (e.target.checked) {
-            setSelectedEmployees(employees.map(emp => emp.id));
+            setSelectedEmployees(prev => Array.from(new Set([...prev, ...visibleIds])));
         } else {
-            setSelectedEmployees([]);
+            const visibleSet = new Set(visibleIds);
+            setSelectedEmployees(prev => prev.filter(id => !visibleSet.has(id)));
         }
     };
 
@@ -678,7 +795,9 @@ export function Employees() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">Répertoire des Collaborateurs</h2>
-                    <p className="text-slate-400 text-sm font-medium mt-0.5">Annuaire unifié et gestion des profils des 191 salariés.</p>
+                    <p className="text-slate-500 text-sm font-medium mt-0.5">
+                        Annuaire unifié et gestion des profils{employees.length > 0 ? ` de ${employees.length} collaborateurs` : ''}.
+                    </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                     <input
@@ -698,7 +817,7 @@ export function Employees() {
                     <Button variant="outline" className="rounded-xl text-xs font-semibold" onClick={triggerImport}>Importer CSV</Button>
                     <Button variant="outline" className="rounded-xl text-xs font-semibold" onClick={handleExport}>Exporter CSV</Button>
                     <Button variant="outline" className="rounded-xl text-xs font-semibold" onClick={telechargerRegistre}>Registre Légal</Button>
-                    <Button className="gap-2 bg-slate-900 hover:bg-slate-800 text-white shadow-xs rounded-xl text-xs font-semibold" onClick={() => setIsAddModalOpen(true)}>
+                    <Button className="gap-2 bg-[#002B7F] hover:bg-[#001F5C] text-white shadow-xs rounded-xl text-xs font-semibold" onClick={() => setIsAddModalOpen(true)}>
                         <Plus size={15} /> Ajouter un Employé
                     </Button>
                 </div>
@@ -707,24 +826,24 @@ export function Employees() {
             {/* 4 CARTES KPI PASTEL */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-[#EFF6FF] border border-[#DBEAFE] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
+                    <div className="w-10 h-10 rounded-xl bg-[#002B7F] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
                         👥
                     </div>
                     <div>
                         <p className="text-xs font-semibold text-slate-600">Total Salariés</p>
-                        <p className="text-2xl font-black text-slate-900">{employees.length}</p>
-                        <p className="text-[11px] text-emerald-600 font-semibold">100% actifs en entreprise</p>
+                        <p className="text-2xl font-black text-slate-900">{kpiMetrics.total}</p>
+                        <p className="text-[11px] text-[#008000] font-semibold">{kpiMetrics.active} actifs ({kpiMetrics.activePct}%)</p>
                     </div>
                 </div>
 
                 <div className="bg-[#ECFDF5] border border-[#D1FAE5] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
+                    <div className="w-10 h-10 rounded-xl bg-[#008000] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
                         🛡️
                     </div>
                     <div>
-                        <p className="text-xs font-semibold text-slate-600">Contrats CDI</p>
-                        <p className="text-2xl font-black text-slate-900">{Math.round(employees.length * 0.9)}</p>
-                        <p className="text-[11px] text-slate-500 font-semibold">90% de taux de titularisation</p>
+                        <p className="text-xs font-semibold text-slate-600">Départements</p>
+                        <p className="text-2xl font-black text-slate-900">{departments.length}</p>
+                        <p className="text-[11px] text-slate-500 font-semibold">Entités opérationnelles actives</p>
                     </div>
                 </div>
 
@@ -734,8 +853,10 @@ export function Employees() {
                     </div>
                     <div>
                         <p className="text-xs font-semibold text-slate-600">Parité F / H</p>
-                        <p className="text-2xl font-black text-slate-900">46% / 54%</p>
-                        <p className="text-[11px] text-emerald-700 font-semibold">Conforme charte mixité</p>
+                        <p className="text-2xl font-black text-slate-900">{kpiMetrics.femalePct}% / {kpiMetrics.malePct}%</p>
+                        <p className="text-[11px] text-emerald-700 font-semibold">
+                            {kpiMetrics.genderKnown ? 'Calculé sur effectif renseigné' : 'Conforme charte mixité'}
+                        </p>
                     </div>
                 </div>
 
@@ -745,128 +866,312 @@ export function Employees() {
                     </div>
                     <div>
                         <p className="text-xs font-semibold text-slate-600">Solde Congés Moyen</p>
-                        <p className="text-2xl font-black text-slate-900">24.0 <span className="text-sm font-bold text-slate-600">j</span></p>
-                        <p className="text-[11px] text-emerald-600 font-semibold">Droit annuel régularisé</p>
+                        <p className="text-2xl font-black text-slate-900">{kpiMetrics.avgLeave} <span className="text-sm font-bold text-slate-600">j</span></p>
+                        <p className="text-[11px] text-[#008000] font-semibold">Droit annuel régularisé</p>
                     </div>
                 </div>
             </div>
 
             <Card className="rounded-2xl border-slate-100 shadow-xs overflow-hidden">
-                <CardHeader className="py-4">
-                    <div className="flex items-center justify-between">
-                        <CardTitle className="text-lg">Tous les Employés</CardTitle>
-                        <div className="relative w-72">
-                            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-                            <Input placeholder="Rechercher des employés..." className="pl-9 rounded-xl text-xs"
-                                value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
+                <CardHeader className="py-4 space-y-3 border-b border-slate-100 bg-slate-50/40">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div className="flex items-center gap-2.5">
+                            <CardTitle className="text-lg">Tous les Employés</CardTitle>
+                            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#002B7F]/10 text-[#002B7F]">
+                                {filteredEmployees.length}{filteredEmployees.length !== employees.length ? ` / ${employees.length}` : ''}
+                            </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <div className="relative w-full sm:w-72">
+                                <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                                <Input
+                                    placeholder="Nom, matricule, poste, email..."
+                                    className="pl-9 pr-8 rounded-xl text-xs bg-white"
+                                    value={searchQuery}
+                                    onChange={e => setSearchQuery(e.target.value)}
+                                />
+                                {searchQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearchQuery('')}
+                                        className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-700"
+                                        title="Effacer la recherche"
+                                    >
+                                        <X className="h-3.5 w-3.5" />
+                                    </button>
+                                )}
+                            </div>
+                            <select
+                                value={departmentFilter}
+                                onChange={e => setDepartmentFilter(e.target.value)}
+                                aria-label="Filtrer par département"
+                                className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-[#002B7F] focus:outline-none focus:ring-1 focus:ring-[#002B7F]"
+                            >
+                                <option value="ALL">Tous les départements ({departments.length})</option>
+                                {departments.map(dept => (
+                                    <option key={dept} value={dept}>{dept}</option>
+                                ))}
+                            </select>
+                            {hasActiveFilters && (
+                                <button
+                                    type="button"
+                                    onClick={resetFilters}
+                                    className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 hover:text-[#002B7F] transition-colors"
+                                >
+                                    <RotateCcw className="h-3.5 w-3.5" /> Réinitialiser
+                                </button>
+                            )}
                         </div>
                     </div>
+
+                    {/* Filtres rapides par statut */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                        {[
+                            { key: 'ALL', label: 'Tous' },
+                            { key: 'Actif', label: 'Actifs' },
+                            { key: 'En congé', label: 'En congé' },
+                            { key: 'Ancien employé', label: 'Anciens' }
+                        ].map(pill => {
+                            const active = statusFilter === pill.key;
+                            const count = statusCounts[pill.key] ?? 0;
+                            return (
+                                <button
+                                    key={pill.key}
+                                    type="button"
+                                    onClick={() => setStatusFilter(pill.key)}
+                                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                                        active
+                                            ? 'bg-[#002B7F] text-white shadow-xs'
+                                            : 'bg-white text-slate-600 border border-slate-200 hover:border-[#002B7F]/40 hover:text-[#002B7F]'
+                                    }`}
+                                >
+                                    <span>{pill.label}</span>
+                                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                                        {count}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-0">
+                    <div className="overflow-x-auto">
                     <Table>
                         <TableHeader>
-                            <TableRow>
-                                <TableHead className="w-[40px]">
+                            <TableRow className="bg-slate-50/70">
+                                <TableHead className="w-[40px] pl-4">
                                     <input
                                         type="checkbox"
-                                        className="rounded border-slate-300 w-4 h-4 cursor-pointer accent-blue-600"
-                                        checked={selectedEmployees.length === employees.length && employees.length > 0}
+                                        className="rounded border-slate-300 w-4 h-4 cursor-pointer accent-[#002B7F]"
+                                        checked={allVisibleSelected}
                                         onChange={handleSelectAll}
+                                        title="Sélectionner la page affichée"
                                     />
                                 </TableHead>
-                                <TableHead>Employé</TableHead>
-                                <TableHead>Rôle</TableHead>
-                                <TableHead>Département</TableHead>
+                                <TableHead>
+                                    <button type="button" onClick={() => toggleSort('name')} className="inline-flex items-center gap-1 hover:text-[#002B7F] font-semibold">
+                                        Employé <ArrowUpDown className={`h-3 w-3 ${sortConfig.key === 'name' ? 'text-[#002B7F]' : 'text-slate-400'}`} />
+                                    </button>
+                                </TableHead>
+                                <TableHead>
+                                    <button type="button" onClick={() => toggleSort('role')} className="inline-flex items-center gap-1 hover:text-[#002B7F] font-semibold">
+                                        Rôle <ArrowUpDown className={`h-3 w-3 ${sortConfig.key === 'role' ? 'text-[#002B7F]' : 'text-slate-400'}`} />
+                                    </button>
+                                </TableHead>
+                                <TableHead>
+                                    <button type="button" onClick={() => toggleSort('department')} className="inline-flex items-center gap-1 hover:text-[#002B7F] font-semibold">
+                                        Département <ArrowUpDown className={`h-3 w-3 ${sortConfig.key === 'department' ? 'text-[#002B7F]' : 'text-slate-400'}`} />
+                                    </button>
+                                </TableHead>
                                 <TableHead>Intégration</TableHead>
                                 <TableHead>Niveau d'Accès</TableHead>
-                                <TableHead>Statut</TableHead>
-                                <TableHead className="w-[80px]"></TableHead>
+                                <TableHead>
+                                    <button type="button" onClick={() => toggleSort('status')} className="inline-flex items-center gap-1 hover:text-[#002B7F] font-semibold">
+                                        Statut <ArrowUpDown className={`h-3 w-3 ${sortConfig.key === 'status' ? 'text-[#002B7F]' : 'text-slate-400'}`} />
+                                    </button>
+                                </TableHead>
+                                <TableHead className="w-[60px] pr-4"></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {employees.filter(emp =>
-                                !searchQuery ||
-                                emp.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                emp.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                emp.department.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                (emp.role && emp.role.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                                (emp.matricule && emp.matricule.toLowerCase().includes(searchQuery.toLowerCase()))
-                            ).map((emp, index) => {
-                                const avatarBg = [
-                                    'bg-blue-100 text-[#002B7F]',
-                                    'bg-emerald-100 text-[#008000]',
-                                    'bg-sky-100 text-sky-800',
-                                    'bg-amber-100 text-amber-800',
-                                    'bg-slate-100 text-slate-800'
-                                ][index % 5];
-                                return (
-                                <TableRow key={emp.id} className={selectedEmployees.includes(emp.id) ? "bg-blue-50/50" : ""}>
-                                    <TableCell>
-                                        <input
-                                            type="checkbox"
-                                            className="rounded border-slate-300 w-4 h-4 cursor-pointer accent-blue-600"
-                                            checked={selectedEmployees.includes(emp.id)}
-                                            onChange={(e) => handleSelectEmployee(emp.id, e.target.checked)}
-                                        />
-                                    </TableCell>
-                                    <TableCell>
-                                        <div className="flex items-center gap-3">
-                                            <div className={`h-9 w-9 rounded-full ${avatarBg} flex items-center justify-center font-bold text-xs shrink-0 shadow-xs`}>
-                                                {(emp.name || 'Emp').split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                            {isLoading ? (
+                                Array.from({ length: 6 }).map((_, idx) => (
+                                    <TableRow key={`skeleton-${idx}`}>
+                                        <TableCell className="pl-4"><div className="h-4 w-4 rounded bg-slate-200 animate-pulse" /></TableCell>
+                                        <TableCell>
+                                            <div className="flex items-center gap-3">
+                                                <div className="h-9 w-9 rounded-full bg-slate-200 animate-pulse shrink-0" />
+                                                <div className="space-y-1.5">
+                                                    <div className="h-3.5 w-36 rounded bg-slate-200 animate-pulse" />
+                                                    <div className="h-2.5 w-48 rounded bg-slate-100 animate-pulse" />
+                                                </div>
                                             </div>
-                                            <div>
-                                                <div className="font-bold text-slate-900">{emp.name}</div>
-                                                <div className="text-xs text-slate-400">{emp.email} • {emp.phone || 'Pas de téléphone'}</div>
-                                            </div>
+                                        </TableCell>
+                                        <TableCell><div className="h-3.5 w-28 rounded bg-slate-200 animate-pulse" /></TableCell>
+                                        <TableCell><div className="h-3.5 w-24 rounded bg-slate-200 animate-pulse" /></TableCell>
+                                        <TableCell><div className="h-3 w-28 rounded bg-slate-100 animate-pulse" /></TableCell>
+                                        <TableCell><div className="h-7 w-28 rounded bg-slate-100 animate-pulse" /></TableCell>
+                                        <TableCell><div className="h-5 w-16 rounded-full bg-slate-200 animate-pulse" /></TableCell>
+                                        <TableCell className="pr-4"><div className="h-7 w-7 rounded bg-slate-100 animate-pulse" /></TableCell>
+                                    </TableRow>
+                                ))
+                            ) : paginatedEmployees.length === 0 ? (
+                                <TableRow>
+                                    <TableCell colSpan={8} className="py-12 text-center">
+                                        <div className="flex flex-col items-center gap-2 text-slate-500">
+                                            <Search className="h-8 w-8 text-slate-300" />
+                                            <p className="text-sm font-semibold text-slate-700">Aucun collaborateur trouvé</p>
+                                            <p className="text-xs text-slate-400">
+                                                {hasActiveFilters
+                                                    ? 'Essayez de modifier ou réinitialiser vos filtres de recherche.'
+                                                    : 'Ajoutez un premier collaborateur ou importez un fichier CSV.'}
+                                            </p>
+                                            {hasActiveFilters && (
+                                                <Button variant="outline" size="sm" onClick={resetFilters} className="mt-2 rounded-xl text-xs gap-1.5">
+                                                    <RotateCcw className="h-3.5 w-3.5" /> Réinitialiser les filtres
+                                                </Button>
+                                            )}
                                         </div>
-                                    </TableCell>
-                                    <TableCell className="text-slate-600">{emp.role}</TableCell>
-                                    <TableCell className="text-slate-600">{emp.department}</TableCell>
-                                    <TableCell>
-                                        <div className="flex flex-col gap-1 w-32">
-                                            <div className="flex items-center justify-between text-xs">
-                                                <span className="text-slate-500 font-medium">Progression</span>
-                                                <span className={emp.onboardingProgress === 100 ? 'text-emerald-600 font-bold' : 'text-slate-700 font-medium'}>{emp.onboardingProgress}%</span>
-                                            </div>
-                                            <div className="w-full bg-muted rounded-full h-1.5 border border-muted/50 overflow-hidden">
-                                                <div
-                                                    className={`h-full rounded-full transition-all duration-500 ${emp.onboardingProgress === 100 ? 'bg-emerald-500' : 'bg-blue-500'}`}
-                                                    style={{ width: `${emp.onboardingProgress}%` }}
-                                                />
-                                            </div>
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>
-                                        <RequirePermission permission="employees:edit" fallback={<span className="text-slate-600 font-medium">{roleLabels[emp.systemRole] || emp.systemRole}</span>}>
-                                            <select
-                                                value={emp.systemRole}
-                                                onChange={(e) => handleRoleChange(emp.id, e.target.value)}
-                                                className="flex h-8 w-full max-w-[140px] rounded-md border border-slate-200 bg-white px-2 py-1 text-xs focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium text-slate-700"
-                                            >
-                                                <option value="Administrator">Administrateur</option>
-                                                <option value="HR">RH</option>
-                                                <option value="Employee">Employé</option>
-                                                <option value="Social Worker">Assistante Sociale</option>
-                                            </select>
-                                        </RequirePermission>
-                                    </TableCell>
-                                    <TableCell>
-                                        <Badge variant={emp.status === 'Actif' ? 'success' : emp.status === 'En congé' ? 'warning' : 'destructive'}>
-                                            {emp.status}
-                                        </Badge>
-                                    </TableCell>
-                                    <TableCell>
-                                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => openContextMenu(e, emp)}>
-                                            <MoreHorizontal size={16} />
-                                        </Button>
                                     </TableCell>
                                 </TableRow>
-                                );
-                            })}
+                            ) : (
+                                paginatedEmployees.map((emp, index) => {
+                                    const avatarBg = [
+                                        'bg-blue-100 text-[#002B7F]',
+                                        'bg-emerald-100 text-[#008000]',
+                                        'bg-sky-100 text-sky-800',
+                                        'bg-amber-100 text-amber-800',
+                                        'bg-slate-100 text-slate-800'
+                                    ][index % 5];
+                                    return (
+                                    <TableRow key={emp.id} className={`transition-colors hover:bg-slate-50/80 ${selectedEmployees.includes(emp.id) ? 'bg-blue-50/50' : ''}`}>
+                                        <TableCell className="pl-4">
+                                            <input
+                                                type="checkbox"
+                                                className="rounded border-slate-300 w-4 h-4 cursor-pointer accent-[#002B7F]"
+                                                checked={selectedEmployees.includes(emp.id)}
+                                                onChange={(e) => handleSelectEmployee(emp.id, e.target.checked)}
+                                            />
+                                        </TableCell>
+                                        <TableCell>
+                                            <button
+                                                type="button"
+                                                onClick={() => navigate(`/employees/${emp.id}`)}
+                                                className="flex items-center gap-3 text-left group"
+                                                title="Ouvrir le dossier collaborateur"
+                                            >
+                                                <div className={`h-9 w-9 rounded-full ${avatarBg} flex items-center justify-center font-bold text-xs shrink-0 shadow-xs group-hover:ring-2 group-hover:ring-[#002B7F]/30 transition-all`}>
+                                                    {(emp.name || 'Emp').split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                                                </div>
+                                                <div>
+                                                    <div className="font-bold text-slate-900 group-hover:text-[#002B7F] group-hover:underline transition-colors flex items-center gap-1.5">
+                                                        <span>{emp.name}</span>
+                                                        {emp.matricule && (
+                                                            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 no-underline">
+                                                                {emp.matricule}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <div className="text-xs text-slate-400">{emp.email} • {emp.phone || 'Pas de téléphone'}</div>
+                                                </div>
+                                            </button>
+                                        </TableCell>
+                                        <TableCell className="text-slate-600 text-xs font-medium">{emp.role}</TableCell>
+                                        <TableCell className="text-slate-600 text-xs">{emp.department}</TableCell>
+                                        <TableCell>
+                                            <div className="flex flex-col gap-1 w-32">
+                                                <div className="flex items-center justify-between text-xs">
+                                                    <span className="text-slate-500 font-medium">Progression</span>
+                                                    <span className={emp.onboardingProgress === 100 ? 'text-[#008000] font-bold' : 'text-slate-700 font-medium'}>{emp.onboardingProgress}%</span>
+                                                </div>
+                                                <div className="w-full bg-muted rounded-full h-1.5 border border-muted/50 overflow-hidden">
+                                                    <div
+                                                        className={`h-full rounded-full transition-all duration-500 ${emp.onboardingProgress === 100 ? 'bg-[#008000]' : 'bg-[#002B7F]'}`}
+                                                        style={{ width: `${emp.onboardingProgress}%` }}
+                                                    />
+                                                </div>
+                                            </div>
+                                        </TableCell>
+                                        <TableCell>
+                                            <RequirePermission permission="employees:edit" fallback={<span className="text-slate-600 font-medium text-xs">{roleLabels[emp.systemRole] || emp.systemRole}</span>}>
+                                                <select
+                                                    value={emp.systemRole}
+                                                    onChange={(e) => handleRoleChange(emp.id, e.target.value)}
+                                                    className="flex h-8 w-full max-w-[140px] rounded-md border border-slate-200 bg-white px-2 py-1 text-xs focus:border-[#002B7F] focus:outline-none focus:ring-1 focus:ring-[#002B7F] font-medium text-slate-700"
+                                                >
+                                                    <option value="Administrator">Administrateur</option>
+                                                    <option value="HR">RH</option>
+                                                    <option value="Employee">Employé</option>
+                                                    <option value="Social Worker">Assistante Sociale</option>
+                                                </select>
+                                            </RequirePermission>
+                                        </TableCell>
+                                        <TableCell>
+                                            <Badge variant={emp.status === 'Actif' ? 'success' : emp.status === 'En congé' ? 'warning' : 'destructive'}>
+                                                {emp.status}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="pr-4">
+                                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => openContextMenu(e, emp)}>
+                                                <MoreHorizontal size={16} />
+                                            </Button>
+                                        </TableCell>
+                                    </TableRow>
+                                    );
+                                })
+                            )}
                         </TableBody>
                     </Table>
+                    </div>
+
+                    {/* Barre de pagination */}
+                    {!isLoading && filteredEmployees.length > 0 && (
+                        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-slate-100 bg-slate-50/40 text-xs text-slate-600">
+                            <div className="flex items-center gap-3">
+                                <span>
+                                    Affichage <strong className="text-slate-900">{pageSize === 0 ? 1 : (safePage - 1) * pageSize + 1}–{pageSize === 0 ? filteredEmployees.length : Math.min(safePage * pageSize, filteredEmployees.length)}</strong> sur <strong className="text-slate-900">{filteredEmployees.length}</strong> collaborateurs
+                                </span>
+                                <select
+                                    value={pageSize}
+                                    onChange={e => setPageSize(Number(e.target.value))}
+                                    aria-label="Lignes par page"
+                                    className="h-7 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 focus:border-[#002B7F] focus:outline-none"
+                                >
+                                    <option value={20}>20 / page</option>
+                                    <option value={50}>50 / page</option>
+                                    <option value={100}>100 / page</option>
+                                    <option value={0}>Tous</option>
+                                </select>
+                            </div>
+                            {totalPages > 1 && (
+                                <div className="flex items-center gap-1">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="h-7 px-2 rounded-lg text-xs"
+                                        disabled={safePage <= 1}
+                                        onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                                    >
+                                        <ChevronLeft className="h-3.5 w-3.5" /> Précédent
+                                    </Button>
+                                    <span className="px-2.5 font-semibold text-slate-700">
+                                        Page {safePage} / {totalPages}
+                                    </span>
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="h-7 px-2 rounded-lg text-xs"
+                                        disabled={safePage >= totalPages}
+                                        onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                                    >
+                                        Suivant <ChevronRight className="h-3.5 w-3.5" />
+                                    </Button>
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </CardContent>
             </Card>
-        </div >
+        </div>
     );
 }
