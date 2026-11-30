@@ -8,8 +8,9 @@ import { useAuth } from '../context/AuthContext';
 import { 
     Download, PlayCircle, FileText, CheckCircle2, Search, UserCheck, 
     Eye, PiggyBank, Calculator, Briefcase, AlertCircle, Save, Sparkles,
-    Banknote, Receipt, Clock, XCircle, CheckCheck, Filter, Landmark, ShieldAlert
-, Send, Copy, X} from 'lucide-react';
+    Banknote, Receipt, Clock, XCircle, CheckCheck, Filter, Landmark, ShieldAlert,
+    Send, Copy, X, ChevronLeft, ChevronRight
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../lib/api';
 import { cn } from '@/lib/utils';
@@ -50,6 +51,35 @@ export function Payroll() {
 
     // Payroll variables form for HR (employeeId -> {variables})
     const [payrollVariables, setPayrollVariables] = useState({});
+    // Recherche, filtre département et pagination EVP (évite 1000+ inputs simultanés dans le DOM)
+    const [evpSearch, setEvpSearch] = useState('');
+    const [evpDept, setEvpDept] = useState('ALL');
+    const [evpPage, setEvpPage] = useState(1);
+    const [evpPageSize, setEvpPageSize] = useState(20);
+
+    const evpDepartments = useMemo(() => {
+        const set = new Set();
+        employees.forEach(e => { if (e.department) set.add(e.department); });
+        return Array.from(set).sort((a, b) => a.localeCompare(b, 'fr'));
+    }, [employees]);
+
+    const filteredEvpEmployees = useMemo(() => {
+        const norm = (s = '') => s.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        const q = norm(evpSearch.trim());
+        return employees.filter(emp => {
+            if (evpDept !== 'ALL' && emp.department !== evpDept) return false;
+            if (!q) return true;
+            return norm(`${emp.firstName || ''} ${emp.lastName || ''} ${emp.positionTitle || ''} ${emp.department || ''} ${emp.matricule || ''}`).includes(q);
+        });
+    }, [employees, evpSearch, evpDept]);
+
+    const totalEvpPages = evpPageSize === 0 ? 1 : Math.max(1, Math.ceil(filteredEvpEmployees.length / evpPageSize));
+    const safeEvpPage = Math.min(evpPage, totalEvpPages);
+    const paginatedEvpEmployees = useMemo(() => {
+        if (evpPageSize === 0) return filteredEvpEmployees;
+        const start = (safeEvpPage - 1) * evpPageSize;
+        return filteredEvpEmployees.slice(start, start + evpPageSize);
+    }, [filteredEvpEmployees, safeEvpPage, evpPageSize]);
     // Écarts rendus par le serveur au lancement : salaire saisi différent de la
     // référence, ou salarié sans aucun salaire connu (non payé).
     const [ecarts, setEcarts] = useState([]);
@@ -696,9 +726,43 @@ export function Payroll() {
                         )}
 
                         <Card className="border-slate-200/80 bg-white shadow-sm overflow-hidden">
-                            <CardHeader className="py-4 border-b border-slate-100 bg-slate-50/50">
-                                <CardTitle className="text-sm font-bold text-slate-800">Saisie des Éléments Variables de Paie (EVP)</CardTitle>
-                                <CardDescription>Congés sans solde et heures supplémentaires sont proposés d'après les congés validés et les pointages. Chaque valeur reste modifiable.</CardDescription>
+                            <CardHeader className="py-4 border-b border-slate-100 bg-slate-50/50 space-y-3">
+                                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                                    <div>
+                                        <div className="flex items-center gap-2">
+                                            <CardTitle className="text-sm font-bold text-slate-800">Saisie des Éléments Variables de Paie (EVP)</CardTitle>
+                                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#002B7F]/10 text-[#002B7F]">
+                                                {filteredEvpEmployees.length}{filteredEvpEmployees.length !== employees.length ? ` / ${employees.length}` : ''}
+                                            </span>
+                                        </div>
+                                        <CardDescription>Congés sans solde et heures supplémentaires sont proposés d'après les congés validés et les pointages. Chaque valeur reste modifiable.</CardDescription>
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <div className="relative w-full sm:w-60">
+                                            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                                            <input
+                                                type="text"
+                                                value={evpSearch}
+                                                onChange={(e) => { setEvpSearch(e.target.value); setEvpPage(1); }}
+                                                placeholder="Rechercher un salarié..."
+                                                className="w-full h-8 pl-8 pr-7 rounded-xl border border-slate-200 bg-white text-xs focus:border-[#002B7F] focus:outline-none focus:ring-1 focus:ring-[#002B7F]"
+                                            />
+                                            {evpSearch && (
+                                                <button type="button" onClick={() => { setEvpSearch(''); setEvpPage(1); }} className="absolute right-2 top-2 text-slate-400 hover:text-slate-700">
+                                                    <X className="h-3.5 w-3.5" />
+                                                </button>
+                                            )}
+                                        </div>
+                                        <select
+                                            value={evpDept}
+                                            onChange={(e) => { setEvpDept(e.target.value); setEvpPage(1); }}
+                                            className="h-8 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 focus:border-[#002B7F] focus:outline-none"
+                                        >
+                                            <option value="ALL">Tous départements ({evpDepartments.length})</option>
+                                            {evpDepartments.map(d => <option key={d} value={d}>{d}</option>)}
+                                        </select>
+                                    </div>
+                                </div>
                             </CardHeader>
                             <CardContent className="p-0 overflow-x-auto">
                                 <Table>
@@ -713,7 +777,7 @@ export function Payroll() {
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody className="text-xs">
-                                        {employees.map(emp => (
+                                        {paginatedEvpEmployees.map(emp => (
                                             <TableRow key={emp.id} className="hover:bg-slate-50/30">
                                                 <td className="p-4 font-bold text-slate-800">
                                                     <div>{emp.firstName} {emp.lastName}</div>
@@ -809,8 +873,44 @@ export function Payroll() {
                                                 </td>
                                             </TableRow>
                                         ))}
+                                        {paginatedEvpEmployees.length === 0 && (
+                                            <TableRow>
+                                                <TableCell colSpan={6} className="text-center py-8 text-slate-500">
+                                                    Aucun collaborateur ne correspond à ce filtre.
+                                                </TableCell>
+                                            </TableRow>
+                                        )}
                                     </TableBody>
                                 </Table>
+                                {filteredEvpEmployees.length > 0 && (
+                                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-slate-100 bg-slate-50/40 text-xs text-slate-600">
+                                        <div className="flex items-center gap-3">
+                                            <span>
+                                                Affichage <strong className="text-slate-900">{evpPageSize === 0 ? 1 : (safeEvpPage - 1) * evpPageSize + 1}–{evpPageSize === 0 ? filteredEvpEmployees.length : Math.min(safeEvpPage * evpPageSize, filteredEvpEmployees.length)}</strong> sur <strong className="text-slate-900">{filteredEvpEmployees.length}</strong> collaborateurs (vos saisies sont conservées entre les pages)
+                                            </span>
+                                            <select
+                                                value={evpPageSize}
+                                                onChange={(e) => { setEvpPageSize(Number(e.target.value)); setEvpPage(1); }}
+                                                className="h-7 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700"
+                                            >
+                                                <option value={20}>20 / page</option>
+                                                <option value={50}>50 / page</option>
+                                                <option value={0}>Tous</option>
+                                            </select>
+                                        </div>
+                                        {totalEvpPages > 1 && (
+                                            <div className="flex items-center gap-1.5">
+                                                <Button variant="outline" size="sm" className="h-7 px-2 text-xs" disabled={safeEvpPage <= 1} onClick={() => setEvpPage(p => Math.max(1, p - 1))}>
+                                                    <ChevronLeft className="h-3.5 w-3.5" /> Précédent
+                                                </Button>
+                                                <span className="px-2 font-semibold text-slate-700">Page {safeEvpPage} / {totalEvpPages}</span>
+                                                <Button variant="outline" size="sm" className="h-7 px-2 text-xs" disabled={safeEvpPage >= totalEvpPages} onClick={() => setEvpPage(p => Math.min(totalEvpPages, p + 1))}>
+                                                    Suivant <ChevronRight className="h-3.5 w-3.5" />
+                                                </Button>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
                             </CardContent>
                         </Card>
                     </div>
