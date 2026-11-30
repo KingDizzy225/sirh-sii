@@ -29,7 +29,7 @@ import { LanguageSwitcher } from '../LanguageSwitcher';
  * (Dossiers pliables/dépliables) avec recherche instantanée, badges de comptage
  * et ouverture automatique du dossier correspondant à la page consultée.
  */
-const getAllNavItems = (t) => [
+export const getAllNavItems = (t) => [
     // ══════════════════════════════════════════════════════════════════
     // ── ACCUEIL ──
     // ══════════════════════════════════════════════════════════════════
@@ -254,6 +254,11 @@ const getAllNavItems = (t) => [
     { name: 'Canal d\'Alerte & Éthique', path: '/ethics', icon: ShieldAlert, domain: 'Intelligence RH', category: 'Climat Social, QVT & Éthique', permission: 'dashboard:view' }
 ];
 
+const normalizeSearch = (str = '') =>
+    String(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+const DEFAULT_FAVORITES = ['/org-chart', '/employees', '/payroll', '/leaves'];
+
 export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accueil' }) {
     const location = useLocation();
     const { user, logout } = useAuth();
@@ -262,36 +267,85 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
 
     const [recherche, setRecherche] = useState('');
     const [openCategories, setOpenCategories] = useState({});
+    const [favorites, setFavorites] = useState(() => {
+        try {
+            const saved = localStorage.getItem('sirh_nav_favorites');
+            return saved ? JSON.parse(saved) : DEFAULT_FAVORITES;
+        } catch {
+            return DEFAULT_FAVORITES;
+        }
+    });
+    const [recents, setRecents] = useState(() => {
+        try {
+            const saved = localStorage.getItem('sirh_nav_recents');
+            return saved ? JSON.parse(saved) : [];
+        } catch {
+            return [];
+        }
+    });
 
     const allItems = useMemo(() => getAllNavItems(t), [t]);
 
-    // Filtrage des éléments selon le rôle et le domaine actif
-    const navItems = useMemo(() => {
-        return allItems.filter(item => {
-            if (item.domain !== currentDomain) return false;
+    // Enregistrer les 4 dernières pages consultées
+    useEffect(() => {
+        if (!location.pathname || location.pathname === '/login') return;
+        const exists = allItems.some(i => i.path === location.pathname);
+        if (!exists) return;
+        setRecents(prev => {
+            const next = [location.pathname, ...prev.filter(p => p !== location.pathname)].slice(0, 4);
+            try { localStorage.setItem('sirh_nav_recents', JSON.stringify(next)); } catch {}
+            return next;
+        });
+    }, [location.pathname, allItems]);
 
+    const toggleFavorite = (e, path) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setFavorites(prev => {
+            const next = prev.includes(path) ? prev.filter(p => p !== path) : [path, ...prev].slice(0, 8);
+            try { localStorage.setItem('sirh_nav_favorites', JSON.stringify(next)); } catch {}
+            return next;
+        });
+    };
+
+    // Filtrage par rôle uniquement (pour la recherche globale multi-domaines)
+    const roleAllowedItems = useMemo(() => {
+        return allItems.filter(item => {
             if (userRole === 'EMPLOYEE') {
                 return item.domain === 'Mon Espace' || item.domain === 'Accueil';
             } else if (userRole === 'MANAGER') {
-                return item.manager === true;
+                return item.manager === true || item.domain === 'Accueil';
             } else {
-                // HR / ADMIN
-                if (item.permission === 'settings:view' && userRole !== 'ADMIN') return false;
-                if (item.permission === 'payroll:view' && userRole !== 'ADMIN' && userRole !== 'HR') return false;
+                if (item.permission === 'settings:view' && userRole !== 'ADMIN' && userRole !== 'Administrator') return false;
+                if (item.permission === 'payroll:view' && !['ADMIN', 'Administrator', 'HR'].includes(userRole)) return false;
                 return true;
             }
         });
-    }, [allItems, currentDomain, userRole]);
+    }, [allItems, userRole]);
 
-    // Filtrage dynamique avec la recherche
+    // Filtrage par domaine actif
+    const navItems = useMemo(() => {
+        return roleAllowedItems.filter(item => item.domain === currentDomain);
+    }, [roleAllowedItems, currentDomain]);
+
+    // Recherche TRANSVERSALE multi-domaines (sans accents) dès que l'utilisateur saisit un mot
     const itemsFiltres = useMemo(() => {
-        if (!recherche.trim()) return navItems;
-        const q = recherche.toLowerCase();
-        return navItems.filter(item => 
-            item.name.toLowerCase().includes(q) || 
-            (item.category && item.category.toLowerCase().includes(q))
+        const q = normalizeSearch(recherche.trim());
+        if (!q) return navItems;
+        return roleAllowedItems.filter(item =>
+            normalizeSearch(`${item.name} ${item.category || ''} ${item.domain || ''}`).includes(q)
         );
-    }, [navItems, recherche]);
+    }, [navItems, roleAllowedItems, recherche]);
+
+    const favoriteItems = useMemo(
+        () => favorites.map(p => roleAllowedItems.find(i => i.path === p)).filter(Boolean),
+        [favorites, roleAllowedItems]
+    );
+
+    const recentItems = useMemo(
+        () => recents.filter(p => p !== location.pathname).map(p => roleAllowedItems.find(i => i.path === p)).filter(Boolean).slice(0, 3),
+        [recents, location.pathname, roleAllowedItems]
+    );
 
     // Regroupement par Catégorie (Pôle thématique)
     const groupedItems = useMemo(() => {
@@ -354,7 +408,7 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
             {/* Entête du Domaine Actuel */}
             <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5 bg-slate-50/80 shrink-0">
                 <div className="flex items-center gap-2.5 text-slate-900">
-                    <span className="p-1.5 rounded-lg bg-blue-600 text-white shadow-xs">
+                    <span className="p-1.5 rounded-lg bg-[#002B7F] text-white shadow-xs">
                         <Grid size={16} />
                     </span>
                     <div>
@@ -362,60 +416,118 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                             {currentDomain}
                         </h2>
                         <span className="text-[10px] text-slate-500 font-medium">
-                            {navItems.length} modules disponibles
+                            {navItems.length} modules • {roleAllowedItems.length} au total
                         </span>
                     </div>
                 </div>
-                <span className="text-[10px] font-black bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200">
-                    V5.0
+                <span className="text-[10px] font-black bg-emerald-50 text-[#008000] px-2 py-0.5 rounded-full border border-emerald-200">
+                    PRO
                 </span>
             </div>
 
-            {/* Barre de Recherche Rapide & Contrôles */}
-            {currentDomain !== 'Accueil' && (
-                <div className="p-3 border-b border-slate-100 bg-white space-y-2">
-                    <div className="relative">
-                        <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
-                        <input
-                            type="text"
-                            placeholder="Rechercher un module..."
-                            value={recherche}
-                            onChange={(e) => setRecherche(e.target.value)}
-                            className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all"
-                        />
-                        {recherche && (
-                            <button 
-                                onClick={() => setRecherche('')} 
-                                className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 p-0.5"
-                            >
-                                <X className="h-3 w-3" />
-                            </button>
-                        )}
-                    </div>
+            {/* Barre de Recherche Globale Multi-Domaines (toujours visible) */}
+            <div className="p-3 border-b border-slate-100 bg-white space-y-2">
+                <div className="relative">
+                    <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                    <input
+                        type="text"
+                        placeholder="Rechercher dans tous les modules..."
+                        value={recherche}
+                        onChange={(e) => setRecherche(e.target.value)}
+                        className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#002B7F]/30 focus:border-[#002B7F] focus:bg-white transition-all"
+                    />
+                    {recherche && (
+                        <button 
+                            onClick={() => setRecherche('')} 
+                            className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 p-0.5"
+                        >
+                            <X className="h-3 w-3" />
+                        </button>
+                    )}
+                </div>
 
+                {currentDomain !== 'Accueil' && !recherche.trim() && (
                     <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
                         <span>{categoriesList.length} pôles thématiques</span>
                         <div className="flex gap-2">
                             <button 
                                 onClick={toutDeplier}
-                                className="hover:text-blue-600 font-medium transition-colors cursor-pointer"
+                                className="hover:text-[#002B7F] font-semibold transition-colors cursor-pointer"
                             >
                                 Déplier
                             </button>
                             <span>·</span>
                             <button 
                                 onClick={toutReplier}
-                                className="hover:text-blue-600 font-medium transition-colors cursor-pointer"
+                                className="hover:text-[#002B7F] font-semibold transition-colors cursor-pointer"
                             >
                                 Replier
                             </button>
                         </div>
                     </div>
-                </div>
-            )}
+                )}
+            </div>
 
-            {/* Arborescence de Navigation Mutualisée (Pôles Thématiques) */}
+            {/* Arborescence de Navigation Mutualisée (Favoris + Récents + Pôles) */}
             <nav className="flex-1 px-2.5 py-3 overflow-y-auto custom-scrollbar space-y-2">
+                {/* Bloc Accès Rapide : Favoris épinglés & Récents (hors recherche) */}
+                {!recherche.trim() && favoriteItems.length > 0 && (
+                    <div className="mb-3 pb-2.5 border-b border-slate-100 space-y-1">
+                        <div className="px-2 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                            <span className="flex items-center gap-1"><Star size={11} className="text-amber-500 fill-amber-400" /> Favoris Épinglés</span>
+                            <span>{favoriteItems.length}</span>
+                        </div>
+                        {favoriteItems.map((item) => {
+                            const isActive = location.pathname === item.path;
+                            return (
+                                <Link
+                                    key={`fav-${item.path}`}
+                                    to={item.path}
+                                    onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
+                                    className={cn(
+                                        'flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all group',
+                                        isActive
+                                            ? 'bg-[#002B7F] text-white shadow-xs'
+                                            : 'text-slate-700 hover:bg-slate-100'
+                                    )}
+                                >
+                                    <div className="flex items-center gap-2 truncate">
+                                        <item.icon className={cn('h-3.5 w-3.5 shrink-0', isActive ? 'text-white' : 'text-[#002B7F]')} />
+                                        <span className="truncate">{item.name}</span>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={(e) => toggleFavorite(e, item.path)}
+                                        title="Retirer des favoris"
+                                        className={cn('opacity-0 group-hover:opacity-100 transition-opacity p-0.5', isActive ? 'text-amber-300' : 'text-amber-500')}
+                                    >
+                                        <Star size={11} className="fill-current" />
+                                    </button>
+                                </Link>
+                            );
+                        })}
+                        {recentItems.length > 0 && (
+                            <div className="pt-1.5">
+                                <div className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1">
+                                    <Clock size={10} /> Récents
+                                </div>
+                                <div className="flex flex-wrap gap-1 px-1.5">
+                                    {recentItems.map((item) => (
+                                        <Link
+                                            key={`rec-${item.path}`}
+                                            to={item.path}
+                                            onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
+                                            className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-[#002B7F] text-slate-600 truncate max-w-[120px] transition-colors"
+                                            title={item.name}
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                )}
                 {itemsFiltres.length === 0 ? (
                     <div className="text-center text-slate-400 text-xs py-8 space-y-1">
                         <Search className="h-5 w-5 mx-auto text-slate-300" />
@@ -431,8 +543,8 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                     </div>
                 ) : null}
 
-                {/* Si Accueil : Affichage direct sans accordéon */}
-                {currentDomain === 'Accueil' ? (
+                {/* Si Accueil (et aucune recherche globale active) : Affichage direct sans accordéon */}
+                {currentDomain === 'Accueil' && !recherche.trim() ? (
                     <div className="space-y-1">
                         {itemsFiltres.map((item) => {
                             const isActive = location.pathname === item.path;
@@ -506,26 +618,42 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                     <div className="px-2 pb-2 pt-1 space-y-0.5 border-t border-slate-100/80 bg-slate-50/40">
                                         {itemsInCat.map((item) => {
                                             const isActive = location.pathname === item.path;
+                                            const isFav = favorites.includes(item.path);
 
                                             return (
                                                 <Link
-                                                    key={item.name}
+                                                    key={`${item.domain}-${item.name}`}
                                                     to={item.path}
                                                     onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
                                                     className={cn(
-                                                        'flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all group',
+                                                        'flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all group',
                                                         isActive
-                                                            ? 'bg-blue-600 text-white font-bold shadow-xs'
+                                                            ? 'bg-[#002B7F] text-white font-bold shadow-xs'
                                                             : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-xs'
                                                     )}
                                                 >
-                                                    <item.icon
+                                                    <div className="flex items-center gap-2.5 min-w-0">
+                                                        <item.icon
+                                                            className={cn(
+                                                                'h-3.5 w-3.5 shrink-0 transition-colors',
+                                                                isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#002B7F]'
+                                                            )}
+                                                        />
+                                                        <span className="truncate">{item.name}</span>
+                                                    </div>
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => toggleFavorite(e, item.path)}
+                                                        title={isFav ? 'Retirer des favoris' : 'Épingler dans mes favoris'}
                                                         className={cn(
-                                                            'h-3.5 w-3.5 shrink-0 transition-colors',
-                                                            isActive ? 'text-white' : 'text-slate-400 group-hover:text-blue-600'
+                                                            'p-0.5 rounded transition-opacity shrink-0',
+                                                            isFav
+                                                                ? 'opacity-100 text-amber-400'
+                                                                : 'opacity-0 group-hover:opacity-100 text-slate-300 hover:text-amber-500'
                                                         )}
-                                                    />
-                                                    <span className="truncate">{item.name}</span>
+                                                    >
+                                                        <Star size={11} className={isFav ? 'fill-current' : ''} />
+                                                    </button>
                                                 </Link>
                                             );
                                         })}

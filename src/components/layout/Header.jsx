@@ -3,10 +3,12 @@ import {
     Search, Bell, Menu, ChevronDown, LogOut, Check, Users, Sparkles, 
     Plus, ShieldCheck, Zap, Calendar, FileText, UserPlus, Clock, ArrowRight
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { NotificationCenter } from '../NotificationCenter';
 import { ServerStatus } from '../ui/ServerStatus';
+import { getAllNavItems } from './Sidebar';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -15,10 +17,22 @@ const getDomainsForRole = () => ['Accueil', 'Employés', 'Pilotage RH', 'Intelli
 export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
     const { user, logout, token } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
+    const { t } = useTranslation();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isNotifOpen, setIsNotifOpen] = useState(false);
     const [isQuickActionOpen, setIsQuickActionOpen] = useState(false);
     const [notifications, setNotifications] = useState([]);
+
+    // Synchronisation automatique du domaine actif dans le Header quand l'utilisateur
+    // ouvre une page d'un autre domaine via ⌘K, un favori ou un lien direct
+    useEffect(() => {
+        const items = getAllNavItems(t);
+        const match = items.find((i) => i.path === location.pathname);
+        if (match && match.domain && match.domain !== currentDomain && setCurrentDomain) {
+            setCurrentDomain(match.domain);
+        }
+    }, [location.pathname, t, setCurrentDomain]);
 
     useEffect(() => {
         if (token) {
