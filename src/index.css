@@ -161,6 +161,16 @@
 }
 
 
+/* Respect de la préférence système de réduction des animations (Accessibilité WCAG) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ------------------------------------------------------------------
    Mode Impression A4 Professionnel (@media print)
    Masque automatiquement le Header, la Sidebar, le fil d'Ariane et

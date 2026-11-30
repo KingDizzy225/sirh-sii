@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-    Search, X, User, ArrowRight, CornerDownLeft, Sparkles, Building2
+    Search, X, User, ArrowRight, CornerDownLeft, Sparkles, Building2,
+    Zap, Plus, Calendar, Banknote, Network, Printer
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,35 @@ import { prefetchRoute } from '../lib/routePrefetch';
 
 const normalizeText = (str = '') =>
     String(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+// Score flou (fuzzy) : correspondance exacte > sous-chaîne > sous-séquence tolérante
+function fuzzyScore(haystack, query) {
+    if (!query) return 1;
+    if (haystack.includes(query)) return 100 - haystack.indexOf(query) * 0.1;
+    let hi = 0;
+    let qi = 0;
+    let consecutive = 0;
+    let score = 0;
+    while (hi < haystack.length && qi < query.length) {
+        if (haystack[hi] === query[qi]) {
+            consecutive += 1;
+            score += 2 + consecutive;
+            qi += 1;
+        } else {
+            consecutive = 0;
+        }
+        hi += 1;
+    }
+    return qi === query.length ? score : 0;
+}
+
+const QUICK_ACTIONS = [
+    { id: 'act-emp', title: 'Ajouter / Gérer les Collaborateurs', category: 'Action rapide › Annuaire', path: '/employees', icon: Plus, isAction: true },
+    { id: 'act-leave', title: 'Poser ou valider un Congé', category: 'Action rapide › Absences', path: '/leaves', icon: Calendar, isAction: true },
+    { id: 'act-pay', title: 'Lancer ou vérifier la Paie du mois', category: 'Action rapide › Paie CI', path: '/payroll', icon: Banknote, isAction: true },
+    { id: 'act-org', title: 'Ouvrir l’Organigramme Complet', category: 'Action rapide › Organisation', path: '/org-chart', icon: Network, isAction: true },
+    { id: 'act-print', title: 'Imprimer l’écran actuel (Format A4)', category: 'Action rapide › Document', action: () => window.print(), icon: Printer, isAction: true }
+];
 
 export function CommandCenter() {
     const [isOpen, setIsOpen] = useState(false);
@@ -47,7 +77,7 @@ export function CommandCenter() {
             data: emp
         }));
 
-        return [...navModules, ...empItems];
+        return [...QUICK_ACTIONS, ...navModules, ...empItems];
     }, [t, salaries]);
 
     useEffect(() => {
@@ -76,20 +106,25 @@ export function CommandCenter() {
 
     const filteredItems = useMemo(() => {
         const scoped = scope === 'MODULES'
-            ? allItems.filter((i) => !i.isEmployee)
+            ? allItems.filter((i) => !i.isEmployee && !i.isAction)
             : scope === 'EMPLOYEES'
             ? allItems.filter((i) => i.isEmployee)
             : allItems;
         const q = normalizeText(query.trim());
         if (!q) return scoped.slice(0, 18);
         return scoped
-            .filter((item) => {
+            .map((item) => {
+                const titleNorm = normalizeText(item.title);
                 const hay = normalizeText(
-                    `${item.title} ${item.category} ${item.path} ${item.data?.department || ''} ${item.data?.positionTitle || ''} ${item.data?.email || ''}`
+                    `${item.title} ${item.category} ${item.path || ''} ${item.data?.department || ''} ${item.data?.positionTitle || ''} ${item.data?.email || ''}`
                 );
-                return hay.includes(q);
+                const s = Math.max(fuzzyScore(titleNorm, q) * 1.5, fuzzyScore(hay, q));
+                return { item, score: s };
             })
-            .slice(0, 30);
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 30)
+            .map((x) => x.item);
     }, [allItems, query, scope]);
 
     useEffect(() => {
@@ -105,8 +140,12 @@ export function CommandCenter() {
 
     const handleSelect = (item) => {
         if (!item) return;
-        navigate(item.path);
         setIsOpen(false);
+        if (typeof item.action === 'function') {
+            setTimeout(() => item.action(), 80);
+            return;
+        }
+        if (item.path) navigate(item.path);
     };
 
     const onKeyDown = (e) => {

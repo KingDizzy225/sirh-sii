@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const zlib = require('zlib');
+const crypto = require('crypto');
 
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
@@ -31,19 +32,30 @@ app.disable('x-powered-by');
 app.use(helmet()); // Protect HTTP headers
 
 // Éviter la mise en cache intermédiaire des données RH/Paie sensibles
-// + Compression Gzip native (zlib) pour les réponses JSON > 1 Ko (-80% bande passante 4G)
+// + Correlation ID (X-Request-Id) + Timeout 25s + Compression Brotli / Gzip native (> 1 Ko)
 app.use('/api', (req, res, next) => {
+    const reqId = req.headers['x-request-id'] || crypto.randomUUID();
+    req.requestId = reqId;
+    res.setHeader('X-Request-Id', reqId);
     res.setHeader('Cache-Control', 'no-store');
+    req.setTimeout(25000);
+
     const acceptEncoding = req.headers['accept-encoding'] || '';
-    if (acceptEncoding.includes('gzip')) {
+    const useBrotli = acceptEncoding.includes('br') && typeof zlib.brotliCompress === 'function';
+    const useGzip = !useBrotli && acceptEncoding.includes('gzip');
+
+    if (useBrotli || useGzip) {
         const origJson = res.json.bind(res);
         res.json = (body) => {
             const payload = Buffer.from(JSON.stringify(body), 'utf8');
             if (payload.length < 1024) return origJson(body);
-            zlib.gzip(payload, (err, compressed) => {
+            const compress = useBrotli
+                ? (buf, cb) => zlib.brotliCompress(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }, cb)
+                : zlib.gzip;
+            compress(payload, (err, compressed) => {
                 if (err) return origJson(body);
                 res.setHeader('Content-Type', 'application/json; charset=utf-8');
-                res.setHeader('Content-Encoding', 'gzip');
+                res.setHeader('Content-Encoding', useBrotli ? 'br' : 'gzip');
                 res.setHeader('Vary', 'Accept-Encoding');
                 res.send(compressed);
             });

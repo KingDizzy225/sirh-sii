@@ -1,15 +1,16 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Papa from 'papaparse';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Badge } from '../components/ui/badge';
-import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ArrowUpDown, RotateCcw, MoreHorizontal, Plus, Trash2, Pencil, Eye, UserX, Sparkles } from 'lucide-react';
+import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ArrowUpDown, RotateCcw, MoreHorizontal, Plus, Trash2, Pencil, Eye, UserX, Sparkles, Copy } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RequirePermission } from '../components/auth/ProtectedRoute';
 import { api } from '../lib/api.js';
+import { useDebounce } from '../hooks/useDebounce';
 
 const normalizeText = (str) =>
     (str || '')
@@ -27,25 +28,47 @@ const roleLabels = {
 
 export function Employees() {
     const navigate = useNavigate();
+    const [searchParams, setSearchParams] = useSearchParams();
     const [employees, setEmployees] = useState([]);
     const [notification, setNotification] = useState(null);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [selectedEmployees, setSelectedEmployees] = useState([]);
-    const [searchQuery, setSearchQuery] = useState('');
-    const [departmentFilter, setDepartmentFilter] = useState('ALL');
-    const [statusFilter, setStatusFilter] = useState('ALL');
+    const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
+    const debouncedSearch = useDebounce(searchQuery, 180);
+    const [departmentFilter, setDepartmentFilter] = useState(() => searchParams.get('dept') || 'ALL');
+    const [statusFilter, setStatusFilter] = useState(() => searchParams.get('status') || 'ALL');
     const [sortConfig, setSortConfig] = useState({ key: 'name', dir: 'asc' });
-    const [currentPage, setCurrentPage] = useState(1);
+    const [currentPage, setCurrentPage] = useState(() => Math.max(1, Number(searchParams.get('page')) || 1));
     const [pageSize, setPageSize] = useState(20);
+    const [copiedValue, setCopiedValue] = useState(null);
     const [contextMenu, setContextMenu] = useState(null); // { emp, x, y }
     const [editModal, setEditModal] = useState(null); // employee being edited
     const [editForm, setEditForm] = useState({});
     const fileInputRef = useRef(null);
 
+    const copyToClipboard = (e, value) => {
+        e.stopPropagation();
+        if (!value) return;
+        navigator.clipboard?.writeText(value).then(() => {
+            setCopiedValue(value);
+            setTimeout(() => setCopiedValue((prev) => (prev === value ? null : prev)), 1500);
+        }).catch(() => {});
+    };
+
+    // Synchronisation des filtres actifs dans l'URL (partageable & rechargement conservé)
+    useEffect(() => {
+        const next = new URLSearchParams();
+        if (debouncedSearch.trim()) next.set('q', debouncedSearch.trim());
+        if (departmentFilter !== 'ALL') next.set('dept', departmentFilter);
+        if (statusFilter !== 'ALL') next.set('status', statusFilter);
+        if (currentPage > 1) next.set('page', String(currentPage));
+        setSearchParams(next, { replace: true });
+    }, [debouncedSearch, departmentFilter, statusFilter, currentPage, setSearchParams]);
+
     useEffect(() => {
         setCurrentPage(1);
-    }, [searchQuery, departmentFilter, statusFilter, pageSize]);
+    }, [debouncedSearch, departmentFilter, statusFilter, pageSize]);
 
     const departments = useMemo(() => {
         const set = new Set();
@@ -93,7 +116,7 @@ export function Employees() {
     }, [employees, statusCounts]);
 
     const filteredEmployees = useMemo(() => {
-        const q = normalizeText(searchQuery.trim());
+        const q = normalizeText(debouncedSearch.trim());
         const list = employees.filter(emp => {
             if (departmentFilter !== 'ALL' && emp.department !== departmentFilter) return false;
             if (statusFilter !== 'ALL' && emp.status !== statusFilter) return false;
@@ -115,7 +138,7 @@ export function Employees() {
             const vb = (b[key] || '').toString();
             return va.localeCompare(vb, 'fr', { sensitivity: 'base' }) * factor;
         });
-    }, [employees, searchQuery, departmentFilter, statusFilter, sortConfig]);
+    }, [employees, debouncedSearch, departmentFilter, statusFilter, sortConfig]);
 
     const totalPages = pageSize === 0 ? 1 : Math.max(1, Math.ceil(filteredEmployees.length / pageSize));
     const safePage = Math.min(currentPage, totalPages);
@@ -307,6 +330,7 @@ export function Employees() {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            URL.revokeObjectURL(url);
             showNotification('Annuaire des employés exporté avec succès en CSV.');
         } catch (error) {
             console.error("Export error", error);
@@ -1067,8 +1091,13 @@ export function Employees() {
                                                     <div className="font-bold text-slate-900 group-hover:text-[#002B7F] group-hover:underline transition-colors flex items-center gap-1.5">
                                                         <span>{emp.name}</span>
                                                         {emp.matricule && (
-                                                            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 no-underline">
+                                                            <span
+                                                                onClick={(e) => copyToClipboard(e, emp.matricule)}
+                                                                title="Cliquer pour copier le matricule"
+                                                                className="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-[#002B7F] no-underline transition-colors cursor-copy"
+                                                            >
                                                                 {emp.matricule}
+                                                                {copiedValue === emp.matricule ? <Check size={9} className="text-[#008000]" /> : <Copy size={9} className="opacity-60" />}
                                                             </span>
                                                         )}
                                                     </div>

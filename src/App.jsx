@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useState, useEffect, useRef, useMemo } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PanelLeftClose, PanelLeftOpen, ChevronRight, Home, WifiOff, Wifi, ArrowUp } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronRight, Home, WifiOff, Wifi, ArrowUp } from 'lucide-react';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -298,8 +298,14 @@ const AppContent = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {
+    try { return localStorage.getItem('sirh_sidebar_collapsed') === 'true'; } catch { return false; }
+  });
   const [currentDomain, setCurrentDomain] = useState('Accueil');
+
+  useEffect(() => {
+    try { localStorage.setItem('sirh_sidebar_collapsed', String(isSidebarCollapsed)); } catch {}
+  }, [isSidebarCollapsed]);
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
   const [justReconnected, setJustReconnected] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -580,6 +586,28 @@ const AppContent = () => {
               </button>
 
               <div className="hidden md:block h-4 w-px bg-slate-200 shrink-0" />
+
+              {/* Navigation Historique Rapide (Précédent / Suivant) */}
+              <div className="hidden sm:inline-flex items-center gap-0.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => navigate(-1)}
+                  title="Page précédente"
+                  aria-label="Page précédente"
+                  className="p-1 rounded-md text-slate-400 hover:text-[#002B7F] hover:bg-blue-50 transition-colors"
+                >
+                  <ChevronLeft size={14} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate(1)}
+                  title="Page suivante"
+                  aria-label="Page suivante"
+                  className="p-1 rounded-md text-slate-400 hover:text-[#002B7F] hover:bg-blue-50 transition-colors"
+                >
+                  <ChevronRight size={14} />
+                </button>
+              </div>
 
               {/* Fil d'Ariane */}
               <nav aria-label="Fil d'Ariane" className="flex items-center gap-1.5 text-slate-500 truncate">
