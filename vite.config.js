@@ -2,9 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import path from 'path'
+import os from 'os'
 
 // https://vite.dev/config/
 export default defineConfig({
+  cacheDir: path.join(os.tmpdir(), 'vite-cache-sirh-sii'),
   plugins: [
     react(),
     VitePWA({
