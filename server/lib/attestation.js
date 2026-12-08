@@ -3,6 +3,7 @@ const prisma = require('../prismaClient');
 const apposition = require('./apposition');
 const identite = require('./identite');
 const paie = require('./paie');
+const { appliquerPapeterieSii, SII_NOM_OFFICIEL } = require('./papeterieSii');
 
 /**
  * Attestations de travail et de salaire.
@@ -83,19 +84,34 @@ async function elementsSalaire(employeeId, combien = MOIS_SALAIRE) {
  */
 async function composer(pdfDoc, { employe, type, signataire, registre, salaire = null }) {
     const modele = TYPES[type];
-    const societe = identite.nom();
+    const societe = SII_NOM_OFFICIEL;
+    const civilite = (employe.gender || '').toLowerCase().startsWith('f') ? 'Madame' : 'Monsieur';
+    const nomComplet = `${(employe.lastName || '').toUpperCase()} ${(employe.firstName || '').toUpperCase()}`.trim();
+    const dateEmbaucheLongue = employe.hireDate
+        ? new Date(employe.hireDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+        : 'une date non précisée';
 
-    pdfDoc.fontSize(20).fillColor('#2563eb').text(societe, { align: 'center' });
-    pdfDoc.moveDown();
-    pdfDoc.fontSize(16).fillColor('#0f172a').text(modele.titre, { align: 'center', underline: true });
-    pdfDoc.moveDown(2);
+    appliquerPapeterieSii(pdfDoc, { titre: modele.titre });
 
-    pdfDoc.fontSize(12).fillColor('#333333').text(`Nous soussignés, la direction de ${societe},`);
-    pdfDoc.moveDown();
-    pdfDoc.text(`Certifions par la présente que M./Mme ${employe.firstName} ${employe.lastName},`);
-    pdfDoc.text(`exerce la fonction de ${employe.positionTitle || employe.role}`
-        + `${employe.department ? ` au sein du département ${employe.department}` : ''}.`);
-    pdfDoc.text(`Date d'embauche : ${dateFr(employe.hireDate)}.`);
+    pdfDoc.font('Times-Roman').fontSize(12).fillColor('#000000')
+        .text('Nous, soussignés, la ', { continued: true, align: 'justify', lineGap: 5 })
+        .font('Times-Bold').text(`« ${societe}(SII) » 06 BP 207 Abidjan 06, `, { continued: true })
+        .font('Times-Roman').text('attestons par la présente que :');
+    pdfDoc.moveDown(1.4);
+
+    pdfDoc.font('Times-Bold').text(`${civilite} ${nomComplet}`, { continued: true, align: 'justify', lineGap: 5 })
+        .font('Times-Roman').text(' est embauché(e) dans notre société depuis le ', { continued: true })
+        .font('Times-Bold').text(`${dateEmbaucheLongue}. `, { continued: true })
+        .font('Times-Roman').text('Il/Elle exerce à ce jour en qualité de ', { continued: true })
+        .font('Times-Bold').text(`${employe.positionTitle || employe.role || 'Collaborateur'}`, { continued: true })
+        .font('Times-Roman').text(
+            `${employe.department ? ` au sein du département ${employe.department}` : ''}` +
+            `${employe.cnpsNumber ? `. Immatriculé(e) à la CNPS sous le numéro : ` : '.'}`,
+            { continued: Boolean(employe.cnpsNumber) }
+        );
+    if (employe.cnpsNumber) {
+        pdfDoc.font('Times-Bold').text(`${employe.cnpsNumber}.`);
+    }
 
     if (type === 'SALAIRE' && salaire) {
         pdfDoc.moveDown();

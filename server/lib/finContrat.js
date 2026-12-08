@@ -1,4 +1,5 @@
 const PDFDocument = require('pdfkit');
+const { appliquerPapeterieSii } = require('./papeterieSii');
 
 /**
  * Documents de fin de contrat.
@@ -66,16 +67,13 @@ const NATURES = {
 };
 const natureEnClair = (code) => NATURES[code] || (code ? code.toLowerCase().replace(/_/g, ' ') : null);
 
-/** En-tête commun : émetteur, ville et date, titre. */
+/** En-tête commun officiel SII : papeterie, encadré titre et date. */
 function entete(doc, titre) {
-    doc.fontSize(11).fillColor('#0f172a').text(organisation(), { align: 'left' });
-    doc.moveDown(2);
-    doc.fontSize(10).fillColor('#475569')
+    appliquerPapeterieSii(doc, { titre });
+    doc.font('Times-Roman').fontSize(10.5).fillColor('#334155')
        .text(`${ville()}, le ${dateFr(new Date())}`, { align: 'right' });
-    doc.moveDown(2);
-    doc.fontSize(15).fillColor('#0f172a').text(titre, { align: 'center' });
-    doc.moveDown(2);
-    doc.fontSize(11).fillColor('#1e293b');
+    doc.moveDown(1.5);
+    doc.font('Times-Roman').fontSize(11.5).fillColor('#000000');
 }
 
 const paragraphe = (doc, texte, options = {}) => {

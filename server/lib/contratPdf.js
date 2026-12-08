@@ -1,4 +1,5 @@
 const PDFDocument = require('pdfkit');
+const { appliquerPapeterieSii } = require('./papeterieSii');
 
 /**
  * Contrat de travail en PDF, signé côté employeur.
@@ -75,15 +76,13 @@ function ecrireContrat(doc, options) {
     const { employe, contractType, reference } = options;
     const nom = `${employe.firstName} ${employe.lastName}`;
 
-    doc.fontSize(16).fillColor('#0f172a')
-       .text(`CONTRAT DE TRAVAIL (${contractType})`, { align: 'center' });
-    doc.moveDown(0.3);
-    doc.fontSize(8).fillColor('#64748b')
-       .text(`Référence : ${reference}`, { align: 'center' });
-    doc.moveDown(2);
+    appliquerPapeterieSii(doc, {
+        titre: `CONTRAT DE TRAVAIL (${contractType})`,
+        sousTitre: `Référence : ${reference}`
+    });
 
-    doc.fontSize(11).fillColor('#0f172a').font('Helvetica-Bold').text('ENTRE LES SOUSSIGNÉS :');
-    doc.font('Helvetica').fillColor('#1e293b')
+    doc.fontSize(11).fillColor('#000000').font('Times-Bold').text('ENTRE LES SOUSSIGNÉS :');
+    doc.font('Times-Roman').fillColor('#000000')
        .text(`La société ${organisation()}, sise à ${ville()}, représentée par la direction des ressources humaines,`,
              { align: 'justify' });
     doc.fontSize(9).fillColor('#64748b').text("D'une part,");

@@ -1,4 +1,5 @@
 const PDFDocument = require('pdfkit');
+const { appliquerPapeterieSii } = require('./papeterieSii');
 
 /**
  * Courriers de procédure disciplinaire et de rupture.
@@ -139,17 +140,17 @@ function ecrireCourrier(doc, modele, contexte) {
     if (s.departement) doc.fontSize(10).fillColor('#475569').text(s.departement, { align: 'right' });
     doc.moveDown(2);
 
-    doc.fontSize(10).fillColor('#475569')
+    appliquerPapeterieSii(doc, { titre: modele.titre });
+
+    doc.font('Times-Roman').fontSize(10.5).fillColor('#334155')
        .text(`${contexte.lieu || 'Abidjan'}, le ${dateFr(new Date())}`, { align: 'right' });
-    doc.moveDown(2);
+    doc.moveDown(1.2);
 
-    doc.fontSize(13).fillColor('#0f172a').text(`Objet : ${modele.titre}`, { align: 'left' });
-    doc.moveDown(0.5);
-    doc.fontSize(9).fillColor('#64748b')
+    doc.font('Times-Italic').fontSize(9.5).fillColor('#475569')
        .text('Remise contre décharge ou lettre recommandée avec accusé de réception');
-    doc.moveDown(2);
+    doc.moveDown(1.5);
 
-    doc.fontSize(11).fillColor('#1e293b').text('Madame, Monsieur,', { align: 'left' });
+    doc.font('Times-Roman').fontSize(11.5).fillColor('#000000').text('Madame, Monsieur,', { align: 'left' });
     doc.moveDown(1);
 
     for (const bloc of modele.corps(contexte)) {

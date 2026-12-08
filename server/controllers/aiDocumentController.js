@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const PDFDocument = require('pdfkit');
 const { getGenerativeModel } = require("../lib/claudeAI");
+const { appliquerPapeterieSii } = require('../lib/papeterieSii');
 
 exports.generateAIDocument = async (req, res) => {
     const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -53,34 +54,24 @@ exports.generateAIDocument = async (req, res) => {
             fs.mkdirSync(dirPath, { recursive: true });
         }
 
-        const pdfDoc = new PDFDocument({ margin: 50 });
+        const pdfDoc = new PDFDocument({ margin: 50, size: 'A4' });
         const writeStream = fs.createWriteStream(fullPath);
         pdfDoc.pipe(writeStream);
 
-        // Header
-        // Le logo saisi dans l'identité de l'entreprise, à défaut celui du dépôt.
-        const logoPath = require('../lib/identite').cheminLogo();
-        if (logoPath) {
-            pdfDoc.image(logoPath, { fit: [150, 100], align: 'center' });
-            pdfDoc.moveDown(2);
-        } else {
-            pdfDoc.fontSize(24).fillColor('#2563eb').text('SIRH-SII', { align: 'center' });
-            pdfDoc.moveDown();
-        }
-        pdfDoc.fontSize(16).fillColor('#0f172a').text(type.toUpperCase(), { align: 'center', underline: true });
-        pdfDoc.moveDown(2);
+        // Papeterie officielle SII (en-tête logo + raison sociale + encadré titre + pied de page légal)
+        appliquerPapeterieSii(pdfDoc, { titre: type.toUpperCase() });
 
-        // AI Body
-        pdfDoc.fontSize(12).fillColor('#333333').text(generatedText, { align: 'justify', lineGap: 4 });
+        // Corps du document (Times-Roman formel)
+        pdfDoc.font('Times-Roman').fontSize(12).fillColor('#000000').text(generatedText, { align: 'justify', lineGap: 5 });
         
+        pdfDoc.moveDown(2.5);
+        pdfDoc.font('Times-Bold').text(`Fait à Abidjan le, ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}.`, { align: 'left' });
         pdfDoc.moveDown(3);
-        pdfDoc.text(`Fait à Abidjan, le ${new Date().toLocaleDateString('fr-FR')}`, { align: 'right' });
-        pdfDoc.moveDown(4);
 
-        // Signatures area
+        // Zone de signatures
         const signatureY = pdfDoc.y;
-        pdfDoc.text('Direction RH', 50, signatureY);
-        pdfDoc.text('Signature de l\'Employé', 350, signatureY);
+        pdfDoc.font('Times-Bold').text('Direction des Ressources Humaines', 50, signatureY);
+        pdfDoc.text("Signature de l'Employé", 350, signatureY);
 
         pdfDoc.end();
 

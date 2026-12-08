@@ -15,6 +15,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
+import { DocumentSiiLayout } from '../components/ui/DocumentSiiLayout';
 
 export function Dashboard() {
     const navigate = useNavigate();
@@ -314,14 +315,18 @@ export function Dashboard() {
                             </div>
                         </div>
 
-                        <div className="p-6 overflow-y-auto space-y-5 text-xs">
+                        <div className="p-0 overflow-y-auto">
                             {digestLoading || !digestData ? (
-                                <div className="py-12 text-center text-slate-500 font-semibold">
+                                <div className="py-12 text-center text-slate-500 font-semibold text-xs">
                                     Compilation des indicateurs PostgreSQL en direct…
                                 </div>
                             ) : (
-                                <>
-                                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <DocumentSiiLayout
+                                    title="SYNTHÈSE EXÉCUTIVE RH — DIRECTION GÉNÉRALE"
+                                    subtitle={`Édité à Abidjan le ${new Date().toLocaleDateString('fr-FR', { dateStyle: 'full' })}`}
+                                    className="min-h-0"
+                                >
+                                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-sans text-xs">
                                         <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-100">
                                             <p className="text-[10px] font-bold uppercase text-slate-500">Effectif Total</p>
                                             <p className="text-2xl font-black text-[#002B7F] mt-1 tabular-nums">{digestData.headcount?.total ?? stats.totalEmployees}</p>
@@ -343,7 +348,7 @@ export function Dashboard() {
                                     </div>
 
                                     {digestData.departments?.length > 0 && (
-                                        <div className="rounded-xl border border-slate-200 overflow-hidden">
+                                        <div className="rounded-xl border border-slate-200 overflow-hidden font-sans text-xs mt-4">
                                             <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 font-bold text-slate-700">
                                                 Répartition des effectifs par département (Top {digestData.departments.length})
                                             </div>
@@ -357,7 +362,7 @@ export function Dashboard() {
                                             </div>
                                         </div>
                                     )}
-                                </>
+                                </DocumentSiiLayout>
                             )}
                         </div>
                     </div>
