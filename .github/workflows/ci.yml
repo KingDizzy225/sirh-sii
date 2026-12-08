@@ -66,6 +66,13 @@ jobs:
           DATABASE_URL: "postgresql://ci:ci@localhost:5432/sirh_test"
         run: npx prisma migrate deploy
 
+      - name: Audit vulnérabilités critiques serveur (npm audit)
+        working-directory: server
+        run: npm audit --omit=dev --audit-level=critical
+
+      - name: Tests unitaires sécurité (AES-256-GCM, 2FA TOTP, RBAC)
+        run: node --test server/tests/security-unit.test.js
+
       - name: Essai d'intégration de la paie
         working-directory: server
         env:
@@ -110,6 +117,9 @@ jobs:
 
       - name: Réponses fetch contrôlées avant affectation
         run: node scripts/check-fetch-guards.cjs
+
+      - name: Audit vulnérabilités critiques frontend (npm audit)
+        run: npm audit --omit=dev --audit-level=critical
 
       - name: Build de production
         run: npm run build
