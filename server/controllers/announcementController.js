@@ -47,14 +47,22 @@ exports.createAnnouncement = async (req, res) => {
     }
 };
 
-// PUT update (HR/Admin)
+// PUT update (HR/Admin) — liste blanche stricte contre Mass Assignment (SEC-10)
 exports.updateAnnouncement = async (req, res) => {
     try {
         const { id } = req.params;
-        const updated = await prisma.announcement.update({ where: { id }, data: req.body });
+        const { title, body, category, pinned } = req.body;
+        const data = {};
+        if (typeof title === 'string' && title.trim()) data.title = title.trim();
+        if (typeof body === 'string' && body.trim()) data.body = body.trim();
+        if (typeof category === 'string' && category.trim()) data.category = category.trim();
+        if (typeof pinned === 'boolean') data.pinned = pinned;
+
+        const updated = await prisma.announcement.update({ where: { id }, data });
         res.json(updated);
     } catch (e) {
-        res.status(500).json({ error: e.message });
+        console.error('[ANNOUNCEMENT] Erreur mise à jour :', e);
+        res.status(500).json({ error: "Erreur lors de la mise à jour de l'annonce." });
     }
 };
 
@@ -65,6 +73,7 @@ exports.deleteAnnouncement = async (req, res) => {
         await prisma.announcement.delete({ where: { id } });
         res.json({ message: 'Annonce supprimée.' });
     } catch (e) {
-        res.status(500).json({ error: e.message });
+        console.error('[ANNOUNCEMENT] Erreur suppression :', e);
+        res.status(500).json({ error: "Erreur lors de la suppression de l'annonce." });
     }
 };

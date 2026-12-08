@@ -47,13 +47,18 @@ app.use('/api', (req, res, next) => {
     if (useBrotli || useGzip) {
         const origJson = res.json.bind(res);
         res.json = (body) => {
-            const payload = Buffer.from(JSON.stringify(body), 'utf8');
-            if (payload.length < 1024) return origJson(body);
+            // SEC-11 : En production, ne jamais exposer de messages Prisma/SQL bruts sur HTTP 500
+            const safeBody =
+                process.env.NODE_ENV === 'production' && res.statusCode >= 500 && body && typeof body === 'object'
+                    ? { error: 'Erreur interne du serveur.', requestId: reqId }
+                    : body;
+            const payload = Buffer.from(JSON.stringify(safeBody), 'utf8');
+            if (payload.length < 1024) return origJson(safeBody);
             const compress = useBrotli
                 ? (buf, cb) => zlib.brotliCompress(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }, cb)
                 : zlib.gzip;
             compress(payload, (err, compressed) => {
-                if (err) return origJson(body);
+                if (err) return origJson(safeBody);
                 res.setHeader('Content-Type', 'application/json; charset=utf-8');
                 res.setHeader('Content-Encoding', useBrotli ? 'br' : 'gzip');
                 res.setHeader('Vary', 'Accept-Encoding');
@@ -185,7 +190,15 @@ app.use('/api/support/tickets', verifyToken, supportRoutes);
 app.use('/api/career', careerRoutes); // verifyToken appliqué route par route (/catalog est public)
 app.use('/api/webhooks', webhookRoutes);
 app.use('/api/compliance', complianceRoutes);
-app.use('/api/public', publicRoutes);
+// SEC-12 : Limiteur dédié anti-énumération / anti-spam sur les routes publiques
+const publicLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 60,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Trop de requêtes sur le portail public. Réessayez dans quelques minutes.' }
+});
+app.use('/api/public', publicLimiter, publicRoutes);
 
 // V4 New Modules
 const announcementRoutes = require('./routes/announcementRoutes');
