@@ -11,10 +11,19 @@ const storage = multer.diskStorage({
         cb(null, dir);
     },
     filename: (req, file, cb) => {
-        cb(null, `justif_${Date.now()}_${file.originalname.replace(/\s+/g, '_')}`);
+        const safeExt = path.extname(file.originalname || '').toLowerCase().replace(/[^a-z0-9.]/g, '');
+        cb(null, `justif_${Date.now()}_${Math.round(Math.random() * 1e6)}${safeExt}`);
     }
 });
-exports.upload = multer({ storage, limits: { fileSize: 10 * 1024 * 1024 } });
+const JUSTIF_ALLOWED_MIMES = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp']);
+exports.upload = multer({
+    storage,
+    limits: { fileSize: 10 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        if (JUSTIF_ALLOWED_MIMES.has(file.mimetype)) return cb(null, true);
+        cb(new Error('Format de justificatif non autorisé (PDF, JPG, PNG ou WebP uniquement).'));
+    }
+});
 
 // GET /api/absences — Toutes les absences (RH/Admin/Manager)
 exports.getAbsences = async (req, res) => {

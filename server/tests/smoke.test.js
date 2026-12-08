@@ -20,7 +20,14 @@ test('Routes protégées refusent tout accès non authentifié (HTTP 401)', asyn
     }
 });
 
-test('POST /api/auth/login rejette un mot de passe invalide sans fuite serveur', async () => {
+test('POST /api/auth/login rejette un payload malformé (HTTP 400) et un mauvais mot de passe', async () => {
+    const badRes = await fetch(`${BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 12345, password: null })
+    });
+    assert.ok([400, 429].includes(badRes.status), `Payload malformé attendu 400, reçu ${badRes.status}`);
+
     const res = await fetch(`${BASE_URL}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

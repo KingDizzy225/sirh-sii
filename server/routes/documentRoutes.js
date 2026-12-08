@@ -26,7 +26,26 @@ const storage = multer.diskStorage({
     }
 });
 
-const upload = multer({ storage });
+const DOC_ALLOWED_MIMES = new Set([
+    'application/pdf',
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/vnd.ms-excel',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'text/csv'
+]);
+
+const upload = multer({
+    storage,
+    limits: { fileSize: 10 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        if (DOC_ALLOWED_MIMES.has(file.mimetype)) return cb(null, true);
+        cb(new Error('Type de document non autorisé (PDF, Office, CSV ou image JPG/PNG/WebP uniquement).'));
+    }
+});
 
 router.get('/', verifyToken, documentController.getDocuments);
 router.post('/upload', verifyToken, requireRole(['HR', 'ADMIN']), upload.single('file'), documentController.uploadDocument);

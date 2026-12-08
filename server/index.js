@@ -76,7 +76,8 @@ const limiter = rateLimit({
 app.use(limiter);
 
 app.use((req, res, next) => {
-    console.log(`[REQUEST] ${req.method} ${req.url}`);
+    // Journalise uniquement req.path (sans query string) afin de ne jamais exposer ?token=... dans les logs
+    console.log(`[REQUEST] ${req.method} ${req.path}`);
     next();
 });
 
@@ -92,13 +93,13 @@ const corsOptions = {
 };
 app.use(cors(corsOptions)); // Allow cross-origin requests from the React frontend
 app.use(express.json({
-    limit: '50mb', // corps volumineux : pièces jointes en base64
+    limit: '10mb', // plafonné à 10 Mo pour prévenir les saturations mémoire (DoS) sur Render
     // Le corps brut est conservé pour les appels dont l'authenticité se vérifie
     // par signature (webhook WhatsApp) : la signature porte sur les octets
     // reçus, qu'une réécriture en JSON ne reproduirait pas à l'identique.
     verify: (req, res, buf) => { req.rawBody = buf; }
 }));
-app.use(express.urlencoded({ limit: '50mb', extended: true }));
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 // Express 5 laisse req.body à undefined lorsqu'aucun corps n'a été transmis ou
 // que le type de contenu ne correspond à aucun analyseur. Les contrôleurs
@@ -494,11 +495,13 @@ if (process.env.SERVE_FRONTEND === 'true') {
 }
 
 const { Server } = require('socket.io');
+const jwt = require('jsonwebtoken');
+const { JWT_SECRET } = require('./config/jwt');
 
 const server = http.createServer(app);
 const io = new Server(server, {
     cors: {
-        origin: process.env.FRONTEND_URL || '*',
+        origin: allowedOrigins.length > 0 ? allowedOrigins : '*',
         methods: ["GET", "POST", "PUT", "DELETE"]
     }
 });
@@ -506,13 +509,32 @@ const io = new Server(server, {
 // Expose io to the global object or requests if needed
 app.set('io', io);
 
+// SEC-01 : Authentification JWT obligatoire sur le handshake WebSocket Socket.IO
+io.use((socket, next) => {
+    const token =
+        socket.handshake.auth?.token ||
+        (socket.handshake.headers?.authorization || '').replace(/^Bearer\s+/i, '');
+    if (!token) {
+        return next(new Error('Authentification WebSocket requise'));
+    }
+    try {
+        socket.user = jwt.verify(token, JWT_SECRET);
+        return next();
+    } catch {
+        return next(new Error('Jeton WebSocket invalide ou expiré'));
+    }
+});
+
 io.on('connection', (socket) => {
-    console.log(`[Socket] Un client est connecté: ${socket.id}`);
-    
-    // Exemple : le client peut rejoindre une "room" selon son rôle ou son ID
-    socket.on('join_room', (userId) => {
-        socket.join(`user_${userId}`);
-        console.log(`[Socket] ${socket.id} a rejoint la room user_${userId}`);
+    const authUserId = String(socket.user.id);
+    socket.join(`user_${authUserId}`);
+    console.log(`[Socket] Client authentifié connecté: ${socket.id} (user_${authUserId})`);
+
+    // Empêche tout abonnement à la room d'un autre utilisateur
+    socket.on('join_room', (requestedUserId) => {
+        if (String(requestedUserId) === authUserId) {
+            socket.join(`user_${authUserId}`);
+        }
     });
 
     socket.on('disconnect', () => {

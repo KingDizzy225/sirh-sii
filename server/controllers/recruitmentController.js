@@ -15,10 +15,25 @@ const storage = multer.diskStorage({
         cb(null, dir);
     },
     filename: (req, file, cb) => {
-        cb(null, `cv_${Date.now()}_${file.originalname.replace(/\s+/g, '_')}`);
+        const safeExt = path.extname(file.originalname || '').toLowerCase().replace(/[^a-z0-9.]/g, '');
+        cb(null, `cv_${Date.now()}_${Math.round(Math.random() * 1e6)}${safeExt}`);
     }
 });
-exports.uploadCV = multer({ storage });
+const CV_ALLOWED_MIMES = new Set([
+    'application/pdf',
+    'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'image/jpeg',
+    'image/png'
+]);
+exports.uploadCV = multer({
+    storage,
+    limits: { fileSize: 10 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        if (CV_ALLOWED_MIMES.has(file.mimetype)) return cb(null, true);
+        cb(new Error('Format de CV non autorisé (PDF, DOC, DOCX, JPG ou PNG uniquement).'));
+    }
+});
 
 
 // =============== JOB OFFERS ===============

@@ -11,9 +11,13 @@ export function SocketProvider({ children }) {
     const [socket, setSocket] = useState(null);
 
     useEffect(() => {
-        // En développement on tape sur le port 3000, en prod on tape sur l'URL de base
+        const token = localStorage.getItem('sirh_token');
+        if (!token) return undefined;
+
+        // Authentification JWT transmise au handshake WebSocket (SEC-01)
         const socketInstance = io(import.meta.env.VITE_API_URL || 'http://localhost:3000', {
-            transports: ['websocket', 'polling']
+            transports: ['websocket', 'polling'],
+            auth: { token }
         });
 
         setSocket(socketInstance);

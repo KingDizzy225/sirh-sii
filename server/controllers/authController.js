@@ -11,9 +11,13 @@ exports.login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
+        if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
+            return res.status(400).json({ error: 'Adresse email et mot de passe requis.' });
+        }
+
         // 1. Chercher l'utilisateur
         const user = await prisma.user.findUnique({
-            where: { email }
+            where: { email: email.trim() }
         });
 
         if (!user) {
@@ -111,6 +115,9 @@ exports.updateCredentials = async (req, res) => {
             updateData.email = email.trim();
         }
         if (newPassword && newPassword.trim() !== '') {
+            if (typeof newPassword !== 'string' || newPassword.trim().length < 8) {
+                return res.status(400).json({ error: 'Le nouveau mot de passe doit contenir au moins 8 caractères.' });
+            }
             updateData.password = await bcrypt.hash(newPassword, 10);
         }
 

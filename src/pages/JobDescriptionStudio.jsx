@@ -173,13 +173,19 @@ export function JobDescriptionStudio() {
                                     </div>
                                 </div>
                                 
-                                {/* Editable Content Area */}
+                                {/* Editable Content Area (assaini contre XSS - SEC-04) */}
                                 <div 
                                     ref={editorRef}
                                     contentEditable
                                     suppressContentEditableWarning
                                     className="prose prose-slate max-w-none prose-headings:text-slate-900 prose-h2:border-b prose-h2:pb-2 prose-h2:mt-8 prose-h3:text-emerald-800 prose-ul:my-4 prose-li:my-1 focus:outline-none focus:ring-2 focus:ring-emerald-100 focus:rounded-lg p-2 transition-all"
-                                    dangerouslySetInnerHTML={{ __html: activeJob.content }}
+                                    dangerouslySetInnerHTML={{
+                                        __html: String(activeJob.content || '')
+                                            .replace(/<(script|iframe|object|embed|style|svg|link|meta)[^>]*>[\s\S]*?<\/\1>/gi, '')
+                                            .replace(/<(script|iframe|object|embed|style|svg|link|meta)[^>]*\/?>/gi, '')
+                                            .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+                                            .replace(/(href|src)\s*=\s*(['"])\s*(?:javascript|data):[^'"]*\2/gi, '$1="#"')
+                                    }}
                                 />
                             </div>
                         </div>
