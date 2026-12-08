@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
@@ -30,16 +31,36 @@ const STATUTS = {
 const dateFr = (v) => (v ? new Date(v).toLocaleDateString('fr-FR') : '—');
 
 export function Procedures() {
+    const [searchParams, setSearchParams] = useSearchParams();
     const [procedures, setProcedures] = useState([]);
     const [modeles, setModeles] = useState([]);
     const [salaries, setSalaries] = useState([]);
     const [ouverte, setOuverte] = useState(null);
-    const [formOuvert, setFormOuvert] = useState(false);
+    const [formOuvert, setFormOuvert] = useState(() => searchParams.get('new') === '1');
     const [message, setMessage] = useState(null);
-    const [form, setForm] = useState({ employeeId: '', type: 'SANCTION', motif: '' });
+    const [form, setForm] = useState(() => ({
+        employeeId: searchParams.get('employeeId') || '',
+        type: searchParams.get('type') || 'SANCTION',
+        motif: ''
+    }));
     const [saisie, setSaisie] = useState({});
     const [courriersDispo, setCourriersDispo] = useState([]);
     const { token } = useAuth();
+
+    // Si on arrive depuis la fiche/annuaire d'un salarié (?employeeId=...&new=1), pré-remplir et nettoyer l'URL
+    useEffect(() => {
+        const empId = searchParams.get('employeeId');
+        const openNew = searchParams.get('new') === '1';
+        if (empId || openNew) {
+            setForm((prev) => ({
+                ...prev,
+                employeeId: empId || prev.employeeId,
+                type: searchParams.get('type') || 'SANCTION'
+            }));
+            setFormOuvert(true);
+            setSearchParams({}, { replace: true });
+        }
+    }, [searchParams, setSearchParams]);
 
     const charger = useCallback(async () => {
         const [p, m, e] = await Promise.all([

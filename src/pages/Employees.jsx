@@ -1356,23 +1356,34 @@ export function Employees() {
                             </div>
                         </div>
 
-                        <div className="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-2">
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                className="rounded-xl text-xs gap-1.5"
-                                onClick={() => { const target = quickViewEmp; setQuickViewEmp(null); openEdit(target); }}
-                            >
-                                <Pencil size={13} /> Modifier
-                            </Button>
+                        <div className="p-4 border-t border-slate-100 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    className="rounded-xl text-xs gap-1.5"
+                                    onClick={() => { const target = quickViewEmp; setQuickViewEmp(null); openEdit(target); }}
+                                >
+                                    <Pencil size={13} /> Modifier
+                                </Button>
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    className="rounded-xl text-xs gap-1.5 border-amber-300 text-amber-800 hover:bg-amber-50"
+                                    onClick={() => { const id = quickViewEmp.id; setQuickViewEmp(null); navigate(`/procedures?employeeId=${id}&type=SANCTION&new=1`); }}
+                                >
+                                    Demande d&apos;explication
+                                </Button>
+                            </div>
                             <Button
                                 type="button"
                                 size="sm"
                                 className="rounded-xl text-xs bg-[#002B7F] hover:bg-[#001F5C] text-white font-bold gap-1.5"
                                 onClick={() => { const id = quickViewEmp.id; setQuickViewEmp(null); navigate(`/employees/${id}`); }}
                             >
-                                <Eye size={13} /> Ouvrir le dossier complet
+                                <Eye size={13} /> Dossier complet
                             </Button>
                         </div>
                     </div>
