@@ -5,7 +5,7 @@ import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import {
-    Scale, AlertTriangle, CheckCircle2, Lock, Clock, Plus, X, RefreshCw, ShieldAlert, FileDown
+    Scale, AlertTriangle, CheckCircle2, Lock, Clock, Plus, X, RefreshCw, ShieldAlert, FileDown, Mail, MessageCircle
 } from 'lucide-react';
 import { api, listeSure } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
@@ -141,6 +141,64 @@ export function Procedures() {
         } catch (err) {
             annoncer("Impossible de produire le courrier : " + (err.message || ''), 'alerte');
         }
+    };
+
+    const contactSalarie = (procedure) => {
+        const empId = procedure?.salarie?.id || procedure?.employeeId;
+        const found = salaries.find((s) => s.id === empId);
+        return {
+            nom: procedure?.salarie?.nom || (found ? `${found.firstName} ${found.lastName}` : 'Collaborateur'),
+            email: found?.email || procedure?.salarie?.email || '',
+            phone: found?.phone || procedure?.salarie?.phone || ''
+        };
+    };
+
+    const envoyerParEmail = (procedure, courrier) => {
+        const { nom, email } = contactSalarie(procedure);
+        if (!email) {
+            annoncer(`Aucune adresse email enregistrée pour ${nom}.`, 'alerte');
+            return;
+        }
+        const sujet = `Société Ivoirienne d'Investissement (SII) — ${courrier.titre}`;
+        const corps = [
+            `Bonjour ${nom},`,
+            '',
+            `Veuillez trouver ci-joint le courrier officiel : ${courrier.titre}.`,
+            '',
+            `Objet / Faits consignés au dossier :`,
+            procedure.motif || '',
+            '',
+            `Merci d'en accuser réception et de nous transmettre vos observations écrites dans les délais indiqués sur le courrier PDF officiel joint.`,
+            '',
+            `Cordialement,`,
+            `Direction des Ressources Humaines — Société Ivoirienne d'Investissement (SII)`
+        ].join('\n');
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+        annoncer(`Messagerie ouverte vers ${email} (pensez à joindre le PDF téléchargé).`, 'succes');
+    };
+
+    const envoyerParWhatsApp = (procedure, courrier) => {
+        const { nom, phone } = contactSalarie(procedure);
+        let digits = String(phone || '').replace(/\D/g, '');
+        if (!digits) {
+            annoncer(`Aucun numéro de téléphone enregistré pour ${nom}.`, 'alerte');
+            return;
+        }
+        if (digits.length === 10 && digits.startsWith('0')) {
+            digits = `225${digits}`;
+        }
+        const texte = [
+            `*Société Ivoirienne d'Investissement (SII)*`,
+            `📄 *${courrier.titre}*`,
+            '',
+            `Bonjour ${nom},`,
+            `Un courrier RH officiel vous a été établi concernant :`,
+            `"${procedure.motif || ''}"`,
+            '',
+            `Merci de bien vouloir en prendre connaissance auprès de la Direction RH et de transmettre vos explications écrites dans le délai prévu.`
+        ].join('\n');
+        window.open(`https://wa.me/${digits}?text=${encodeURIComponent(texte)}`, '_blank', 'noopener,noreferrer');
+        annoncer(`WhatsApp ouvert vers ${nom} (+${digits}).`, 'succes');
     };
 
     const franchir = async (procedure, etape) => {
@@ -361,14 +419,26 @@ export function Procedures() {
                             <CardContent className="p-0">
                                 {courriersDispo.length > 0 && (
                                     <div className="p-4 border-b border-slate-100 bg-slate-50/40">
-                                        <p className="text-xs font-semibold text-slate-700 mb-2">Courriers</p>
-                                        <div className="flex flex-wrap gap-2">
+                                        <p className="text-xs font-semibold text-slate-700 mb-2">Courriers officiels (Papeterie SII)</p>
+                                        <div className="space-y-2">
                                             {courriersDispo.map((c) => (
-                                                <Button key={c.code} variant="outline" size="sm" className="text-xs gap-1"
-                                                    onClick={() => telechargerCourrier(ouverte, c)}>
-                                                    <FileDown size={12} /> {c.titre}
-                                                    {c.dejaConsignee && <span className="text-slate-400">(étape consignée)</span>}
-                                                </Button>
+                                                <div key={c.code} className="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80">
+                                                    <Button variant="outline" size="sm" className="text-xs gap-1.5 border-[#002B7F]/30 text-[#002B7F] hover:bg-blue-50 font-semibold"
+                                                        onClick={() => telechargerCourrier(ouverte, c)}>
+                                                        <FileDown size={13} /> {c.titre} (PDF)
+                                                        {c.dejaConsignee && <span className="text-slate-400 font-normal">(consignée)</span>}
+                                                    </Button>
+                                                    <Button variant="outline" size="sm" className="text-xs gap-1.5 text-slate-700 hover:text-[#002B7F]"
+                                                        title="Envoyer par Email au collaborateur"
+                                                        onClick={() => envoyerParEmail(ouverte, c)}>
+                                                        <Mail size={13} /> Email
+                                                    </Button>
+                                                    <Button variant="outline" size="sm" className="text-xs gap-1.5 border-emerald-200 text-[#008000] hover:bg-emerald-50"
+                                                        title="Envoyer par WhatsApp au collaborateur"
+                                                        onClick={() => envoyerParWhatsApp(ouverte, c)}>
+                                                        <MessageCircle size={13} /> WhatsApp
+                                                    </Button>
+                                                </div>
                                             ))}
                                         </div>
                                         <p className="text-[11px] text-slate-500 mt-2">
