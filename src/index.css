@@ -68,6 +68,26 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Animation d'entrée fluide sur chaque écran pour un confort visuel quotidien */
+  @keyframes sirhPageIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  main > div.p-4 {
+    animation: sirhPageIn 160ms ease-out;
+  }
+
+  /* Harmonisation globale des sélecteurs natifs sur les 251 écrans */
+  select {
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  select:focus {
+    outline: none;
+    border-color: #002B7F;
+    box-shadow: 0 0 0 2px rgba(0, 43, 127, 0.16);
+  }
+
   /* Scrollbars discrètes et élégantes sur l'ensemble de l'application */
   ::-webkit-scrollbar {
     width: 6px;

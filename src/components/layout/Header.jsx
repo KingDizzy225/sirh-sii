@@ -108,18 +108,21 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                     </div>
                 </div>
 
-                {/* Domaines de Navigation en Pilules Modernes (Style Corporate) */}
-                <nav className="hidden md:flex gap-1.5 items-center h-full py-3">
+                {/* Domaines de Navigation en Pilules Corporate SII */}
+                <nav className="hidden md:flex gap-1 items-center bg-slate-100/80 p-1 rounded-2xl border border-slate-200/70">
                     {roleDomains.map(domain => {
                         const isCurrent = currentDomain === domain;
                         return (
                             <button
                                 key={domain}
-                                onClick={() => setCurrentDomain(domain)}
+                                onClick={() => {
+                                    setCurrentDomain(domain);
+                                    window.dispatchEvent(new CustomEvent('sirh:domain-selected', { detail: domain }));
+                                }}
                                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                                     isCurrent 
-                                        ? 'bg-slate-900 text-white shadow-sm shadow-slate-900/20' 
-                                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                                        ? 'bg-[#002B7F] text-white shadow-xs' 
+                                        : 'text-slate-600 hover:text-[#002B7F] hover:bg-white/70'
                                 }`}
                             >
                                 {domain}

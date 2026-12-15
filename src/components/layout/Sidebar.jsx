@@ -275,6 +275,17 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
         try { localStorage.setItem('sirh_sidebar_mode', sidebarMode); } catch {}
     }, [sidebarMode]);
 
+    // Si l'utilisateur clique un domaine dans le Header (Employés / Pilotage RH / Intelligence RH), basculer en mode Complet pour montrer ses pôles
+    useEffect(() => {
+        const onDomainSelect = (e) => {
+            if (e?.detail && e.detail !== 'Accueil') {
+                setSidebarMode('full');
+            }
+        };
+        window.addEventListener('sirh:domain-selected', onDomainSelect);
+        return () => window.removeEventListener('sirh:domain-selected', onDomainSelect);
+    }, []);
+
     const ESSENTIAL_PATHS = useMemo(() => [
         '/',
         '/employees',
