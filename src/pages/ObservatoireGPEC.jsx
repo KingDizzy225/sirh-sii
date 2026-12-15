@@ -10,16 +10,86 @@ export function ObservatoireGPEC() {
   const [filterEvolution, setFilterEvolution] = useState('TOUS'); // 'TOUS', 'EMERGENT', 'STABLE', 'MUTATION'
   const [showSimulateModal, setShowSimulateModal] = useState(false);
 
-  // Cartographie prospective des familles de métiers
-  const metiers = [];
+  // Cartographie prospective des familles de métiers SII Côte d'Ivoire
+  const metiers = [
+    {
+      id: 1,
+      titre: 'Conseiller Clientèle & Ventes Agence',
+      famille: 'Commercial & Réseau Agences',
+      referentVitrine: 'Direction Commerciale Plateau',
+      tendance: 'MUTATION',
+      evolutionHorizon: 'Horizon 2027 · Digitalisation & Mobile Money',
+      impactIA: 'Automatisation des requêtes simples ; montée en conseil à forte valeur ajoutée et fidélisation client.',
+      effectifActuel: 68,
+      competences: [
+        { nom: 'Conseil & Vente Solutions Télécoms / Fibre', niveauActuel: 4, niveauCible: 5, ecart: 1 },
+        { nom: 'Maîtrise Outils CRM & Paiement Mobile Money', niveauActuel: 3, niveauCible: 5, ecart: 2 },
+        { nom: 'Gestion des Réclamations Complexes & Rétention', niveauActuel: 3, niveauCible: 4, ecart: 1 },
+        { nom: 'Conformité KYC / Anti-Fraude Agence', niveauActuel: 3, niveauCible: 5, ecart: 2 }
+      ],
+      formationsRecommandees: [
+        { titre: 'Certification Relation Client Digitale & Omnicanale', duree: '14 h (FDFP)', priorite: 'Haute' },
+        { titre: 'Conformité KYC, Lutte Anti-Fraude & Sécurité Caisse', duree: '7 h', priorite: 'Haute' }
+      ]
+    },
+    {
+      id: 2,
+      titre: 'Technicien Fibre Optique & Réseaux Télécoms',
+      famille: 'Technique, Fibre & Déploiement',
+      referentVitrine: 'Direction Technique Abidjan',
+      tendance: 'EMERGENT',
+      evolutionHorizon: 'Horizon 2027 · Forte croissance FTTH CI',
+      impactIA: 'Diagnostic réseau assisté par IA et maintenance prédictive sur les boucles fibre.',
+      effectifActuel: 44,
+      competences: [
+        { nom: 'Soudure, Mesure Réflectométrie & FTTH', niveauActuel: 4, niveauCible: 5, ecart: 1 },
+        { nom: 'Sécurité Travail en Hauteur & Habilitation HSE', niveauActuel: 3, niveauCible: 5, ecart: 2 },
+        { nom: 'Diagnostic Automatisé & Outils Terrain Mobiles', niveauActuel: 2, niveauCible: 4, ecart: 2 }
+      ],
+      formationsRecommandees: [
+        { titre: 'Recyclage Habilitation Électrique & Travaux en Hauteur (HSE)', duree: '14 h (FDFP)', priorite: 'Critique' },
+        { titre: 'Diagnostic Réseau Optique Nouvelle Génération', duree: '21 h (FDFP)', priorite: 'Haute' }
+      ]
+    },
+    {
+      id: 3,
+      titre: 'Gestionnaire Paie, Social & Conformité CCNI',
+      famille: 'Siège, RH & Finance',
+      referentVitrine: 'Direction des Ressources Humaines',
+      tendance: 'STABLE',
+      evolutionHorizon: 'Horizon 2027 · Automatisation déclarative e-CNPS / DGI',
+      impactIA: 'Contrôle automatisé des anomalies pré-paie et audit conformité CCNI/ITS en temps réel.',
+      effectifActuel: 12,
+      competences: [
+        { nom: 'Paie Côte d’Ivoire (ITS, CNPS, CCNI, STC)', niveauActuel: 4, niveauCible: 5, ecart: 1 },
+        { nom: 'Audit Données RH & Pilotage SIRH-SII', niveauActuel: 3, niveauCible: 5, ecart: 2 },
+        { nom: 'Droit Social Ivoirien & Procédures Disciplinaires', niveauActuel: 4, niveauCible: 4, ecart: 0 }
+      ],
+      formationsRecommandees: [
+        { titre: 'Maîtrise Réforme Fiscale ITS & Déclarations DISA e-CNPS', duree: '14 h (FDFP)', priorite: 'Haute' }
+      ]
+    }
+  ];
 
-  const currentMetier = metiers.find(m => m.id === selectedMetierId) || metiers[0];
+  const EMPTY_METIER = {
+    id: 0,
+    titre: 'Aucun métier sélectionné',
+    famille: 'GPEC',
+    referentVitrine: 'Direction RH',
+    tendance: 'STABLE',
+    evolutionHorizon: '—',
+    impactIA: '',
+    competences: [],
+    formationsRecommandees: []
+  };
+
+  const currentMetier = metiers.find(m => m.id === selectedMetierId) || metiers[0] || EMPTY_METIER;
 
   // Calculs KPI
   const totalMetiers = metiers.length;
   const metiersEmergents = metiers.filter(m => m.tendance === 'EMERGENT').length;
   const metiersMutation = metiers.filter(m => m.tendance === 'MUTATION').length;
-  const ecartsCritiques = currentMetier.competences.filter(c => c.ecart >= 2).length;
+  const ecartsCritiques = (currentMetier.competences || []).filter(c => c.ecart >= 2).length;
 
   // Filtrage
   const filteredMetiers = metiers.filter(m => {

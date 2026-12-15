@@ -1,22 +1,98 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   FileText, QrCode, Download, Printer, CheckCircle2, 
   Building2, ShieldCheck, User, Calendar, DollarSign, 
   ExternalLink, Sparkles, Clock, Globe, ArrowRight, Eye, X
 } from 'lucide-react';
+import { api } from '../lib/api';
+
+const FALLBACK_EMPLOYEES = [
+  {
+    id: '1',
+    nom: 'Kouassi Konan Marc',
+    matricule: 'SII-0142',
+    numeroCNPS: 'CI-1988-045218-9',
+    poste: 'Chef de Caisse Senior',
+    dateEmbauche: '14 mars 2018',
+    typeContrat: 'CDI Temps Plein',
+    salaireBrut: 720000,
+    salaireNet: 575000
+  },
+  {
+    id: '2',
+    nom: 'Aya Touré Cissé',
+    matricule: 'SII-0089',
+    numeroCNPS: 'CI-1991-072814-3',
+    poste: 'Chargée de Clientèle Entreprises',
+    dateEmbauche: '02 novembre 2020',
+    typeContrat: 'CDI Temps Plein',
+    salaireBrut: 950000,
+    salaireNet: 745000
+  },
+  {
+    id: '3',
+    nom: 'Bamba Souleymane',
+    matricule: 'SII-0034',
+    numeroCNPS: 'CI-1984-019382-7',
+    poste: 'Responsable Logistique & Approvisionnements',
+    dateEmbauche: '10 janvier 2014',
+    typeContrat: 'CDI Temps Plein',
+    salaireBrut: 1100000,
+    salaireNet: 870000
+  }
+];
+
+const EMPTY_EMP = {
+  id: 'empty',
+  nom: 'Collaborateur SII',
+  matricule: 'SII-0000',
+  numeroCNPS: 'En cours',
+  poste: 'Poste non renseigné',
+  dateEmbauche: '—',
+  typeContrat: 'CDI',
+  salaireBrut: 0,
+  salaireNet: 0
+};
 
 export function KiosqueAttestations() {
-  const [selectedEmployeeId, setSelectedEmployeeId] = useState('2');
+  const [employees, setEmployees] = useState(FALLBACK_EMPLOYEES);
+  const [selectedEmployeeId, setSelectedEmployeeId] = useState(FALLBACK_EMPLOYEES[0].id);
   const [selectedDocType, setSelectedDocType] = useState('TRAVAIL'); // 'TRAVAIL', 'VISA', 'BANQUE', 'NON_REDEVANCE'
   const [selectedBank, setSelectedBank] = useState('Société Générale Côte d\'Ivoire (SGCI)');
   const [destinationCountry, setDestinationCountry] = useState('France');
   const [showPreviewModal, setShowPreviewModal] = useState(false);
   const [generationSuccess, setGenerationSuccess] = useState(false);
 
-  // Collaborateurs avec données détaillées pour l'attestation
-  const employees = [];
+  useEffect(() => {
+    let active = true;
+    api.get('/employees').then((res) => {
+      if (!active) return;
+      const list = Array.isArray(res.data) ? res.data : (res.data?.employees || []);
+      if (list.length > 0) {
+        const mapped = list.map((e) => {
+          const brut = Number(e.baseSalary || e.salary || 0);
+          return {
+            id: String(e.id),
+            nom: `${e.firstName || ''} ${e.lastName || ''}`.trim() || 'Collaborateur SII',
+            matricule: e.matricule || e.employeeCode || `SII-${String(e.id).slice(0, 4).toUpperCase()}`,
+            numeroCNPS: e.cnpsNumber || e.socialSecurityNumber || 'Non renseigné',
+            poste: e.position || e.jobTitle || 'Collaborateur',
+            dateEmbauche: e.hireDate
+              ? new Date(e.hireDate).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
+              : '—',
+            typeContrat: e.contractType || 'CDI',
+            salaireBrut: brut,
+            salaireNet: Math.round(brut * 0.8)
+          };
+        });
+        setEmployees(mapped);
+        setSelectedEmployeeId(mapped[0].id);
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
 
-  const currentEmp = employees.find(e => e.id === selectedEmployeeId) || employees[0];
+  const currentEmp = employees.find(e => e.id === selectedEmployeeId) || employees[0] || EMPTY_EMP;
 
   // Historique des documents récemment générés
   const [history, setHistory] = useState([]);
