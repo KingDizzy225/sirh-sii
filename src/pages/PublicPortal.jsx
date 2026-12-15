@@ -500,7 +500,7 @@ export function PublicPortal() {
                 transition={{ delay: 0.1 }}
                 className="w-full max-w-4xl mb-8"
             >
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 bg-black/25 p-2 rounded-2xl border border-white/15 backdrop-blur-xl">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-black/25 p-2 rounded-2xl border border-white/15 backdrop-blur-xl">
                     {navTabs.map((tab) => {
                         const Icon = tab.icon;
                         const isActive = activeTab === tab.id;

@@ -140,7 +140,7 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                     className="hidden sm:flex items-center gap-2.5 h-9 px-3 rounded-xl bg-white/15 border border-white/25 text-xs text-white/90 hover:text-white hover:bg-white/25 transition-all cursor-pointer shadow-2xs group"
                 >
                     <Search className="h-3.5 w-3.5 text-white/80 group-hover:text-white transition-colors" />
-                    <span className="hidden xl:inline">Recherche universelle (194 salariés, modules...)</span>
+                    <span className="hidden xl:inline">Recherche universelle (salariés, modules, actions...)</span>
                     <span className="inline xl:hidden">Rechercher...</span>
                     <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white/20 text-[10px] font-extrabold text-white border border-white/25">
                         ⌘K

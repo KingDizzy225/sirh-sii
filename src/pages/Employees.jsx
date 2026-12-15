@@ -943,7 +943,7 @@ export function Employees() {
                 <CardHeader className="py-4 space-y-3 border-b border-slate-100 bg-slate-50/40">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5">
-                            <CardTitle className="text-lg">Tous les Employés</CardTitle>
+                            <CardTitle className="text-lg text-slate-900">Tous les Employés</CardTitle>
                             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#002B7F]/10 text-[#002B7F]">
                                 {filteredEmployees.length}{filteredEmployees.length !== employees.length ? ` / ${employees.length}` : ''}
                             </span>
@@ -1315,7 +1315,7 @@ export function Employees() {
                     role="dialog"
                     aria-modal="true"
                     onClick={() => setQuickViewEmp(null)}
-                    className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex justify-end no-print"
+                    className="fixed inset-0 z-[60] bg-slate-900/45 backdrop-blur-xs flex justify-end no-print"
                 >
                     <div
                         onClick={(e) => e.stopPropagation()}
