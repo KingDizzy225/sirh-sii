@@ -13,10 +13,10 @@ export function LanguageSwitcher() {
     return (
         <button
             onClick={toggleLanguage}
-            className="flex items-center justify-between w-full px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 rounded-md transition-colors"
+            className="flex items-center justify-between w-full px-2.5 py-1.5 text-xs font-semibold text-white/90 hover:bg-white/15 hover:text-white rounded-lg transition-colors cursor-pointer"
         >
-            <div className="flex items-center gap-3">
-                <Globe className="h-5 w-5 text-slate-400" />
+            <div className="flex items-center gap-2.5">
+                <Globe className="h-4 w-4 text-white/80" />
                 <span>Langue: {i18n.language === 'fr' ? 'FR' : 'EN'}</span>
             </div>
         </button>

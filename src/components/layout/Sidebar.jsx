@@ -456,32 +456,32 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
     const showEssentialView = sidebarMode === 'essential' && !recherche.trim();
 
     return (
-        <div className={cn('flex h-full w-72 flex-col border-r border-slate-200/80 bg-white shadow-[2px_0_16px_-4px_rgba(0,43,127,0.08)] transition-all shrink-0', className)}>
+        <div className={cn('flex h-full w-72 flex-col border-r border-white/15 bg-[#002B7F] text-white shadow-[4px_0_20px_-4px_rgba(0,43,127,0.35)] transition-all shrink-0', className)}>
             {/* Entête + Sélecteur Mode Essentiel / Complet */}
-            <div className="border-b border-slate-100 px-4 py-3 bg-gradient-to-b from-slate-50 to-white shrink-0 space-y-2.5">
+            <div className="border-b border-white/15 px-4 py-3 bg-black/10 shrink-0 space-y-2.5">
                 <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5 text-slate-900">
-                        <span className="p-1.5 rounded-lg bg-[#002B7F] text-white shadow-xs">
+                    <div className="flex items-center gap-2.5 text-white">
+                        <span className="p-1.5 rounded-lg bg-white/15 text-white border border-white/20 shadow-xs">
                             <Grid size={15} />
                         </span>
                         <div>
-                            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#002B7F]">
+                            <h2 className="text-xs font-extrabold uppercase tracking-wider text-white">
                                 {showEssentialView ? 'Espace Essentiel' : currentDomain}
                             </h2>
-                            <span className="text-[10px] text-slate-500 font-medium">
+                            <span className="text-[10px] text-white/75 font-medium">
                                 {showEssentialView
                                     ? `${essentialItems.length} modules quotidiens`
                                     : `${navItems.length} modules • ${roleAllowedItems.length} au total`}
                             </span>
                         </div>
                     </div>
-                    <span className="text-[10px] font-black bg-emerald-50 text-[#008000] px-2 py-0.5 rounded-full border border-emerald-200">
+                    <span className="text-[10px] font-black bg-[#008000] text-white px-2 py-0.5 rounded-full border border-white/25 shadow-xs">
                         SII
                     </span>
                 </div>
 
                 {/* Bascule 1-clic Essentiel / Complet */}
-                <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100/90 border border-slate-200/70">
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/20 border border-white/15">
                     <button
                         type="button"
                         onClick={() => setSidebarMode('essential')}
@@ -489,7 +489,7 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                             'py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer',
                             sidebarMode === 'essential'
                                 ? 'bg-white text-[#002B7F] shadow-xs'
-                                : 'text-slate-500 hover:text-slate-800'
+                                : 'text-white/80 hover:text-white'
                         )}
                     >
                         Essentiel ({essentialItems.length})
@@ -501,7 +501,7 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                             'py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer',
                             sidebarMode === 'full'
                                 ? 'bg-white text-[#002B7F] shadow-xs'
-                                : 'text-slate-500 hover:text-slate-800'
+                                : 'text-white/80 hover:text-white'
                         )}
                     >
                         Complet ({roleAllowedItems.length})
@@ -510,20 +510,20 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
             </div>
 
             {/* Barre de Recherche Globale Multi-Domaines (toujours visible) */}
-            <div className="p-3 border-b border-slate-100 bg-white space-y-2">
+            <div className="p-3 border-b border-white/15 bg-[#002B7F] space-y-2">
                 <div className="relative">
-                    <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                    <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-white/70" />
                     <input
                         type="text"
                         placeholder="Rechercher dans tous les modules..."
                         value={recherche}
                         onChange={(e) => setRecherche(e.target.value)}
-                        className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#002B7F]/30 focus:border-[#002B7F] focus:bg-white transition-all"
+                        className="w-full pl-8 pr-7 py-1.5 text-xs bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/65 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/50 focus:bg-white/15 transition-all"
                     />
                     {recherche && (
                         <button 
                             onClick={() => setRecherche('')} 
-                            className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 p-0.5"
+                            className="absolute right-2.5 top-2 text-white/70 hover:text-white p-0.5"
                         >
                             <X className="h-3 w-3" />
                         </button>
@@ -531,19 +531,19 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                 </div>
 
                 {!showEssentialView && currentDomain !== 'Accueil' && !recherche.trim() && (
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
+                    <div className="flex items-center justify-between text-[11px] text-white/75 px-1">
                         <span>{categoriesList.length} pôles thématiques</span>
                         <div className="flex gap-2">
                             <button 
                                 onClick={toutDeplier}
-                                className="hover:text-[#002B7F] font-semibold transition-colors cursor-pointer"
+                                className="hover:text-white font-semibold transition-colors cursor-pointer"
                             >
                                 Déplier
                             </button>
                             <span>·</span>
                             <button 
                                 onClick={toutReplier}
-                                className="hover:text-[#002B7F] font-semibold transition-colors cursor-pointer"
+                                className="hover:text-white font-semibold transition-colors cursor-pointer"
                             >
                                 Replier
                             </button>
@@ -556,9 +556,9 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
             <nav className="flex-1 px-2.5 py-3 overflow-y-auto custom-scrollbar space-y-2">
                 {/* Bloc Accès Rapide : Favoris épinglés & Récents (hors recherche) */}
                 {!recherche.trim() && favoriteItems.length > 0 && (
-                    <div className="mb-3 pb-2.5 border-b border-slate-100 space-y-1">
-                        <div className="px-2 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                            <span className="flex items-center gap-1"><Star size={11} className="text-amber-500 fill-amber-400" /> Favoris Épinglés</span>
+                    <div className="mb-3 pb-2.5 border-b border-white/15 space-y-1">
+                        <div className="px-2 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-white/70">
+                            <span className="flex items-center gap-1"><Star size={11} className="text-amber-300 fill-amber-300" /> Favoris Épinglés</span>
                             <span>{favoriteItems.length}</span>
                         </div>
                         {favoriteItems.map((item) => {
@@ -573,19 +573,19 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                     className={cn(
                                         'flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all group',
                                         isActive
-                                            ? 'bg-[#002B7F] text-white shadow-xs'
-                                            : 'text-slate-700 hover:bg-slate-100'
+                                            ? 'bg-[#008000] text-white shadow-sm ring-1 ring-white/25'
+                                            : 'text-white/90 hover:bg-white/12 hover:text-white'
                                     )}
                                 >
                                     <div className="flex items-center gap-2 truncate">
-                                        <item.icon className={cn('h-3.5 w-3.5 shrink-0', isActive ? 'text-white' : 'text-[#002B7F]')} />
+                                        <item.icon className={cn('h-3.5 w-3.5 shrink-0', isActive ? 'text-white' : 'text-white/80 group-hover:text-white')} />
                                         <span className="truncate">{item.name}</span>
                                     </div>
                                     <button
                                         type="button"
                                         onClick={(e) => toggleFavorite(e, item.path)}
                                         title="Retirer des favoris"
-                                        className={cn('opacity-0 group-hover:opacity-100 transition-opacity p-0.5', isActive ? 'text-amber-300' : 'text-amber-500')}
+                                        className="opacity-0 group-hover:opacity-100 transition-opacity p-0.5 text-amber-300"
                                     >
                                         <Star size={11} className="fill-current" />
                                     </button>
@@ -594,7 +594,7 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                         })}
                         {recentItems.length > 0 && (
                             <div className="pt-1.5">
-                                <div className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1">
+                                <div className="px-2 text-[10px] font-bold uppercase tracking-wider text-white/65 mb-1 flex items-center gap-1">
                                     <Clock size={10} /> Récents
                                 </div>
                                 <div className="flex flex-wrap gap-1 px-1.5">
@@ -605,7 +605,7 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                             onMouseEnter={() => prefetchRoute(item.path)}
                                             onFocus={() => prefetchRoute(item.path)}
                                             onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
-                                            className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-[#002B7F] text-slate-600 truncate max-w-[120px] transition-colors"
+                                            className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-white/90 hover:text-white truncate max-w-[120px] transition-colors border border-white/10"
                                             title={item.name}
                                         >
                                             {item.name}
@@ -617,13 +617,13 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                     </div>
                 )}
                 {itemsFiltres.length === 0 ? (
-                    <div className="text-center text-slate-400 text-xs py-8 space-y-1">
-                        <Search className="h-5 w-5 mx-auto text-slate-300" />
+                    <div className="text-center text-white/70 text-xs py-8 space-y-1">
+                        <Search className="h-5 w-5 mx-auto text-white/50" />
                         <p>Aucun module correspondant.</p>
                         {recherche && (
                             <button 
                                 onClick={() => setRecherche('')}
-                                className="text-blue-600 font-semibold underline text-[11px]"
+                                className="text-white font-semibold underline text-[11px]"
                             >
                                 Réinitialiser le filtre
                             </button>
@@ -646,11 +646,11 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                     className={cn(
                                         'flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all group',
                                         isActive
-                                            ? 'bg-[#002B7F] text-white font-bold shadow-sm'
-                                            : 'text-slate-700 hover:bg-slate-100/90 hover:text-[#002B7F]'
+                                            ? 'bg-[#008000] text-white font-bold shadow-sm ring-1 ring-white/25'
+                                            : 'text-white/90 hover:bg-white/12 hover:text-white'
                                     )}
                                 >
-                                    <item.icon className={cn('h-4 w-4 shrink-0 transition-colors', isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#002B7F]')} />
+                                    <item.icon className={cn('h-4 w-4 shrink-0 transition-colors', isActive ? 'text-white' : 'text-white/75 group-hover:text-white')} />
                                     <span className="truncate">{item.name}</span>
                                 </Link>
                             );
@@ -658,7 +658,7 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                         <button
                             type="button"
                             onClick={() => setSidebarMode('full')}
-                            className="w-full mt-3 px-3 py-2 rounded-xl border border-dashed border-slate-200 text-[11px] font-semibold text-slate-500 hover:border-[#002B7F]/40 hover:text-[#002B7F] hover:bg-blue-50/40 transition-all text-center cursor-pointer"
+                            className="w-full mt-3 px-3 py-2 rounded-xl border border-dashed border-white/30 text-[11px] font-semibold text-white/85 hover:border-white/60 hover:text-white hover:bg-white/10 transition-all text-center cursor-pointer"
                         >
                             + Explorer les {roleAllowedItems.length} modules (ou ⌘K)
                         </button>
@@ -677,11 +677,11 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                     className={cn(
                                         'flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all group',
                                         isActive
-                                            ? 'bg-[#002B7F] text-white font-bold shadow-sm'
-                                            : 'text-slate-700 hover:bg-slate-100/80 hover:text-slate-900'
+                                            ? 'bg-[#008000] text-white font-bold shadow-sm ring-1 ring-white/25'
+                                            : 'text-white/90 hover:bg-white/12 hover:text-white'
                                     )}
                                 >
-                                    <item.icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#002B7F]')} />
+                                    <item.icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-white' : 'text-white/75 group-hover:text-white')} />
                                     <span>{item.name}</span>
                                 </Link>
                             );
@@ -700,43 +700,43 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                 className={cn(
                                     'rounded-xl border transition-all overflow-hidden',
                                     hasActiveChild 
-                                        ? 'border-blue-200 bg-blue-50/20 shadow-xs' 
-                                        : 'border-slate-200/70 bg-white hover:border-slate-300'
+                                        ? 'border-white/35 bg-white/12 shadow-xs' 
+                                        : 'border-white/15 bg-white/5 hover:border-white/25'
                                 )}
                             >
                                 {/* Bouton Accordéon de Catégorie */}
                                 <button
                                     onClick={() => toggleCategory(category)}
-                                    className="w-full flex items-center justify-between p-2.5 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors select-none"
+                                    className="w-full flex items-center justify-between p-2.5 text-left text-xs font-bold text-white hover:bg-white/10 transition-colors select-none cursor-pointer"
                                 >
                                     <div className="flex items-center gap-2 truncate">
                                         {isOpen ? (
-                                            <FolderOpen className={cn("h-4 w-4 shrink-0", hasActiveChild ? "text-blue-600" : "text-slate-400")} />
+                                            <FolderOpen className="h-4 w-4 shrink-0 text-white" />
                                         ) : (
-                                            <Folder className={cn("h-4 w-4 shrink-0", hasActiveChild ? "text-blue-600" : "text-slate-400")} />
+                                            <Folder className="h-4 w-4 shrink-0 text-white/80" />
                                         )}
-                                        <span className={cn("truncate", hasActiveChild ? "text-blue-950 font-extrabold" : "text-slate-800")}>
+                                        <span className={cn("truncate text-white", hasActiveChild ? "font-extrabold" : "font-bold")}>
                                             {category}
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-1.5 shrink-0 ml-1">
                                         <span className={cn(
                                             "text-[10px] font-bold px-1.5 py-0.2 rounded-md",
-                                            hasActiveChild ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600"
+                                            hasActiveChild ? "bg-[#008000] text-white" : "bg-white/15 text-white"
                                         )}>
                                             {itemsInCat.length}
                                         </span>
                                         {isOpen ? (
-                                            <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                                            <ChevronDown className="h-3.5 w-3.5 text-white/80" />
                                         ) : (
-                                            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                                            <ChevronRight className="h-3.5 w-3.5 text-white/80" />
                                         )}
                                     </div>
                                 </button>
 
                                 {/* Liste des Sous-Modules du Pôle */}
                                 {isOpen && (
-                                    <div className="px-2 pb-2 pt-1 space-y-0.5 border-t border-slate-100/80 bg-slate-50/40">
+                                    <div className="px-2 pb-2 pt-1 space-y-0.5 border-t border-white/15 bg-black/15">
                                         {itemsInCat.map((item) => {
                                             const isActive = location.pathname === item.path;
                                             const isFav = favorites.includes(item.path);
@@ -751,15 +751,15 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                                     className={cn(
                                                         'flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all group',
                                                         isActive
-                                                            ? 'bg-[#002B7F] text-white font-bold shadow-xs'
-                                                            : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-xs'
+                                                            ? 'bg-[#008000] text-white font-bold shadow-xs ring-1 ring-white/25'
+                                                            : 'text-white/85 hover:bg-white/12 hover:text-white'
                                                     )}
                                                 >
                                                     <div className="flex items-center gap-2.5 min-w-0">
                                                         <item.icon
                                                             className={cn(
                                                                 'h-3.5 w-3.5 shrink-0 transition-colors',
-                                                                isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#002B7F]'
+                                                                isActive ? 'text-white' : 'text-white/75 group-hover:text-white'
                                                             )}
                                                         />
                                                         <span className="truncate">{item.name}</span>
@@ -771,8 +771,8 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                                                         className={cn(
                                                             'p-0.5 rounded transition-opacity shrink-0',
                                                             isFav
-                                                                ? 'opacity-100 text-amber-400'
-                                                                : 'opacity-0 group-hover:opacity-100 text-slate-300 hover:text-amber-500'
+                                                                ? 'opacity-100 text-amber-300'
+                                                                : 'opacity-0 group-hover:opacity-100 text-white/60 hover:text-amber-300'
                                                         )}
                                                     >
                                                         <Star size={11} className={isFav ? 'fill-current' : ''} />
@@ -789,7 +789,7 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
             </nav>
 
             {/* Pied de la barre latérale */}
-            <div className="border-t border-slate-100 p-3 bg-slate-50/80 shrink-0 space-y-1">
+            <div className="border-t border-white/15 p-3 bg-black/15 shrink-0 space-y-1">
                 <ThemeToggle />
                 <LanguageSwitcher />
 
@@ -799,9 +799,9 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                         onMouseEnter={() => prefetchRoute('/settings')}
                         onFocus={() => prefetchRoute('/settings')}
                         onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 transition-colors"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white/90 hover:bg-white/15 hover:text-white transition-colors"
                     >
-                        <Settings className="h-4 w-4 text-slate-400" />
+                        <Settings className="h-4 w-4 text-white/80" />
                         Paramètres
                     </Link>
                 )}
@@ -811,18 +811,18 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                         onMouseEnter={() => prefetchRoute('/audit-logs')}
                         onFocus={() => prefetchRoute('/audit-logs')}
                         onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 transition-colors"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white/90 hover:bg-white/15 hover:text-white transition-colors"
                     >
-                        <ShieldAlert className="h-4 w-4 text-[#002B7F]" />
+                        <ShieldAlert className="h-4 w-4 text-white/80" />
                         Piste d'Audit
                     </Link>
                 )}
                 
                 <button 
                     onClick={logout}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-700 transition-colors"
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white/90 hover:bg-rose-600/85 hover:text-white transition-colors cursor-pointer"
                 >
-                    <LogOut className="h-4 w-4 text-slate-400 hover:text-red-500" />
+                    <LogOut className="h-4 w-4 text-white/80" />
                     Déconnexion
                 </button>
             </div>
@@ -836,7 +836,7 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                     background: transparent;
                 }
                 .custom-scrollbar::-webkit-scrollbar-thumb {
-                    background-color: #cbd5e1;
+                    background-color: rgba(255, 255, 255, 0.3);
                     border-radius: 20px;
                 }
             `}} />

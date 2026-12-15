@@ -76,12 +76,12 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
     const roleDomains = getDomainsForRole(user.role);
 
     return (
-        <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between bg-white/95 backdrop-blur-xl border-b border-slate-200/90 px-4 md:px-6 shadow-xs text-slate-800 transition-all">
+        <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between bg-[#008000] border-b border-white/15 px-4 md:px-6 shadow-md text-white transition-all">
             {/* Gauche : Logo & Domaines */}
             <div className="flex items-center gap-5 md:gap-8 h-full">
                 <button 
                     onClick={onMenuClick} 
-                    className="md:hidden text-slate-500 hover:text-slate-900 p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+                    className="md:hidden text-white/90 hover:text-white p-1.5 rounded-lg hover:bg-white/15 transition-colors"
                 >
                     <Menu className="h-5 w-5" />
                 </button>
@@ -90,26 +90,26 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                     onClick={() => navigate('/')}
                     className="flex items-center gap-3 cursor-pointer group"
                 >
-                    <div className="h-10 px-2 py-1 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center shadow-xs group-hover:shadow-sm transition-all">
+                    <div className="h-10 px-2 py-1 rounded-xl bg-white border border-white/30 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all">
                         <img src="/logo.png" alt="SII" className="h-7 w-auto object-contain" />
                     </div>
                     <div className="hidden lg:flex flex-col leading-none gap-0.5">
                         <div className="flex items-center gap-1.5">
-                            <span className="text-base font-extrabold tracking-tight text-slate-900 font-serif">
-                                SIRH<span className="text-[#002B7F] font-sans font-black">·PRO</span>
+                            <span className="text-base font-extrabold tracking-tight text-white font-serif">
+                                SIRH<span className="text-white font-sans font-black">·PRO</span>
                             </span>
-                            <span className="text-[9px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200">
+                            <span className="text-[9px] font-black uppercase tracking-wider bg-white/15 text-white px-1.5 py-0.5 rounded border border-white/25">
                                 V5.2
                             </span>
                         </div>
-                        <span className="text-[10px] font-semibold text-slate-500 tracking-wider uppercase">
+                        <span className="text-[10px] font-semibold text-white/85 tracking-wider uppercase">
                             SII Côte d'Ivoire
                         </span>
                     </div>
                 </div>
 
                 {/* Domaines de Navigation en Pilules Corporate SII */}
-                <nav className="hidden md:flex gap-1 items-center bg-slate-100/80 p-1 rounded-2xl border border-slate-200/70">
+                <nav className="hidden md:flex gap-1 items-center bg-black/15 p-1 rounded-2xl border border-white/15">
                     {roleDomains.map(domain => {
                         const isCurrent = currentDomain === domain;
                         return (
@@ -121,8 +121,8 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                                 }}
                                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                                     isCurrent 
-                                        ? 'bg-[#002B7F] text-white shadow-xs' 
-                                        : 'text-slate-600 hover:text-[#002B7F] hover:bg-white/70'
+                                        ? 'bg-white text-[#008000] shadow-xs' 
+                                        : 'text-white/90 hover:text-white hover:bg-white/15'
                                 }`}
                             >
                                 {domain}
@@ -137,12 +137,12 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                 {/* Spotlight Search (Cmd + K) */}
                 <button
                     onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
-                    className="hidden sm:flex items-center gap-2.5 h-9 px-3 rounded-xl bg-slate-100/90 border border-slate-200 text-xs text-slate-500 hover:text-slate-800 hover:bg-slate-100 hover:border-slate-300 transition-all cursor-pointer shadow-2xs group"
+                    className="hidden sm:flex items-center gap-2.5 h-9 px-3 rounded-xl bg-white/15 border border-white/25 text-xs text-white/90 hover:text-white hover:bg-white/25 transition-all cursor-pointer shadow-2xs group"
                 >
-                    <Search className="h-3.5 w-3.5 text-slate-400 group-hover:text-blue-600 transition-colors" />
+                    <Search className="h-3.5 w-3.5 text-white/80 group-hover:text-white transition-colors" />
                     <span className="hidden xl:inline">Recherche universelle (194 salariés, modules...)</span>
                     <span className="inline xl:hidden">Rechercher...</span>
-                    <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white text-[10px] font-extrabold text-slate-600 border border-slate-200 shadow-2xs">
+                    <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white/20 text-[10px] font-extrabold text-white border border-white/25">
                         ⌘K
                     </span>
                 </button>
@@ -151,11 +151,11 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                 <div className="relative">
                     <button
                         onClick={() => setIsQuickActionOpen(!isQuickActionOpen)}
-                        className="h-9 px-3 rounded-xl bg-[#002B7F] hover:bg-blue-900 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                        className="h-9 px-3 rounded-xl bg-[#002B7F] hover:bg-[#001F5C] text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm border border-white/20 cursor-pointer"
                     >
                         <Plus className="h-3.5 w-3.5" />
                         <span className="hidden sm:inline">Action</span>
-                        <ChevronDown className={`h-3 w-3 text-blue-200 transition-transform ${isQuickActionOpen ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`h-3 w-3 text-white/80 transition-transform ${isQuickActionOpen ? 'rotate-180' : ''}`} />
                     </button>
 
                     {isQuickActionOpen && (
@@ -210,15 +210,15 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                 </div>
 
                 {/* Notifications & Télémétrie */}
-                <div className="flex items-center gap-1.5 border-l border-slate-200 pl-2">
+                <div className="flex items-center gap-2 border-l border-white/20 pl-2.5">
                     <div className="relative">
                         <button
                             onClick={() => setIsNotifOpen(!isNotifOpen)}
-                            className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100/80 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/60"
+                            className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white hover:bg-white/25 transition-colors cursor-pointer border border-white/20"
                         >
                             <Bell className="h-4 w-4" />
                             {unreadCount > 0 && (
-                                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-extrabold text-white shadow-xs ring-2 ring-white">
+                                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-extrabold text-white shadow-xs ring-2 ring-[#008000]">
                                     {unreadCount}
                                 </span>
                             )}
@@ -262,7 +262,7 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                 </div>
 
                 {/* Profil Utilisateur & Menu Déconnexion */}
-                <div className="relative border-l border-slate-200 pl-2">
+                <div className="relative border-l border-white/20 pl-2.5">
                     {(() => {
                         const userName = user?.name || (user?.firstName && user?.lastName ? `${user.firstName} ${user.lastName}` : user?.email || 'Utilisateur');
                         const initials = userName.split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'RH';
@@ -270,16 +270,16 @@ export function Header({ onMenuClick, currentDomain, setCurrentDomain }) {
                         return (
                             <button
                                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                                className="flex items-center gap-2 hover:bg-slate-100/80 p-1 rounded-xl transition-colors text-left cursor-pointer"
+                                className="flex items-center gap-2 hover:bg-white/15 p-1 pr-2 rounded-xl transition-colors text-left cursor-pointer"
                             >
-                                <div className="h-8 w-8 rounded-xl bg-gradient-to-tr from-slate-900 to-blue-700 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+                                <div className="h-8 w-8 rounded-xl bg-[#002B7F] text-white border border-white/30 flex items-center justify-center font-bold text-xs shadow-xs">
                                     {initials}
                                 </div>
                                 <div className="hidden md:block">
-                                    <p className="text-xs font-bold text-slate-900 leading-none">{userName}</p>
-                                    <p className="text-[10px] text-slate-500 mt-0.5 font-medium">{user?.role || 'DRH'}</p>
+                                    <p className="text-xs font-bold text-white leading-none">{userName}</p>
+                                    <p className="text-[10px] text-white/80 mt-0.5 font-medium">{user?.role || 'DRH'}</p>
                                 </div>
-                                <ChevronDown size={13} className={`text-slate-400 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                                <ChevronDown size={13} className={`text-white/80 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
                             </button>
                         );
                     })()}

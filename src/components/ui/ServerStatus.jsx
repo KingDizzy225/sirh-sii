@@ -41,9 +41,9 @@ export function ServerStatus({ minimal = false }) {
     if (minimal) {
         return (
             <div className="flex items-center gap-2 text-xs font-medium" title={status === 'online' ? 'Serveur Connecté' : status === 'offline' ? 'Serveur Hors Ligne' : 'Réveil du Serveur...'}>
-                {status === 'online' && <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />}
-                {status === 'offline' && <div className="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]" />}
-                {status === 'checking' && <div className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.8)]" />}
+                {status === 'online' && <div className="w-2.5 h-2.5 rounded-full bg-emerald-300 ring-2 ring-white/80 shadow-[0_0_8px_rgba(255,255,255,0.8)]" />}
+                {status === 'offline' && <div className="w-2.5 h-2.5 rounded-full bg-rose-400 ring-2 ring-white/80 shadow-[0_0_8px_rgba(244,63,94,0.8)]" />}
+                {status === 'checking' && <div className="w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-white/80 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.8)]" />}
             </div>
         );
     }
