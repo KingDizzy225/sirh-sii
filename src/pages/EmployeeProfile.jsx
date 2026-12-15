@@ -110,10 +110,65 @@ export function EmployeeProfile() {
     };
 
     useEffect(() => {
+        let active = true;
         const fetchEmployee = async () => {
+            if (!id) {
+                if (active) {
+                    setError('Identifiant collaborateur manquant.');
+                    setLoading(false);
+                }
+                return;
+            }
+            setLoading(true);
+            setError(null);
+            const headers = token ? { Authorization: `Bearer ${token}` } : {};
+            try {
+                const empRes = await fetch(`${API_URL}/api/employees/${id}`, { headers });
+                if (!empRes.ok) {
+                    const errBody = await empRes.json().catch(() => ({}));
+                    throw new Error(errBody.error || 'Collaborateur introuvable.');
+                }
+                const empData = await empRes.json();
+                if (!active) return;
+                setEmployee(empData);
+
+                // Chargement parallèle non bloquant des sous-dossiers (documents, parcours, disciplinaire, attestations)
+                const [docsRes, careerRes, discRes, issuedRes] = await Promise.allSettled([
+                    fetch(`${API_URL}/api/documents/employee/${id}`, { headers }),
+                    fetch(`${API_URL}/api/career/${id}`, { headers }),
+                    fetch(`${API_URL}/api/disciplinary/${id}`, { headers }),
+                    fetch(`${API_URL}/api/documents/issued/${id}`, { headers })
+                ]);
+
+                if (!active) return;
+                if (docsRes.status === 'fulfilled' && docsRes.value.ok) {
+                    const d = await docsRes.value.json().catch(() => []);
+                    if (Array.isArray(d)) setPersonnelDocs(d);
+                }
+                if (careerRes.status === 'fulfilled' && careerRes.value.ok) {
+                    const c = await careerRes.value.json().catch(() => []);
+                    if (Array.isArray(c)) {
+                        setCareerHistory(c);
+                        setTimelineEvents(c);
+                    }
+                }
+                if (discRes.status === 'fulfilled' && discRes.value.ok) {
+                    const dr = await discRes.value.json().catch(() => []);
+                    if (Array.isArray(dr)) setDisciplinaryRecords(dr);
+                }
+                if (issuedRes.status === 'fulfilled' && issuedRes.value.ok) {
+                    const iss = await issuedRes.value.json().catch(() => []);
+                    if (Array.isArray(iss)) setIssuedDocs(iss);
+                }
+            } catch (err) {
+                if (active) setError(err.message || 'Impossible de charger la fiche collaborateur.');
+            } finally {
+                if (active) setLoading(false);
+            }
         };
 
         fetchEmployee();
+        return () => { active = false; };
     }, [id, API_URL, token]);
 
     if (loading) {
