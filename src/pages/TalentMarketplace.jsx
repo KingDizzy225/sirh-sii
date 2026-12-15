@@ -240,7 +240,7 @@ export function TalentMarketplace() {
                                     onClick={() => setSelectedMission(m)}
                                     className={`p-4 cursor-pointer transition-all border-l-4 ${
                                         selectedMission?.id === m.id 
-                                            ? 'bg-blue-50/40 border-l-indigo-600' 
+                                            ? 'bg-blue-50/40 border-l-blue-600' 
                                             : 'border-l-transparent hover:bg-slate-50'
                                     }`}
                                 >

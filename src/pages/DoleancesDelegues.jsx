@@ -240,7 +240,7 @@ export function DoleancesDelegues() {
                                     onClick={() => setSelectedDoleance(d)}
                                     className={`p-4 cursor-pointer transition-all border-l-4 ${
                                         selectedDoleance?.id === d.id 
-                                            ? 'bg-blue-50/50 border-l-indigo-600' 
+                                            ? 'bg-blue-50/50 border-l-blue-600' 
                                             : 'border-l-transparent hover:bg-slate-50'
                                     }`}
                                 >

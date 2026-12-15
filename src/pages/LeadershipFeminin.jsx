@@ -77,7 +77,7 @@ export function LeadershipFeminin() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {donnees.binomes.map((b) => (
                     <motion.div key={b.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                        <Card className="shadow-sm border-l-4 border-l-pink-500">
+                        <Card className="shadow-sm border-l-4 border-l-emerald-500">
                             <CardHeader className="pb-2">
                                 <div className="flex items-center justify-between">
                                     <CardTitle className="text-base font-bold text-slate-900">

@@ -736,7 +736,7 @@ export function SkillsMatrix() {
                                                         className={cn(
                                                             "p-4 cursor-pointer hover:bg-slate-50/50 transition-all border-l-4",
                                                             selectedEmployee?.id === emp.id 
-                                                                ? 'bg-blue-50/30 border-l-indigo-600' 
+                                                                ? 'bg-blue-50/30 border-l-blue-600' 
                                                                 : 'border-l-transparent'
                                                         )}
                                                     >

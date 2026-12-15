@@ -1,95 +1,146 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   BrainCircuit, TrendingUp, Sparkles, AlertTriangle, CheckCircle2, 
   Users, Award, BookOpen, Layers, ArrowUpRight, Search, 
   Filter, ChevronRight, BarChart3, Target, ShieldCheck, Zap, X, GraduationCap
 } from 'lucide-react';
+import { api } from '../lib/api';
+
+const BASE_METIERS = [
+  {
+    id: 1,
+    titre: 'Conseiller Clientèle & Ventes Agence',
+    famille: 'Commercial & Réseau Agences',
+    keywords: ['commercial', 'vente', 'agence', 'client', 'caisse', 'guichet', 'boutique'],
+    referentVitrine: 'Direction Commerciale Plateau',
+    tendance: 'MUTATION',
+    evolutionHorizon: 'Horizon 2027 · Digitalisation & Mobile Money',
+    impactIA: 'Automatisation des requêtes simples ; montée en conseil à forte valeur ajoutée et fidélisation client.',
+    effectifParDefaut: 68,
+    competences: [
+      { nom: 'Conseil & Vente Solutions Télécoms / Fibre', niveauActuel: 4, niveauCible: 5, ecart: 1, alerte: false },
+      { nom: 'Maîtrise Outils CRM & Paiement Mobile Money', niveauActuel: 3, niveauCible: 5, ecart: 2, alerte: true },
+      { nom: 'Gestion des Réclamations Complexes & Rétention', niveauActuel: 3, niveauCible: 4, ecart: 1, alerte: false },
+      { nom: 'Conformité KYC / Anti-Fraude Agence', niveauActuel: 3, niveauCible: 5, ecart: 2, alerte: true }
+    ],
+    formationsRecommandees: [
+      { titre: 'Certification Relation Client Digitale & Omnicanale', organisme: 'Cabinet Agréé FDFP Abidjan', duree: '14 h (2 jours)', budget: '450 000 FCFA' },
+      { titre: 'Conformité KYC, Lutte Anti-Fraude & Sécurité Caisse', organisme: 'Institut Formation Bancaire CI', duree: '7 h (1 jour)', budget: '280 000 FCFA' }
+    ]
+  },
+  {
+    id: 2,
+    titre: 'Technicien Fibre Optique & Réseaux Télécoms',
+    famille: 'Technique, Fibre & Déploiement',
+    keywords: ['tech', 'fibre', 'reseau', 'telecom', 'it', 'informatique', 'maintenance', 'terrain', 'ingenieur'],
+    referentVitrine: 'Direction Technique Abidjan',
+    tendance: 'EMERGENT',
+    evolutionHorizon: 'Horizon 2027 · Forte croissance FTTH CI',
+    impactIA: 'Diagnostic réseau assisté par IA et maintenance prédictive sur les boucles fibre.',
+    effectifParDefaut: 44,
+    competences: [
+      { nom: 'Soudure, Mesure Réflectométrie & FTTH', niveauActuel: 4, niveauCible: 5, ecart: 1, alerte: false },
+      { nom: 'Sécurité Travail en Hauteur & Habilitation HSE', niveauActuel: 3, niveauCible: 5, ecart: 2, alerte: true },
+      { nom: 'Diagnostic Automatisé & Outils Terrain Mobiles', niveauActuel: 2, niveauCible: 4, ecart: 2, alerte: true }
+    ],
+    formationsRecommandees: [
+      { titre: 'Recyclage Habilitation Électrique & Travaux en Hauteur (HSE)', organisme: 'Centre HSE Côte d’Ivoire', duree: '14 h (2 jours)', budget: '380 000 FCFA' },
+      { titre: 'Diagnostic Réseau Optique Nouvelle Génération', organisme: 'ESATIC / Partenaire FDFP', duree: '21 h (3 jours)', budget: '620 000 FCFA' }
+    ]
+  },
+  {
+    id: 3,
+    titre: 'Gestionnaire Paie, Social & Conformité CCNI',
+    famille: 'Siège, RH & Finance',
+    keywords: ['rh', 'ressources', 'paie', 'finance', 'comptab', 'admin', 'direction', 'juridique', 'audit', 'logistique'],
+    referentVitrine: 'Direction des Ressources Humaines',
+    tendance: 'STABLE',
+    evolutionHorizon: 'Horizon 2027 · Automatisation déclarative e-CNPS / DGI',
+    impactIA: 'Contrôle automatisé des anomalies pré-paie et audit conformité CCNI/ITS en temps réel.',
+    effectifParDefaut: 12,
+    competences: [
+      { nom: 'Paie Côte d’Ivoire (ITS, CNPS, CCNI, STC)', niveauActuel: 4, niveauCible: 5, ecart: 1, alerte: false },
+      { nom: 'Audit Données RH & Pilotage SIRH-SII', niveauActuel: 3, niveauCible: 5, ecart: 2, alerte: true },
+      { nom: 'Droit Social Ivoirien & Procédures Disciplinaires', niveauActuel: 4, niveauCible: 4, ecart: 0, alerte: false }
+    ],
+    formationsRecommandees: [
+      { titre: 'Maîtrise Réforme Fiscale ITS & Déclarations DISA e-CNPS', organisme: 'Cabinet Social & Fiscal CI (FDFP)', duree: '14 h (2 jours)', budget: '420 000 FCFA' },
+      { titre: 'Pilotage SIRH & Contrôle Qualité Pré-Paie', organisme: 'Académie RH Abidjan', duree: '7 h (1 jour)', budget: '250 000 FCFA' }
+    ]
+  }
+];
+
+const EMPTY_METIER = {
+  id: 0,
+  titre: 'Aucun métier sélectionné',
+  famille: 'GPEC',
+  referentVitrine: 'Direction RH',
+  tendance: 'STABLE',
+  evolutionHorizon: '—',
+  impactIA: '',
+  effectifActuel: 0,
+  competences: [],
+  formationsRecommandees: []
+};
 
 export function ObservatoireGPEC() {
   const [selectedMetierId, setSelectedMetierId] = useState(1);
   const [filterEvolution, setFilterEvolution] = useState('TOUS'); // 'TOUS', 'EMERGENT', 'STABLE', 'MUTATION'
   const [showSimulateModal, setShowSimulateModal] = useState(false);
+  const [liveEmployees, setLiveEmployees] = useState([]);
+  const [selectedSimEmpId, setSelectedSimEmpId] = useState('');
 
-  // Cartographie prospective des familles de métiers SII Côte d'Ivoire
-  const metiers = [
-    {
-      id: 1,
-      titre: 'Conseiller Clientèle & Ventes Agence',
-      famille: 'Commercial & Réseau Agences',
-      referentVitrine: 'Direction Commerciale Plateau',
-      tendance: 'MUTATION',
-      evolutionHorizon: 'Horizon 2027 · Digitalisation & Mobile Money',
-      impactIA: 'Automatisation des requêtes simples ; montée en conseil à forte valeur ajoutée et fidélisation client.',
-      effectifActuel: 68,
-      competences: [
-        { nom: 'Conseil & Vente Solutions Télécoms / Fibre', niveauActuel: 4, niveauCible: 5, ecart: 1 },
-        { nom: 'Maîtrise Outils CRM & Paiement Mobile Money', niveauActuel: 3, niveauCible: 5, ecart: 2 },
-        { nom: 'Gestion des Réclamations Complexes & Rétention', niveauActuel: 3, niveauCible: 4, ecart: 1 },
-        { nom: 'Conformité KYC / Anti-Fraude Agence', niveauActuel: 3, niveauCible: 5, ecart: 2 }
-      ],
-      formationsRecommandees: [
-        { titre: 'Certification Relation Client Digitale & Omnicanale', duree: '14 h (FDFP)', priorite: 'Haute' },
-        { titre: 'Conformité KYC, Lutte Anti-Fraude & Sécurité Caisse', duree: '7 h', priorite: 'Haute' }
-      ]
-    },
-    {
-      id: 2,
-      titre: 'Technicien Fibre Optique & Réseaux Télécoms',
-      famille: 'Technique, Fibre & Déploiement',
-      referentVitrine: 'Direction Technique Abidjan',
-      tendance: 'EMERGENT',
-      evolutionHorizon: 'Horizon 2027 · Forte croissance FTTH CI',
-      impactIA: 'Diagnostic réseau assisté par IA et maintenance prédictive sur les boucles fibre.',
-      effectifActuel: 44,
-      competences: [
-        { nom: 'Soudure, Mesure Réflectométrie & FTTH', niveauActuel: 4, niveauCible: 5, ecart: 1 },
-        { nom: 'Sécurité Travail en Hauteur & Habilitation HSE', niveauActuel: 3, niveauCible: 5, ecart: 2 },
-        { nom: 'Diagnostic Automatisé & Outils Terrain Mobiles', niveauActuel: 2, niveauCible: 4, ecart: 2 }
-      ],
-      formationsRecommandees: [
-        { titre: 'Recyclage Habilitation Électrique & Travaux en Hauteur (HSE)', duree: '14 h (FDFP)', priorite: 'Critique' },
-        { titre: 'Diagnostic Réseau Optique Nouvelle Génération', duree: '21 h (FDFP)', priorite: 'Haute' }
-      ]
-    },
-    {
-      id: 3,
-      titre: 'Gestionnaire Paie, Social & Conformité CCNI',
-      famille: 'Siège, RH & Finance',
-      referentVitrine: 'Direction des Ressources Humaines',
-      tendance: 'STABLE',
-      evolutionHorizon: 'Horizon 2027 · Automatisation déclarative e-CNPS / DGI',
-      impactIA: 'Contrôle automatisé des anomalies pré-paie et audit conformité CCNI/ITS en temps réel.',
-      effectifActuel: 12,
-      competences: [
-        { nom: 'Paie Côte d’Ivoire (ITS, CNPS, CCNI, STC)', niveauActuel: 4, niveauCible: 5, ecart: 1 },
-        { nom: 'Audit Données RH & Pilotage SIRH-SII', niveauActuel: 3, niveauCible: 5, ecart: 2 },
-        { nom: 'Droit Social Ivoirien & Procédures Disciplinaires', niveauActuel: 4, niveauCible: 4, ecart: 0 }
-      ],
-      formationsRecommandees: [
-        { titre: 'Maîtrise Réforme Fiscale ITS & Déclarations DISA e-CNPS', duree: '14 h (FDFP)', priorite: 'Haute' }
-      ]
+  useEffect(() => {
+    let active = true;
+    api.get('/employees')
+      .then((res) => {
+        if (!active) return;
+        const list = Array.isArray(res.data) ? res.data : (res.data?.employees || []);
+        setLiveEmployees(list);
+        if (list.length > 0) setSelectedSimEmpId(String(list[0].id));
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  // Cartographie prospective enrichie des effectifs réels SII (API Render / PostgreSQL)
+  const metiers = useMemo(() => {
+    if (liveEmployees.length === 0) {
+      return BASE_METIERS.map((m) => ({ ...m, effectifActuel: m.effectifParDefaut }));
     }
-  ];
-
-  const EMPTY_METIER = {
-    id: 0,
-    titre: 'Aucun métier sélectionné',
-    famille: 'GPEC',
-    referentVitrine: 'Direction RH',
-    tendance: 'STABLE',
-    evolutionHorizon: '—',
-    impactIA: '',
-    competences: [],
-    formationsRecommandees: []
-  };
+    return BASE_METIERS.map((m) => {
+      const matched = liveEmployees.filter((e) => {
+        const hay = `${e.position || ''} ${e.department?.name || ''} ${e.departmentName || ''}`
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+        return m.keywords.some((kw) => hay.includes(kw));
+      }).length;
+      return {
+        ...m,
+        effectifActuel: matched > 0 ? matched : m.effectifParDefaut
+      };
+    });
+  }, [liveEmployees]);
 
   const currentMetier = metiers.find(m => m.id === selectedMetierId) || metiers[0] || EMPTY_METIER;
 
-  // Calculs KPI
+  const selectedSimEmp = useMemo(
+    () => liveEmployees.find((e) => String(e.id) === String(selectedSimEmpId)) || liveEmployees[0] || null,
+    [liveEmployees, selectedSimEmpId]
+  );
+
+  // Calculs KPI dynamiques
   const totalMetiers = metiers.length;
   const metiersEmergents = metiers.filter(m => m.tendance === 'EMERGENT').length;
   const metiersMutation = metiers.filter(m => m.tendance === 'MUTATION').length;
-  const ecartsCritiques = (currentMetier.competences || []).filter(c => c.ecart >= 2).length;
+  const adequationGlobale = useMemo(() => {
+    const allComps = metiers.flatMap((m) => m.competences || []);
+    if (allComps.length === 0) return 0;
+    const sumActuel = allComps.reduce((acc, c) => acc + (c.niveauActuel || 0), 0);
+    const sumCible = allComps.reduce((acc, c) => acc + (c.niveauCible || 1), 0);
+    return Math.round((sumActuel / sumCible) * 100);
+  }, [metiers]);
 
   // Filtrage
   const filteredMetiers = metiers.filter(m => {
@@ -126,7 +177,7 @@ export function ObservatoireGPEC() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-sky-600 text-white rounded-lg shadow-sm">
+            <div className="p-2 bg-[#002B7F] text-white rounded-lg shadow-sm">
               <BrainCircuit className="w-6 h-6" />
             </div>
             <div>
@@ -135,6 +186,11 @@ export function ObservatoireGPEC() {
               </h1>
               <p className="text-sm text-slate-500 dark:text-slate-400">
                 Gestion Prévisionnelle des Emplois et des Compétences, prospective métiers et plans de formation certifiants
+                {liveEmployees.length > 0 && (
+                  <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#008000] border border-emerald-200">
+                    Connecté • {liveEmployees.length} salariés SII
+                  </span>
+                )}
               </p>
             </div>
           </div>
@@ -142,7 +198,7 @@ export function ObservatoireGPEC() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowSimulateModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-sm font-semibold transition shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#002B7F] hover:bg-blue-900 text-white rounded-lg text-sm font-semibold transition shadow-sm cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             Simuler un Diagnostic Collaborateur
@@ -200,7 +256,7 @@ export function ObservatoireGPEC() {
               <Award className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-2">79%</p>
+          <p className="text-3xl font-extrabold text-[#002B7F] dark:text-blue-400 mt-2">{adequationGlobale}%</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Compétences maîtrisées vs Cible 2027</p>
         </div>
       </div>
@@ -392,25 +448,50 @@ export function ObservatoireGPEC() {
             <div className="space-y-3 text-xs">
               <div>
                 <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Choisir le collaborateur à évaluer :
+                  Choisir le collaborateur à évaluer ({liveEmployees.length > 0 ? `${liveEmployees.length} salariés en base` : 'mode aperçu'}) :
                 </label>
-                <select className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white">
-                  <option value="1">Jean-Marc Koffi (Directeur d'Agence)</option>
-                  <option value="3">Armand Kouassi (Comptable Fournisseurs)</option>
+                <select
+                  value={selectedSimEmpId}
+                  onChange={(e) => setSelectedSimEmpId(e.target.value)}
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white"
+                >
+                  {liveEmployees.length > 0 ? (
+                    liveEmployees.map((emp) => (
+                      <option key={emp.id} value={emp.id}>
+                        {emp.firstName} {emp.lastName} — {emp.position || 'Collaborateur SII'}
+                      </option>
+                    ))
+                  ) : (
+                    <>
+                      <option value="1">Kouassi Konan Marc — Chef de Caisse Senior</option>
+                      <option value="2">Aya Touré Cissé — Chargée de Clientèle Entreprises</option>
+                    </>
+                  )}
                 </select>
               </div>
 
-              <div className="p-3 bg-sky-50 dark:bg-sky-950/30 rounded-lg border border-sky-200 dark:border-sky-800 space-y-2">
-                <p className="font-bold text-sky-900 dark:text-sky-200">
-                  Résultat du diagnostic :
+              <div className="p-3.5 bg-blue-50/70 dark:bg-slate-800/80 rounded-xl border border-blue-200 dark:border-slate-700 space-y-2">
+                <p className="font-bold text-[#002B7F] dark:text-blue-300">
+                  Résultat du diagnostic — {currentMetier.titre} :
                 </p>
                 <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Adéquation actuelle de <strong>86%</strong> avec les exigences du poste d'ici 2027.
-                  Un axe de renforcement prioritaire a été détecté sur l'utilisation des <strong>assistants IA de scoring crédit</strong>.
+                  <strong>
+                    {selectedSimEmp ? `${selectedSimEmp.firstName} ${selectedSimEmp.lastName}` : 'Collaborateur sélectionné'}
+                  </strong>{' '}
+                  présente une adéquation estimée de <strong>{adequationGlobale}%</strong> avec les exigences 2027 du métier{' '}
+                  <strong>{currentMetier.titre}</strong>.
+                  {(currentMetier.competences || []).find((c) => c.alerte) && (
+                    <>
+                      {' '}Axe prioritaire identifié :{' '}
+                      <strong>{(currentMetier.competences || []).find((c) => c.alerte).nom}</strong>.
+                    </>
+                  )}
                 </p>
-                <p className="text-emerald-700 dark:text-emerald-300 font-semibold pt-1">
-                  ✅ Parcours recommandé : Masterclass IA & Négociation B2B (3 jours).
-                </p>
+                {currentMetier.formationsRecommandees?.[0] && (
+                  <p className="text-[#008000] dark:text-emerald-300 font-semibold pt-1">
+                    Parcours FDFP recommandé : {currentMetier.formationsRecommandees[0].titre} ({currentMetier.formationsRecommandees[0].duree}).
+                  </p>
+                )}
               </div>
             </div>
 
@@ -418,7 +499,7 @@ export function ObservatoireGPEC() {
               <button
                 type="button"
                 onClick={() => setShowSimulateModal(false)}
-                className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold shadow-sm"
+                className="px-4 py-2 bg-[#002B7F] hover:bg-blue-900 text-white rounded-lg text-xs font-bold shadow-sm cursor-pointer"
               >
                 Fermer la Simulation
               </button>

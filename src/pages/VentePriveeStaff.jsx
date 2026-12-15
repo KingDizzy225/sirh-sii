@@ -71,7 +71,7 @@ export function VentePriveeStaff() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {donnees.catalogue.map((eq) => (
                     <motion.div key={eq.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                        <Card className="shadow-sm border-t-4 border-t-purple-600">
+                        <Card className="shadow-sm border-t-4 border-t-blue-600">
                             <CardHeader className="pb-2">
                                 <div className="flex items-center justify-between">
                                     <Badge className="bg-sky-100 text-sky-800 font-bold">Garantie {eq.garantieMois} Mois</Badge>
