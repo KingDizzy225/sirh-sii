@@ -824,8 +824,8 @@ export function SkillsMatrix() {
                                                                     name="Collaborateur"
                                                                     dataKey="Actuel"
                                                                     stroke="#002B7F"
-                                                                    fill="#818cf8"
-                                                                    fillOpacity={0.4}
+                                                                    fill="#002B7F"
+                                                                    fillOpacity={0.22}
                                                                     activeDot={{ r: 5 }}
                                                                 />
                                                                 {compareRole && (

@@ -537,39 +537,45 @@ export function Payroll() {
     };
 
     return (
-        <div className="flex-1 space-y-6 p-8 pt-6 bg-slate-50 min-h-screen flex flex-col h-full relative">
+        <div className="flex-1 space-y-6 p-4 md:p-6 min-h-screen flex flex-col h-full relative">
             <AnimatePresence>
                 {notification && (
                     <motion.div
                         initial={{ opacity: 0, y: -20, x: '-50%' }}
                         animate={{ opacity: 1, y: 0, x: '-50%' }}
                         exit={{ opacity: 0 }}
-                        className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-emerald-400 border border-emerald-500/20 px-6 py-3.5 rounded-xl shadow-lg flex items-center gap-2.5 backdrop-blur-md"
+                        className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] bg-[#002B7F] text-white border border-white/15 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 backdrop-blur-md"
                     >
-                        <CheckCircle2 size={16} className="text-emerald-500 animate-pulse" />
-                        <span className="text-sm font-bold text-white tracking-wide">{notification}</span>
+                        <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+                        <span className="text-xs md:text-sm font-bold tracking-wide">{notification}</span>
                     </motion.div>
                 )}
             </AnimatePresence>
 
             {/* Header section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
-                <div>
-                    <h2 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-                        <PiggyBank className="text-blue-600 h-9 w-9" />
-                        Rémunération & Paie
-                    </h2>
-                    <p className="text-slate-500 mt-1 font-medium">Gérez le calcul de la paie, les exports de fin de période ou le plan annuel d'augmentations.</p>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-2xl bg-[#002B7F] text-white flex items-center justify-center shadow-sm shrink-0">
+                        <PiggyBank className="h-5 w-5" />
+                    </div>
+                    <div>
+                        <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+                            Rémunération &amp; Paie
+                        </h2>
+                        <p className="text-slate-500 text-xs md:text-sm font-medium">
+                            Calcul de la paie Côte d&apos;Ivoire, déclarations CNPS/ITS, clôtures et virements.
+                        </p>
+                    </div>
                 </div>
             </div>
 
-            {/* TAB SELECTOR */}
-            <div className="flex border-b border-slate-200/80 mb-6 gap-1 overflow-x-auto shrink-0 bg-slate-100/50 p-1 rounded-xl">
+            {/* TAB SELECTOR (Segmenté Enterprise SII) */}
+            <div className="inline-flex flex-wrap gap-1 bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-xs shrink-0 w-fit max-w-full overflow-x-auto">
                 {[
                     { id: 'run-payroll', label: 'Préparation de la Paie', icon: PlayCircle },
-                    { id: 'history', label: 'Registre & Téléchargements', icon: Search },
-                    { id: 'declarations', label: 'Déclarations Sociales & Fiscales (CI)', icon: Landmark },
-                    { id: 'campaign', label: "Simulation d'augmentations", icon: PiggyBank },
+                    { id: 'history', label: 'Registre & Bulletins', icon: Search },
+                    { id: 'declarations', label: 'Déclarations CI (CNPS / ITS)', icon: Landmark },
+                    { id: 'campaign', label: 'Simulation augmentations', icon: PiggyBank },
                     { id: 'advances', label: 'Avances sur Salaire', icon: Banknote },
                 ].map(tab => {
                     if (tab.hidden) return null;
@@ -580,13 +586,13 @@ export function Payroll() {
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id)}
                             className={cn(
-                                "flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-bold tracking-wide uppercase whitespace-nowrap transition-all",
+                                "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer",
                                 isActive 
-                                    ? "bg-slate-900 text-white shadow-md" 
-                                    : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/50"
+                                    ? "bg-[#002B7F] text-white shadow-xs" 
+                                    : "text-slate-600 hover:text-[#002B7F] hover:bg-slate-50"
                             )}
                         >
-                            <Icon size={18} className={isActive ? "text-blue-400" : "text-slate-400"} />
+                            <Icon size={15} className={isActive ? "text-white" : "text-slate-400"} />
                             {tab.label}
                         </button>
                     );

@@ -323,7 +323,7 @@ export function EmployeeProfile() {
         ];
 
     return (
-        <div className="flex-1 space-y-6 p-8 pt-6 bg-slate-50 min-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div className="flex-1 space-y-6 p-4 md:p-6 min-h-[calc(100vh-4rem)] overflow-y-auto">
             {/* Header / Navigation */}
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-3.5">

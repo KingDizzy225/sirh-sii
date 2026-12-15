@@ -262,7 +262,7 @@ export function Dashboard() {
         : approvalItems.filter(item => item.type === activeTabApproval);
 
     return (
-        <div className="flex-1 space-y-6 p-4 md:p-8 bg-[#F8FAFC] min-h-[calc(100vh-4rem)] max-w-[1600px] mx-auto text-slate-900">
+        <div className="flex-1 space-y-6 p-2 md:p-4 min-h-[calc(100vh-4rem)] max-w-[1600px] mx-auto text-slate-900">
             {/* Notification Toast Flottant Élégant */}
             <AnimatePresence>
                 {notification && (
