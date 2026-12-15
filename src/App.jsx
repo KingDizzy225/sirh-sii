@@ -597,7 +597,7 @@ const AppContent = () => {
           id="main-content"
           ref={mainRef}
           onScroll={(e) => setShowScrollTop(e.currentTarget.scrollTop > 400)}
-          className="flex-1 overflow-y-auto bg-slate-50/50 pb-20 md:pb-6"
+          className="flex-1 overflow-y-auto bg-[#F1F5F9] pb-20 md:pb-6"
         >
           {/* Alerte réseau hors-ligne / reconnexion */}
           {isOffline && (

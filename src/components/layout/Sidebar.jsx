@@ -267,6 +267,27 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
     const { t } = useTranslation();
 
     const [recherche, setRecherche] = useState('');
+    const [sidebarMode, setSidebarMode] = useState(() => {
+        try { return localStorage.getItem('sirh_sidebar_mode') || 'essential'; } catch { return 'essential'; }
+    });
+
+    useEffect(() => {
+        try { localStorage.setItem('sirh_sidebar_mode', sidebarMode); } catch {}
+    }, [sidebarMode]);
+
+    const ESSENTIAL_PATHS = useMemo(() => [
+        '/',
+        '/employees',
+        '/org-chart',
+        '/payroll',
+        '/leaves',
+        '/procedures',
+        '/recruitment',
+        '/documents',
+        '/signataires',
+        '/bilan-social'
+    ], []);
+
     const [openCategories, setOpenCategories] = useState(() => {
         try {
             const saved = localStorage.getItem('sirh_sidebar_categories');
@@ -415,26 +436,66 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
 
     const categoriesList = Object.keys(groupedItems);
 
+    const essentialItems = useMemo(() => {
+        return ESSENTIAL_PATHS
+            .map((p) => roleAllowedItems.find((i) => i.path === p))
+            .filter(Boolean);
+    }, [ESSENTIAL_PATHS, roleAllowedItems]);
+
+    const showEssentialView = sidebarMode === 'essential' && !recherche.trim();
+
     return (
-        <div className={cn('flex h-full w-72 flex-col border-r bg-white shadow-[2px_0_12px_-3px_rgba(0,0,0,0.08)] transition-all shrink-0', className)}>
-            {/* Entête du Domaine Actuel */}
-            <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5 bg-slate-50/80 shrink-0">
-                <div className="flex items-center gap-2.5 text-slate-900">
-                    <span className="p-1.5 rounded-lg bg-[#002B7F] text-white shadow-xs">
-                        <Grid size={16} />
-                    </span>
-                    <div>
-                        <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
-                            {currentDomain}
-                        </h2>
-                        <span className="text-[10px] text-slate-500 font-medium">
-                            {navItems.length} modules • {roleAllowedItems.length} au total
+        <div className={cn('flex h-full w-72 flex-col border-r border-slate-200/80 bg-white shadow-[2px_0_16px_-4px_rgba(0,43,127,0.08)] transition-all shrink-0', className)}>
+            {/* Entête + Sélecteur Mode Essentiel / Complet */}
+            <div className="border-b border-slate-100 px-4 py-3 bg-gradient-to-b from-slate-50 to-white shrink-0 space-y-2.5">
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5 text-slate-900">
+                        <span className="p-1.5 rounded-lg bg-[#002B7F] text-white shadow-xs">
+                            <Grid size={15} />
                         </span>
+                        <div>
+                            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#002B7F]">
+                                {showEssentialView ? 'Espace Essentiel' : currentDomain}
+                            </h2>
+                            <span className="text-[10px] text-slate-500 font-medium">
+                                {showEssentialView
+                                    ? `${essentialItems.length} modules quotidiens`
+                                    : `${navItems.length} modules • ${roleAllowedItems.length} au total`}
+                            </span>
+                        </div>
                     </div>
+                    <span className="text-[10px] font-black bg-emerald-50 text-[#008000] px-2 py-0.5 rounded-full border border-emerald-200">
+                        SII
+                    </span>
                 </div>
-                <span className="text-[10px] font-black bg-emerald-50 text-[#008000] px-2 py-0.5 rounded-full border border-emerald-200">
-                    PRO
-                </span>
+
+                {/* Bascule 1-clic Essentiel / Complet */}
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100/90 border border-slate-200/70">
+                    <button
+                        type="button"
+                        onClick={() => setSidebarMode('essential')}
+                        className={cn(
+                            'py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer',
+                            sidebarMode === 'essential'
+                                ? 'bg-white text-[#002B7F] shadow-xs'
+                                : 'text-slate-500 hover:text-slate-800'
+                        )}
+                    >
+                        Essentiel ({essentialItems.length})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setSidebarMode('full')}
+                        className={cn(
+                            'py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer',
+                            sidebarMode === 'full'
+                                ? 'bg-white text-[#002B7F] shadow-xs'
+                                : 'text-slate-500 hover:text-slate-800'
+                        )}
+                    >
+                        Complet ({roleAllowedItems.length})
+                    </button>
+                </div>
             </div>
 
             {/* Barre de Recherche Globale Multi-Domaines (toujours visible) */}
@@ -458,7 +519,7 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                     )}
                 </div>
 
-                {currentDomain !== 'Accueil' && !recherche.trim() && (
+                {!showEssentialView && currentDomain !== 'Accueil' && !recherche.trim() && (
                     <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
                         <span>{categoriesList.length} pôles thématiques</span>
                         <div className="flex gap-2">
@@ -559,8 +620,39 @@ export function Sidebar({ className, setIsMobileMenuOpen, currentDomain = 'Accue
                     </div>
                 ) : null}
 
-                {/* Si Accueil (et aucune recherche globale active) : Affichage direct sans accordéon */}
-                {currentDomain === 'Accueil' && !recherche.trim() ? (
+                {/* Vue Essentielle épurée (10 modules du quotidien) OU Accueil direct */}
+                {showEssentialView ? (
+                    <div className="space-y-1">
+                        {essentialItems.map((item) => {
+                            const isActive = location.pathname === item.path;
+                            return (
+                                <Link
+                                    key={`ess-${item.path}`}
+                                    to={item.path}
+                                    onMouseEnter={() => prefetchRoute(item.path)}
+                                    onFocus={() => prefetchRoute(item.path)}
+                                    onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
+                                    className={cn(
+                                        'flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all group',
+                                        isActive
+                                            ? 'bg-[#002B7F] text-white font-bold shadow-sm'
+                                            : 'text-slate-700 hover:bg-slate-100/90 hover:text-[#002B7F]'
+                                    )}
+                                >
+                                    <item.icon className={cn('h-4 w-4 shrink-0 transition-colors', isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#002B7F]')} />
+                                    <span className="truncate">{item.name}</span>
+                                </Link>
+                            );
+                        })}
+                        <button
+                            type="button"
+                            onClick={() => setSidebarMode('full')}
+                            className="w-full mt-3 px-3 py-2 rounded-xl border border-dashed border-slate-200 text-[11px] font-semibold text-slate-500 hover:border-[#002B7F]/40 hover:text-[#002B7F] hover:bg-blue-50/40 transition-all text-center cursor-pointer"
+                        >
+                            + Explorer les {roleAllowedItems.length} modules (ou ⌘K)
+                        </button>
+                    </div>
+                ) : currentDomain === 'Accueil' && !recherche.trim() ? (
                     <div className="space-y-1">
                         {itemsFiltres.map((item) => {
                             const isActive = location.pathname === item.path;

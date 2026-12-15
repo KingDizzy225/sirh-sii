@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
-import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, Plus, List, User, Users, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, Plus, List, User, Users, ChevronLeft, ChevronRight, Clock, Scale, Activity } from 'lucide-react';
 import { useDebounce } from '../hooks/useDebounce';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -417,54 +417,54 @@ END:VCALENDAR`;
                     <p className="text-slate-400 text-sm font-medium mt-0.5">Suivi des plannings, soldes légaux et flux d'approbation d'équipe.</p>
                 </div>
                 <div className="flex items-center space-x-2">
-                    <Button className="gap-2 bg-slate-900 hover:bg-slate-800 text-white shadow-xs rounded-xl text-xs font-semibold" onClick={() => setIsLeaveModalOpen(true)}>
+                    <Button className="gap-2 bg-[#002B7F] hover:bg-[#001F5C] text-white shadow-xs rounded-xl text-xs font-semibold" onClick={() => setIsLeaveModalOpen(true)}>
                         <Plus size={16} /> Demander un Congé
                     </Button>
                 </div>
             </div>
 
-            {/* 4 CARTES KPI PASTEL HARMONISÉES AVEC LE DASHBOARD */}
+            {/* 4 CARTES KPI ENTERPRISE SII (fond blanc net, liseré corporate, zéro emoji) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-[#EFF6FF] border border-[#DBEAFE] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
-                        📊
+                <div className="bg-white border border-slate-200/80 border-t-[3px] border-t-[#002B7F] rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#002B7F] flex items-center justify-center shrink-0">
+                        <Activity className="h-5 w-5" />
                     </div>
                     <div>
-                        <p className="text-xs font-semibold text-slate-600">Taux de Présence</p>
-                        <p className="text-2xl font-black text-slate-900">96.2%</p>
-                        <p className="text-[11px] text-emerald-600 font-semibold">Présentéisme optimal</p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Taux de Présence</p>
+                        <p className="text-2xl font-black text-slate-900 tabular-nums">96.2%</p>
+                        <p className="text-[11px] text-[#008000] font-semibold">Présentéisme optimal</p>
                     </div>
                 </div>
 
-                <div className="bg-[#ECFDF5] border border-[#D1FAE5] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
-                        🏖️
+                <div className="bg-white border border-slate-200/80 border-t-[3px] border-t-[#008000] rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#008000] flex items-center justify-center shrink-0">
+                        <CalendarIcon className="h-5 w-5" />
                     </div>
                     <div>
-                        <p className="text-xs font-semibold text-slate-600">Congés en Cours</p>
-                        <p className="text-2xl font-black text-slate-900">8 <span className="text-sm font-bold text-slate-600">salariés</span></p>
-                        <p className="text-[11px] text-slate-500 font-semibold">Absences planifiées</p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Congés en Cours</p>
+                        <p className="text-2xl font-black text-slate-900 tabular-nums">8 <span className="text-sm font-bold text-slate-500">salariés</span></p>
+                        <p className="text-[11px] text-slate-500 font-medium">Absences planifiées</p>
                     </div>
                 </div>
 
-                <div className="bg-[#FFFBEB] border border-[#FEF3C7] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
-                        ⏳
+                <div className="bg-white border border-slate-200/80 border-t-[3px] border-t-amber-500 rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <Clock className="h-5 w-5" />
                     </div>
                     <div>
-                        <p className="text-xs font-semibold text-slate-600">En Attente Validation</p>
-                        <p className="text-2xl font-black text-slate-900">{pendingApprovals.length} <span className="text-sm font-bold text-slate-600">demande{pendingApprovals.length > 1 ? 's' : ''}</span></p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">En Attente Validation</p>
+                        <p className="text-2xl font-black text-slate-900 tabular-nums">{pendingApprovals.length} <span className="text-sm font-bold text-slate-500">demande{pendingApprovals.length > 1 ? 's' : ''}</span></p>
                         <p className="text-[11px] text-amber-700 font-semibold">À traiter sous 48h</p>
                     </div>
                 </div>
 
-                <div className="bg-sky-50 border border-sky-200/80 rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#002B7F] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
-                        ⚖️
+                <div className="bg-white border border-slate-200/80 border-t-[3px] border-t-sky-600 rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+                        <Scale className="h-5 w-5" />
                     </div>
                     <div>
-                        <p className="text-xs font-semibold text-slate-600">Solde Moyen d'Équipe</p>
-                        <p className="text-2xl font-black text-slate-900">22.4 <span className="text-sm font-bold text-slate-600">j</span></p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Solde Moyen d&apos;Équipe</p>
+                        <p className="text-2xl font-black text-slate-900 tabular-nums">22.4 <span className="text-sm font-bold text-slate-500">j</span></p>
                         <p className="text-[11px] text-[#002B7F] font-semibold">Droits annuels acquis</p>
                     </div>
                 </div>

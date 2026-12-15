@@ -370,31 +370,23 @@ export function Dashboard() {
             )}
 
             {/* ══════════════════════════════════════════════════════════════ */}
-            {/* 1. HERO COCKPIT EXÉCUTIF - PALETTE CORPORATE BLEU NUIT / ARDOISE */}
+            {/* 1. HERO COCKPIT EXÉCUTIF — SIGNATURE CORPORATE SII #002B7F     */}
             {/* ══════════════════════════════════════════════════════════════ */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-6 md:p-8 shadow-xl border border-slate-800">
-                {/* Lueur d'ambiance sobre */}
-                <div className="absolute -right-20 -top-20 w-[450px] h-[450px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
-                <div className="absolute left-1/3 -bottom-20 w-[400px] h-[400px] bg-teal-500/10 rounded-full blur-[90px] pointer-events-none"></div>
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#001440] via-[#002B7F] to-[#001D59] text-white p-6 md:p-8 shadow-xl border border-[#002B7F]/40">
+                {/* Lueur d'ambiance SII */}
+                <div className="absolute -right-20 -top-20 w-[420px] h-[420px] bg-sky-400/15 rounded-full blur-[100px] pointer-events-none"></div>
+                <div className="absolute left-1/3 -bottom-20 w-[380px] h-[380px] bg-[#008000]/20 rounded-full blur-[90px] pointer-events-none"></div>
 
                 <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     <div className="space-y-2.5">
-                        {/* Puces de Statut Supérieures */}
+                        {/* Puces de Statut Supérieures épurées */}
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-black bg-white text-[#002B7F] shadow-xs border border-white">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-black bg-white text-[#002B7F] shadow-xs">
                                 <img src="/logo.png" alt="SII" className="h-4 w-auto object-contain" />
-                                <span>SII Côte d'Ivoire</span>
+                                <span>SII Côte d&apos;Ivoire</span>
                             </span>
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 backdrop-blur-md text-blue-200 border border-white/15 shadow-xs">
-                                <ShieldCheck className="h-3.5 w-3.5 text-blue-400" />
-                                Cockpit Exécutif · Enterprise Edition
-                            </span>
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                Réseau Télécoms 100% Opérationnel
-                            </span>
-                            <span className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium bg-white/5 text-slate-300 border border-white/10">
-                                <Sun className="h-3.5 w-3.5 text-amber-400" />
+                            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-blue-100 border border-white/15">
+                                <Sun className="h-3.5 w-3.5 text-amber-300" />
                                 Abidjan · {todayLabel}
                             </span>
                             <button
@@ -407,8 +399,8 @@ export function Dashboard() {
                             </button>
                         </div>
 
-                        <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif">
-                            Bonjour, {user?.name || 'Direction Générale RH'} 👋
+                        <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                            Bonjour, {user?.name || 'Direction Générale RH'}
                         </h1>
                         <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
                             Supervision stratégique des <strong>{stats.totalEmployees} collaborateurs</strong>, pilotage de la masse salariale UEMOA, télémétrie des agences et conformité légale en direct.

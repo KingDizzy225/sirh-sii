@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Badge } from '../components/ui/badge';
-import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ArrowUpDown, RotateCcw, MoreHorizontal, Plus, Trash2, Pencil, Eye, UserX, Sparkles, Copy } from 'lucide-react';
+import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ArrowUpDown, RotateCcw, MoreHorizontal, Plus, Trash2, Pencil, Eye, UserX, Sparkles, Copy, Users, Building2, Scale } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RequirePermission } from '../components/auth/ProtectedRoute';
@@ -863,55 +863,55 @@ export function Employees() {
                 </div>
             </div>
 
-            {/* 4 CARTES KPI PASTEL (cliquables pour filtrer directement) */}
+            {/* 4 CARTES KPI ENTERPRISE SII (fond blanc net, liseré corporate, zéro emoji) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <button
                     type="button"
                     onClick={() => setStatusFilter('Actif')}
                     title="Filtrer les collaborateurs actifs"
-                    className="bg-[#EFF6FF] border border-[#DBEAFE] hover:border-[#002B7F]/40 hover:shadow-md rounded-2xl p-4 shadow-xs flex items-center gap-3.5 text-left transition-all cursor-pointer"
+                    className="bg-white border border-slate-200/80 border-t-[3px] border-t-[#002B7F] hover:shadow-md rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5 text-left transition-all cursor-pointer group"
                 >
-                    <div className="w-10 h-10 rounded-xl bg-[#002B7F] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
-                        👥
+                    <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#002B7F] group-hover:bg-[#002B7F] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                        <Users className="h-5 w-5" />
                     </div>
                     <div>
-                        <p className="text-xs font-semibold text-slate-600">Total Salariés</p>
-                        <p className="text-2xl font-black text-slate-900">{kpiMetrics.total}</p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Salariés</p>
+                        <p className="text-2xl font-black text-slate-900 tabular-nums">{kpiMetrics.total}</p>
                         <p className="text-[11px] text-[#008000] font-semibold">{kpiMetrics.active} actifs ({kpiMetrics.activePct}%)</p>
                     </div>
                 </button>
 
-                <div className="bg-[#ECFDF5] border border-[#D1FAE5] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#008000] text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
-                        🛡️
+                <div className="bg-white border border-slate-200/80 border-t-[3px] border-t-[#008000] rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#008000] flex items-center justify-center shrink-0">
+                        <Building2 className="h-5 w-5" />
                     </div>
                     <div>
-                        <p className="text-xs font-semibold text-slate-600">Départements</p>
-                        <p className="text-2xl font-black text-slate-900">{departments.length}</p>
-                        <p className="text-[11px] text-slate-500 font-semibold">Entités opérationnelles actives</p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Départements</p>
+                        <p className="text-2xl font-black text-slate-900 tabular-nums">{departments.length}</p>
+                        <p className="text-[11px] text-slate-500 font-medium">Entités opérationnelles actives</p>
                     </div>
                 </div>
 
-                <div className="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
-                        ✨
+                <div className="bg-white border border-slate-200/80 border-t-[3px] border-t-sky-600 rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+                        <Scale className="h-5 w-5" />
                     </div>
                     <div>
-                        <p className="text-xs font-semibold text-slate-600">Parité F / H</p>
-                        <p className="text-2xl font-black text-slate-900">{kpiMetrics.femalePct}% / {kpiMetrics.malePct}%</p>
-                        <p className="text-[11px] text-emerald-700 font-semibold">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Parité F / H</p>
+                        <p className="text-2xl font-black text-slate-900 tabular-nums">{kpiMetrics.femalePct}% / {kpiMetrics.malePct}%</p>
+                        <p className="text-[11px] text-sky-700 font-semibold">
                             {kpiMetrics.genderKnown ? 'Calculé sur effectif renseigné' : 'Conforme charte mixité'}
                         </p>
                     </div>
                 </div>
 
-                <div className="bg-[#FFFBEB] border border-[#FEF3C7] rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
-                        📅
+                <div className="bg-white border border-slate-200/80 border-t-[3px] border-t-amber-500 rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <CalendarIcon className="h-5 w-5" />
                     </div>
                     <div>
-                        <p className="text-xs font-semibold text-slate-600">Solde Congés Moyen</p>
-                        <p className="text-2xl font-black text-slate-900">{kpiMetrics.avgLeave} <span className="text-sm font-bold text-slate-600">j</span></p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Solde Congés Moyen</p>
+                        <p className="text-2xl font-black text-slate-900 tabular-nums">{kpiMetrics.avgLeave} <span className="text-sm font-bold text-slate-500">j</span></p>
                         <p className="text-[11px] text-[#008000] font-semibold">Droit annuel régularisé</p>
                     </div>
                 </div>
