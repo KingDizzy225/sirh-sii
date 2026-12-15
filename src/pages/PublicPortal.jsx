@@ -423,7 +423,40 @@ export function PublicPortal() {
     ];
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col items-center py-8 px-4 sm:px-6 lg:px-8 text-slate-100">
+        <div className="min-h-screen bg-gradient-to-br from-[#001845] via-[#002B7F] to-[#00163E] flex flex-col items-center text-white">
+            {/* Barre Supérieure Officielle Vert SII (identique à la Main Bar SIRH) */}
+            <header className="sticky top-0 z-30 w-full h-16 bg-[#008000] border-b border-white/15 shadow-md px-4 sm:px-6 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                    <div className="h-10 px-2 py-1 rounded-xl bg-white border border-white/30 flex items-center justify-center shadow-sm">
+                        <img src="/logo.png" alt="SII" className="h-7 w-auto object-contain" />
+                    </div>
+                    <div className="flex flex-col leading-none gap-0.5">
+                        <span className="text-sm sm:text-base font-extrabold tracking-tight text-white">
+                            Guichet Collaborateur <span className="font-black">SII</span>
+                        </span>
+                        <span className="text-[10px] font-semibold text-white/85 uppercase tracking-wider">
+                            SII Côte d'Ivoire · Libre-Service Sans Mot de Passe
+                        </span>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                    <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold text-white">
+                        <span className="w-2 h-2 rounded-full bg-emerald-300 ring-2 ring-white/70 animate-pulse" />
+                        <span>Borne Ouverte</span>
+                    </div>
+                    <button
+                        onClick={() => navigate('/login')}
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#002B7F] hover:bg-[#001F5C] border border-white/25 text-white text-xs font-bold transition-all shadow-sm cursor-pointer group"
+                    >
+                        <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
+                        <span className="hidden sm:inline">Console RH / Connexion</span>
+                        <span className="sm:hidden">Connexion</span>
+                    </button>
+                </div>
+            </header>
+
+            <div className="w-full flex flex-col items-center py-8 px-4 sm:px-6 lg:px-8">
             {/* Notification Toast */}
             <AnimatePresence>
                 {notification && (
@@ -432,8 +465,8 @@ export function PublicPortal() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         className={cn(
-                            "fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-sm border backdrop-blur-md",
-                            notification.isError ? "bg-rose-600/90 border-rose-500 text-white" : "bg-emerald-600/90 border-emerald-500 text-white"
+                            "fixed top-20 left-1/2 -translate-x-1/2 z-50 px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-sm border backdrop-blur-md",
+                            notification.isError ? "bg-rose-600/95 border-rose-400 text-white" : "bg-[#008000]/95 border-white/30 text-white"
                         )}
                     >
                         {notification.isError ? <AlertCircle size={20} /> : <CheckCircle2 size={20} />}
@@ -442,52 +475,32 @@ export function PublicPortal() {
                 )}
             </AnimatePresence>
 
-            {/* Barre Supérieure & Navigation Rapide */}
-            <motion.div 
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="w-full max-w-4xl mb-6 flex items-center justify-between gap-4 flex-wrap"
-            >
-                <button
-                    onClick={() => navigate('/login')}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition-all shadow-sm group"
-                >
-                    <ArrowLeft size={15} className="group-hover:-translate-x-0.5 transition-transform text-blue-400" />
-                    <span>Accès Console RH / Connexion</span>
-                </button>
-
-                <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span className="text-xs font-mono text-slate-400">Borne Libre-Service Ouverte</span>
-                </div>
-            </motion.div>
-
             {/* Header Officiel */}
             <motion.div 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="w-full max-w-4xl mb-6 text-center"
             >
-                <div className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-blue-950/70 border border-blue-500/30 text-blue-400 mb-3 shadow-inner">
-                    <Building size={16} className="mr-2 text-blue-400" />
+                <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white mb-3 shadow-inner">
+                    <Building size={15} className="mr-2 text-emerald-300" />
                     <span className="font-mono text-xs tracking-wider uppercase font-bold text-white">SII Côte d'Ivoire · Guichet Unique Salarié</span>
                 </div>
                 <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
                     Espace Libre-Service Collaborateur
                 </h1>
-                <p className="mt-2 text-sm text-slate-400 max-w-2xl mx-auto">
-                    Pointage de présence, téléchargement d'attestations certifiées QR Hash, demandes d'avances et suivi de dossier sans mot de passe.
+                <p className="mt-2 text-sm text-white/80 max-w-2xl mx-auto">
+                    Pointage de présence, téléchargement d'attestations officielles SII, demandes d'avances et suivi de dossier sans mot de passe.
                 </p>
             </motion.div>
 
-            {/* Navigation horizontale par onglets */}
+            {/* Navigation horizontale par onglets (Bleu SII & Actif Vert SII) */}
             <motion.div 
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
                 className="w-full max-w-4xl mb-8"
             >
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 bg-slate-900/60 p-2 rounded-2xl border border-slate-800 backdrop-blur-xl">
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 bg-black/25 p-2 rounded-2xl border border-white/15 backdrop-blur-xl">
                     {navTabs.map((tab) => {
                         const Icon = tab.icon;
                         const isActive = activeTab === tab.id;
@@ -496,10 +509,10 @@ export function PublicPortal() {
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={cn(
-                                    "flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-xs font-semibold transition-all duration-200",
+                                    "flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer",
                                     isActive
-                                        ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30 scale-[1.02]"
-                                        : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+                                        ? "bg-[#008000] text-white shadow-lg ring-1 ring-white/30 scale-[1.02] font-bold"
+                                        : "text-white/80 hover:text-white hover:bg-white/12"
                                 )}
                             >
                                 <Icon size={18} />
@@ -1307,11 +1320,12 @@ export function PublicPortal() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="mt-10 flex items-center gap-2 text-slate-500 text-xs text-center"
+                className="mt-10 flex items-center gap-2 text-white/70 text-xs text-center"
             >
-                <Shield size={14} />
+                <Shield size={14} className="text-emerald-300" />
                 <p>SIRH Enterprise · Guichet Libre-Service Sécurisé · SII Côte d'Ivoire</p>
             </motion.div>
+            </div>
         </div>
     );
 }

@@ -635,16 +635,39 @@ export function EmployeePortal() {
                 animate="visible"
                 className="max-w-7xl mx-auto space-y-8"
             >
-                {/* Header Section */}
-                <motion.div variants={itemVariants} className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                    <div>
-                        <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 mb-2 font-['Outfit']">
-                            {greeting}, <span className="text-gradient">{firstName}</span>
-                        </h2>
-                        <p className="text-slate-500 text-lg flex items-center gap-2">
-                            <Sparkles className="text-amber-400" size={18} />
-                            {currentTime.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} — Prêt pour une excellente journée ?
-                        </p>
+                {/* Header Hero Corporate SII */}
+                <motion.div
+                    variants={itemVariants}
+                    className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#002B7F] via-[#003399] to-[#002266] p-6 md:p-7 text-white shadow-lg border border-white/10"
+                >
+                    <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#008000] via-emerald-400 to-[#008000]" />
+                    <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider text-white mb-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
+                                Mon Espace Collaborateur · SII Côte d'Ivoire
+                            </div>
+                            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                                {greeting}, {firstName}
+                            </h2>
+                            <p className="text-white/80 text-sm mt-1 flex items-center gap-2 capitalize">
+                                <Calendar size={15} className="text-emerald-300 shrink-0" />
+                                {currentTime.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                            </p>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                            <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 backdrop-blur-sm text-right">
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-white/75">Heure Locale</div>
+                                <div className="font-mono text-lg font-extrabold text-white tracking-wider">
+                                    {currentTime.toLocaleTimeString('fr-FR')}
+                                </div>
+                            </div>
+                            <div className="px-3.5 py-2.5 rounded-xl bg-[#008000] border border-white/25 shadow-sm text-xs font-bold text-white flex items-center gap-1.5">
+                                <CheckCircle2 size={15} />
+                                {hasClockedOut ? 'Journée terminée' : hasClockedIn ? 'En poste' : 'Prêt à pointer'}
+                            </div>
+                        </div>
                     </div>
                 </motion.div>
 
