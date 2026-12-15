@@ -46,26 +46,6 @@ export function Employees() {
     const [copiedValue, setCopiedValue] = useState(null);
     const [quickViewEmp, setQuickViewEmp] = useState(null);
     const lastCheckedIndexRef = useRef(null);
-
-    const quickViewIndex = useMemo(() => {
-        if (!quickViewEmp) return -1;
-        return filteredEmployees.findIndex((e) => e.id === quickViewEmp.id);
-    }, [quickViewEmp, filteredEmployees]);
-
-    useEffect(() => {
-        if (!quickViewEmp) return undefined;
-        const onKey = (e) => {
-            if (e.key === 'Escape') {
-                setQuickViewEmp(null);
-            } else if (e.key === 'ArrowRight' && quickViewIndex >= 0 && quickViewIndex < filteredEmployees.length - 1) {
-                setQuickViewEmp(filteredEmployees[quickViewIndex + 1]);
-            } else if (e.key === 'ArrowLeft' && quickViewIndex > 0) {
-                setQuickViewEmp(filteredEmployees[quickViewIndex - 1]);
-            }
-        };
-        window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
-    }, [quickViewEmp, quickViewIndex, filteredEmployees]);
     const [contextMenu, setContextMenu] = useState(null); // { emp, x, y }
     const [editModal, setEditModal] = useState(null); // employee being edited
     const [editForm, setEditForm] = useState({});
@@ -166,6 +146,26 @@ export function Employees() {
 
     const totalPages = pageSize === 0 ? 1 : Math.max(1, Math.ceil(filteredEmployees.length / pageSize));
     const safePage = Math.min(currentPage, totalPages);
+
+    const quickViewIndex = useMemo(() => {
+        if (!quickViewEmp) return -1;
+        return filteredEmployees.findIndex((e) => e.id === quickViewEmp.id);
+    }, [quickViewEmp, filteredEmployees]);
+
+    useEffect(() => {
+        if (!quickViewEmp) return undefined;
+        const onKey = (e) => {
+            if (e.key === 'Escape') {
+                setQuickViewEmp(null);
+            } else if (e.key === 'ArrowRight' && quickViewIndex >= 0 && quickViewIndex < filteredEmployees.length - 1) {
+                setQuickViewEmp(filteredEmployees[quickViewIndex + 1]);
+            } else if (e.key === 'ArrowLeft' && quickViewIndex > 0) {
+                setQuickViewEmp(filteredEmployees[quickViewIndex - 1]);
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [quickViewEmp, quickViewIndex, filteredEmployees]);
 
     const paginatedEmployees = useMemo(() => {
         if (pageSize === 0) return filteredEmployees;
