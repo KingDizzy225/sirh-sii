@@ -12,6 +12,7 @@ import { RequirePermission } from '../components/auth/ProtectedRoute';
 import { api } from '../lib/api.js';
 import { useDebounce } from '../hooks/useDebounce';
 import { useConfirm } from '../components/ui/ConfirmDialog';
+import { ImportEmployeesModal } from '../components/employees/ImportEmployeesModal';
 
 const normalizeText = (str) =>
     (str || '')
@@ -34,6 +35,7 @@ export function Employees() {
     const [employees, setEmployees] = useState([]);
     const [notification, setNotification] = useState(null);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+    const [isImportModalOpen, setIsImportModalOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [selectedEmployees, setSelectedEmployees] = useState([]);
     const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
@@ -419,7 +421,7 @@ export function Employees() {
     };
 
     const triggerImport = () => {
-        if (fileInputRef.current) fileInputRef.current.click();
+        setIsImportModalOpen(true);
     };
 
     const handleFileUpload = (event) => {
@@ -874,7 +876,7 @@ export function Employees() {
                             </Button>
                         </div>
                     )}
-                    <Button variant="outline" className="rounded-xl text-xs font-semibold" onClick={triggerImport}>Importer CSV</Button>
+                    <Button variant="outline" className="rounded-xl text-xs font-semibold border-[#008000]/40 text-[#008000] hover:bg-emerald-50" onClick={triggerImport}>Importer Excel / CSV</Button>
                     <Button variant="outline" className="rounded-xl text-xs font-semibold" onClick={handleExport}>Exporter CSV</Button>
                     <Button variant="outline" className="rounded-xl text-xs font-semibold" onClick={telechargerRegistre}>Registre Légal</Button>
                     <Button className="gap-2 bg-[#002B7F] hover:bg-[#001F5C] text-white shadow-xs rounded-xl text-xs font-semibold" onClick={() => setIsAddModalOpen(true)}>
@@ -1506,6 +1508,15 @@ export function Employees() {
                 </div>
                 );
             })()}
+            <ImportEmployeesModal
+                open={isImportModalOpen}
+                onClose={() => setIsImportModalOpen(false)}
+                existingEmployees={employees}
+                onImported={(msg) => {
+                    showNotification(msg);
+                    loadEmployees();
+                }}
+            />
         </div>
     );
 }

@@ -19,16 +19,19 @@ router.get('/executive', requireRole(['ADMIN', 'Administrator', 'HR']), async (r
             latestPayrolls
         ] = await Promise.all([
             prisma.employee.count(),
-            prisma.employee.count({ where: { status: 'ACTIVE' } }),
-            prisma.employee.count({ where: { status: 'ON_LEAVE' } }),
+            prisma.employee.count({ where: { status: { in: ['ACTIVE', 'Actif', 'ACTIF'] } } }),
+            prisma.employee.count({ where: { status: { in: ['ON_LEAVE', 'En congé', 'EN_CONGE'] } } }),
             prisma.employee.groupBy({
                 by: ['department'],
                 _count: { id: true },
                 orderBy: { _count: { id: 'desc' } }
             }).catch(() => []),
-            prisma.leaveRequest.count({
-                where: { status: { in: ['PENDING', 'PENDING_HR'] } }
-            }).catch(() => 0),
+            (prisma.leave
+                ? prisma.leave.count({
+                    where: { status: { in: ['PENDING', 'PENDING_HR', 'En attente', 'EN_ATTENTE'] } }
+                  })
+                : Promise.resolve(0)
+            ).catch(() => 0),
             prisma.payroll.findMany({
                 take: 250,
                 orderBy: { createdAt: 'desc' },
