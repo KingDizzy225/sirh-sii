@@ -447,16 +447,20 @@ END:VCALENDAR`;
                     </div>
                 </div>
 
-                <div className="bg-white border border-slate-200/80 border-t-[3px] border-t-amber-500 rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5">
+                <button
+                    type="button"
+                    onClick={() => { if (isManagerOrAdmin) { setActiveTab('approvals'); setTeamStatusFilter('PENDING'); setTeamPage(1); } }}
+                    className="bg-white border border-slate-200/80 border-t-[3px] border-t-amber-500 hover:shadow-md rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5 text-left transition-all cursor-pointer"
+                >
                     <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                         <Clock className="h-5 w-5" />
                     </div>
                     <div>
                         <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">En Attente Validation</p>
                         <p className="text-2xl font-black text-slate-900 tabular-nums">{pendingApprovals.length} <span className="text-sm font-bold text-slate-500">demande{pendingApprovals.length > 1 ? 's' : ''}</span></p>
-                        <p className="text-[11px] text-amber-700 font-semibold">À traiter sous 48h</p>
+                        <p className="text-[11px] text-amber-700 font-semibold">Cliquer pour traiter sous 48h</p>
                     </div>
-                </div>
+                </button>
 
                 <div className="bg-white border border-slate-200/80 border-t-[3px] border-t-sky-600 rounded-2xl p-4 shadow-[0_1px_3px_rgba(0,43,127,0.06)] flex items-center gap-3.5">
                     <div className="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
@@ -470,30 +474,30 @@ END:VCALENDAR`;
                 </div>
             </div>
 
-            {/* Tabs Navigation */}
-            <div className="flex space-x-1 bg-slate-100 p-1.5 rounded-2xl w-max mb-6">
+            {/* Tabs Navigation (Segmenté SII) */}
+            <div className="inline-flex flex-wrap gap-1 bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-xs mb-6">
                 {isManagerOrAdmin && (
                     <button
                         onClick={() => setActiveTab('approvals')}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === 'approvals' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`}
+                        className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'approvals' ? 'bg-[#002B7F] text-white shadow-xs' : 'text-slate-600 hover:text-[#002B7F] hover:bg-slate-50'}`}
                     >
-                        <Check size={16} /> Demandes & Approbations
+                        <Check size={15} /> Demandes & Approbations
                         {pendingApprovals.length > 0 && (
-                            <span className="ml-1.5 bg-rose-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">{pendingApprovals.length}</span>
+                            <span className={`ml-1 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${activeTab === 'approvals' ? 'bg-white/20 text-white' : 'bg-rose-500 text-white'}`}>{pendingApprovals.length}</span>
                         )}
                     </button>
                 )}
                 <button
                     onClick={() => setActiveTab('calendar')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === 'calendar' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'calendar' ? 'bg-[#002B7F] text-white shadow-xs' : 'text-slate-600 hover:text-[#002B7F] hover:bg-slate-50'}`}
                 >
-                    <CalendarIcon size={16} /> Planning Calendrier
+                    <CalendarIcon size={15} /> Planning Calendrier
                 </button>
                 <button
                     onClick={() => setActiveTab('my-leaves')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === 'my-leaves' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'my-leaves' ? 'bg-[#002B7F] text-white shadow-xs' : 'text-slate-600 hover:text-[#002B7F] hover:bg-slate-50'}`}
                 >
-                    <User size={16} /> Mes Demandes Personnelles
+                    <User size={15} /> Mes Demandes Personnelles
                 </button>
             </div>
 

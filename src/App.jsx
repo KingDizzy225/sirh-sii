@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useState, useEffect, useRef, useMemo } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronRight, Home, WifiOff, Wifi, ArrowUp, Eye, EyeOff } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronRight, Home, WifiOff, Wifi, ArrowUp, Eye, EyeOff, Rows3 } from 'lucide-react';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -316,6 +316,9 @@ const AppContent = () => {
   const [privacyMode, setPrivacyMode] = useState(() => {
     try { return localStorage.getItem('sirh_privacy_mode') === 'true'; } catch { return false; }
   });
+  const [compactMode, setCompactMode] = useState(() => {
+    try { return localStorage.getItem('sirh_density') === 'compact'; } catch { return false; }
+  });
   const [routeProgress, setRouteProgress] = useState(false);
   const goChordTimerRef = useRef(null);
   const mainRef = useRef(null);
@@ -324,6 +327,11 @@ const AppContent = () => {
     document.body.classList.toggle('privacy-mode', privacyMode);
     try { localStorage.setItem('sirh_privacy_mode', String(privacyMode)); } catch {}
   }, [privacyMode]);
+
+  useEffect(() => {
+    document.body.classList.toggle('density-compact', compactMode);
+    try { localStorage.setItem('sirh_density', compactMode ? 'compact' : 'comfortable'); } catch {}
+  }, [compactMode]);
 
   // Surveillance temps réel de la connexion réseau (agences 4G / terrain)
   useEffect(() => {
@@ -674,7 +682,21 @@ const AppContent = () => {
               </nav>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setCompactMode((c) => !c)}
+                title={compactMode ? 'Passer en affichage Confort (aéré)' : 'Passer en affichage Compact (haute densité tableaux)'}
+                className={`hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer border ${
+                  compactMode
+                    ? 'bg-blue-50 text-[#002B7F] border-blue-200'
+                    : 'text-slate-400 hover:text-[#002B7F] hover:bg-blue-50 border-transparent'
+                }`}
+              >
+                <Rows3 size={13} />
+                <span className="hidden lg:inline">{compactMode ? 'Compact' : 'Confort'}</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => setPrivacyMode((p) => !p)}
