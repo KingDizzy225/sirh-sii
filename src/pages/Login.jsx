@@ -210,6 +210,8 @@ export function Login() {
                     className="w-full"
                 >
                     <Card className="shadow-xl shadow-slate-200/70 border border-slate-200 bg-white rounded-3xl overflow-hidden">
+                        {/* Bandeau signature Bleu SII / Vert SII */}
+                        <div className="h-1.5 w-full bg-gradient-to-r from-[#002B7F] via-[#002B7F] to-[#008000]" />
                         
                         {/* En-tête de la Console */}
                         <div className="p-6 sm:p-7 pb-4 border-b border-slate-100 bg-gradient-to-b from-slate-50/80 to-white">
@@ -331,11 +333,12 @@ export function Login() {
                                 </Button>
                             </form>
 
-                            {/* Section Démo Express / Profils de Test Rapides */}
+                            {/* Section Démo Express / Profils de Test Rapides (masquée automatiquement en production) */}
+                            {(import.meta.env.DEV || import.meta.env.VITE_SHOW_DEMO_ACCOUNTS === 'true') && (
                             <div className="pt-2">
                                 <div className="flex items-center justify-between mb-2">
                                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                                        <KeyRound size={13} className="text-amber-500" /> Profils Démo en 1 Clic
+                                        <KeyRound size={13} className="text-amber-500" /> Profils Démo en 1 Clic (Dev)
                                     </span>
                                 </div>
                                 
@@ -354,7 +357,7 @@ export function Login() {
                                         onClick={() => handleQuickPersona('drh@sirh.com', 'SIIRH')}
                                         className="p-2.5 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200/80 transition-all text-left group cursor-pointer"
                                     >
-                                        <div className="text-xs font-bold text-emerald-700">Directeur RH</div>
+                                        <div className="text-xs font-bold text-[#008000]">Directeur RH</div>
                                         <div className="text-[10px] text-slate-500 truncate">Gouvernance</div>
                                     </button>
 
@@ -378,6 +381,7 @@ export function Login() {
                                     </button>
                                 )}
                             </div>
+                            )}
 
                             {/* Passerelles vers le Guichet Collaborateur & Éthique */}
                             <div className="pt-3 border-t border-slate-100 space-y-2">

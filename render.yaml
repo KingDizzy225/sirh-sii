@@ -16,6 +16,8 @@ services:
         value: production
       - key: JWT_SECRET
         generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
       - key: FRONTEND_URL
         sync: false # L'utilisateur pourra le définir dans le dashboard Render (URL de Vercel)
       - key: NODE_OPTIONS

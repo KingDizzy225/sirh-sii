@@ -5,6 +5,7 @@ import {
   ExternalLink, Sparkles, Clock, Globe, ArrowRight, Eye, X
 } from 'lucide-react';
 import { api } from '../lib/api';
+import { useAuth } from '../context/AuthContext';
 
 const FALLBACK_EMPLOYEES = [
   {
@@ -55,6 +56,7 @@ const EMPTY_EMP = {
 };
 
 export function KiosqueAttestations() {
+  const { token } = useAuth();
   const [employees, setEmployees] = useState(FALLBACK_EMPLOYEES);
   const [selectedEmployeeId, setSelectedEmployeeId] = useState(FALLBACK_EMPLOYEES[0].id);
   const [selectedDocType, setSelectedDocType] = useState('TRAVAIL'); // 'TRAVAIL', 'VISA', 'BANQUE', 'NON_REDEVANCE'
@@ -62,6 +64,7 @@ export function KiosqueAttestations() {
   const [destinationCountry, setDestinationCountry] = useState('France');
   const [showPreviewModal, setShowPreviewModal] = useState(false);
   const [generationSuccess, setGenerationSuccess] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -453,12 +456,42 @@ export function KiosqueAttestations() {
                 <Printer className="w-4 h-4 text-slate-600" /> Imprimer le document
               </button>
               <button
-                onClick={() => {
-                  alert(`Le document certifié pour ${currentEmp.nom} a été téléchargé en PDF.`);
+                type="button"
+                disabled={downloadingPdf}
+                onClick={async () => {
+                  const isRealUuid = /^[0-9a-f-]{16,}$/i.test(String(currentEmp.id || ''));
+                  if (!isRealUuid || !token) {
+                    window.print();
+                    return;
+                  }
+                  setDownloadingPdf(true);
+                  try {
+                    const base = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+                    const root = base.endsWith('/api') ? base.slice(0, -4) : base;
+                    const res = await fetch(
+                      `${root}/api/documents/generate-attestation/${currentEmp.id}?type=${encodeURIComponent(selectedDocType)}`,
+                      { headers: { Authorization: `Bearer ${token}` } }
+                    );
+                    if (!res.ok) throw new Error('Génération PDF indisponible');
+                    const blob = await res.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `attestation_${selectedDocType.toLowerCase()}_${(currentEmp.nom || 'sii').replace(/\s+/g, '_')}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    window.URL.revokeObjectURL(url);
+                  } catch {
+                    window.print();
+                  } finally {
+                    setDownloadingPdf(false);
+                  }
                 }}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition shadow-sm"
+                className="px-4 py-2 bg-[#002B7F] hover:bg-blue-900 disabled:opacity-60 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition shadow-sm cursor-pointer"
               >
-                <Download className="w-4 h-4" /> Télécharger PDF Officiel
+                <Download className="w-4 h-4" />
+                {downloadingPdf ? 'Génération PDF SII...' : 'Télécharger PDF Officiel (En-tête SII)'}
               </button>
             </div>
           </div>

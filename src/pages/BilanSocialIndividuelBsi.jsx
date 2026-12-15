@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   FileText,
   DollarSign,
@@ -20,73 +20,123 @@ import {
   Zap,
   Info
 } from 'lucide-react';
+import { api } from '../lib/api';
+
+const FALLBACK_BSI_EMPLOYEES = [
+  {
+    id: 'EMP-0142',
+    nom: 'Kouassi Konan Marc',
+    poste: 'Chef de Caisse Senior',
+    agence: 'Agence Abidjan Plateau',
+    departement: 'Opérations & Guichets',
+    anciennete: '8 ans 3 mois',
+    contrat: 'CDI Temps Plein',
+    salaireBrutAnnuel: 8640000,
+    salaireNetPercuAnnuel: 6850000,
+    primesPerformances: 1200000,
+    cotisationsPatronalesCnpsCmu: 1641600,
+    mutuelleSanteEmployeur: 780000,
+    budgetFormationFdfp: 850000,
+    avantagesNatureCarburant: 600000,
+    droitsRetraiteIdrCapitalises: 4120000,
+    epargneTontineSiiAbondement: 240000
+  },
+  {
+    id: 'EMP-0089',
+    nom: 'Aya Touré Cissé',
+    poste: 'Chargée de Clientèle Entreprises',
+    agence: 'Agence Cocody Deux-Plateaux',
+    departement: 'Développement Commercial',
+    anciennete: '5 ans 6 mois',
+    contrat: 'CDI Temps Plein',
+    salaireBrutAnnuel: 11400000,
+    salaireNetPercuAnnuel: 8950000,
+    primesPerformances: 2400000,
+    cotisationsPatronalesCnpsCmu: 2166000,
+    mutuelleSanteEmployeur: 920000,
+    budgetFormationFdfp: 1250000,
+    avantagesNatureCarburant: 960000,
+    droitsRetraiteIdrCapitalises: 3850000,
+    epargneTontineSiiAbondement: 300000
+  },
+  {
+    id: 'EMP-0034',
+    nom: 'Bamba Souleymane',
+    poste: 'Responsable Logistique & Approvisionnements',
+    agence: 'Agence Yopougon Siporex',
+    departement: 'Moyens Généraux',
+    anciennete: '12 ans 9 mois',
+    contrat: 'CDI Temps Plein',
+    salaireBrutAnnuel: 13200000,
+    salaireNetPercuAnnuel: 10450000,
+    primesPerformances: 1800000,
+    cotisationsPatronalesCnpsCmu: 2508000,
+    mutuelleSanteEmployeur: 920000,
+    budgetFormationFdfp: 600000,
+    avantagesNatureCarburant: 1440000,
+    droitsRetraiteIdrCapitalises: 7650000,
+    epargneTontineSiiAbondement: 360000
+  }
+];
+
+function computeAnciennete(hireDate) {
+  if (!hireDate) return 'En poste';
+  const start = new Date(hireDate);
+  if (Number.isNaN(start.getTime())) return 'En poste';
+  const months = Math.max(0, (new Date().getFullYear() - start.getFullYear()) * 12 + (new Date().getMonth() - start.getMonth()));
+  const ans = Math.floor(months / 12);
+  const reste = months % 12;
+  if (ans === 0) return `${reste} mois`;
+  return `${ans} an${ans > 1 ? 's' : ''}${reste > 0 ? ` ${reste} mois` : ''}`;
+}
 
 export default function BilanSocialIndividuelBsi() {
-  // Liste des collaborateurs éligibles pour consultation BSI
-  const employeesList = [
-    {
-      id: 'EMP-0142',
-      nom: 'Kouassi Konan Marc',
-      poste: 'Chef de Caisse Senior',
-      agence: 'Agence Abidjan Plateau',
-      departement: 'Opérations & Guichets',
-      anciennete: '8 ans 3 mois',
-      contrat: 'CDI Temps Plein',
-      salaireBrutAnnuel: 8640000,
-      salaireNetPercuAnnuel: 6850000,
-      primesPerformances: 1200000,
-      cotisationsPatronalesCnpsCmu: 1641600, // ~19% patronal CI (CNPS + CMU)
-      mutuelleSanteEmployeur: 780000, // 80% prise en charge employeur
-      budgetFormationFdfp: 850000, // 2 sessions certifiantes 2026
-      avantagesNatureCarburant: 600000,
-      droitsRetraiteIdrCapitalises: 4120000, // Provision IAS 19
-      epargneTontineSiiAbondement: 240000
-    },
-    {
-      id: 'EMP-0089',
-      nom: 'Aya Touré Cissé',
-      poste: 'Chargée de Clientèle Entreprises',
-      agence: 'Agence Cocody Deux-Plateaux',
-      departement: 'Développement Commercial',
-      anciennete: '5 ans 6 mois',
-      contrat: 'CDI Temps Plein',
-      salaireBrutAnnuel: 11400000,
-      salaireNetPercuAnnuel: 8950000,
-      primesPerformances: 2400000,
-      cotisationsPatronalesCnpsCmu: 2166000,
-      mutuelleSanteEmployeur: 920000,
-      budgetFormationFdfp: 1250000,
-      avantagesNatureCarburant: 960000,
-      droitsRetraiteIdrCapitalises: 3850000,
-      epargneTontineSiiAbondement: 300000
-    },
-    {
-      id: 'EMP-0034',
-      nom: 'Bamba Souleymane',
-      poste: 'Responsable Logistique & Approvisionnements',
-      agence: 'Agence Yopougon Siporex',
-      departement: 'Moyens Généraux',
-      anciennete: '12 ans 9 mois',
-      contrat: 'CDI Temps Plein',
-      salaireBrutAnnuel: 13200000,
-      salaireNetPercuAnnuel: 10450000,
-      primesPerformances: 1800000,
-      cotisationsPatronalesCnpsCmu: 2508000,
-      mutuelleSanteEmployeur: 920000,
-      budgetFormationFdfp: 600000,
-      avantagesNatureCarburant: 1440000,
-      droitsRetraiteIdrCapitalises: 7650000,
-      epargneTontineSiiAbondement: 360000
-    }
-  ];
-
-  const [selectedEmpId, setSelectedEmpId] = useState('EMP-0142');
+  const [employeesList, setEmployeesList] = useState(FALLBACK_BSI_EMPLOYEES);
+  const [selectedEmpId, setSelectedEmpId] = useState(FALLBACK_BSI_EMPLOYEES[0].id);
   const [activeTab, setActiveTab] = useState('vue_globale'); // 'vue_globale' | 'detail_composantes' | 'projection'
 
-  const currentEmp = employeesList.find((e) => e.id === selectedEmpId) || employeesList[0];
+  useEffect(() => {
+    let active = true;
+    api.get('/employees')
+      .then((res) => {
+        if (!active) return;
+        const list = Array.isArray(res.data) ? res.data : (res.data?.employees || []);
+        if (list.length > 0) {
+          const mapped = list.map((e) => {
+            const brutMensuel = Number(e.baseSalary || e.salary || 450000);
+            const brutAnnuel = Math.round(brutMensuel * 12);
+            const netAnnuel = Math.round(brutAnnuel * 0.79);
+            const years = e.hireDate ? Math.max(1, (Date.now() - new Date(e.hireDate).getTime()) / (365.25 * 86400000)) : 2;
+            return {
+              id: String(e.id),
+              nom: `${e.firstName || ''} ${e.lastName || ''}`.trim() || 'Collaborateur SII',
+              poste: e.position || e.jobTitle || 'Collaborateur SII',
+              agence: e.site || e.location || 'Siège SII Abidjan',
+              departement: e.department?.name || e.departmentName || 'Direction Générale',
+              anciennete: computeAnciennete(e.hireDate),
+              contrat: e.contractType || 'CDI Temps Plein',
+              salaireBrutAnnuel: brutAnnuel,
+              salaireNetPercuAnnuel: netAnnuel,
+              primesPerformances: Math.round(brutMensuel * 1.5),
+              cotisationsPatronalesCnpsCmu: Math.round(brutAnnuel * 0.19),
+              mutuelleSanteEmployeur: 780000,
+              budgetFormationFdfp: 650000,
+              avantagesNatureCarburant: Math.round(brutMensuel * 0.6),
+              droitsRetraiteIdrCapitalises: Math.round(brutMensuel * 0.35 * years),
+              epargneTontineSiiAbondement: 240000
+            };
+          });
+          setEmployeesList(mapped);
+          setSelectedEmpId(mapped[0].id);
+        }
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  const currentEmp = employeesList.find((e) => e.id === selectedEmpId) || employeesList[0] || FALLBACK_BSI_EMPLOYEES[0];
 
   // Calcul du "Total Rewards Package" annuel
-  // Salaire net direct + Primes + Part patronale santé & prévoyance + Formations + Dotations + Abondement
   const remunerationDirecte = currentEmp.salaireNetPercuAnnuel + currentEmp.primesPerformances;
   const protectionSocialeEmployeur = currentEmp.cotisationsPatronalesCnpsCmu + currentEmp.mutuelleSanteEmployeur;
   const developpementPersonnel = currentEmp.budgetFormationFdfp;
@@ -98,8 +148,7 @@ export default function BilanSocialIndividuelBsi() {
     developpementPersonnel +
     avantagesPériphériques;
 
-  // Ratio de valorisation : pour 100 FCFA de salaire net perçu, combien SII investit-elle réellement ?
-  const multiplicateurInvestissement = (totalRewardsAnnuel / currentEmp.salaireNetPercuAnnuel).toFixed(2);
+  const multiplicateurInvestissement = (totalRewardsAnnuel / Math.max(1, currentEmp.salaireNetPercuAnnuel)).toFixed(2);
 
   return (
     <div className="p-6 bg-slate-50 min-h-screen space-y-6">
