@@ -270,59 +270,105 @@ export function EmployeeProfile() {
     return (
         <div className="flex-1 space-y-6 p-8 pt-6 bg-slate-50 min-h-[calc(100vh-4rem)] overflow-y-auto">
             {/* Header / Navigation */}
-            <div className="flex items-center gap-4 mb-8">
-                <Button 
-                    variant="outline" 
-                    className="p-2 bg-white border-slate-200 hover:bg-slate-100 text-slate-600"
-                    onClick={() => navigate('/employees')}
-                >
-                    <ChevronLeft size={20} />
-                </Button>
-                <div>
-                    <h2 className="text-2xl font-bold tracking-tight text-slate-900">Profil Collaborateur</h2>
-                    <p className="text-slate-500 text-sm">Vue détaillée des informations, compétences et dossier personnel.</p>
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div className="flex items-center gap-3.5">
+                    <Button 
+                        variant="outline" 
+                        className="p-2 bg-white border-slate-200 hover:bg-slate-100 text-slate-600 rounded-xl"
+                        onClick={() => navigate('/employees')}
+                    >
+                        <ChevronLeft size={20} />
+                    </Button>
+                    <div>
+                        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Dossier Collaborateur</h2>
+                        <p className="text-slate-500 text-xs font-medium">Vue complète des informations, compétences, pièces et parcours RH.</p>
+                    </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 no-print">
+                    {employee.phone && (
+                        <a
+                            href={`tel:${employee.phone}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-[#002B7F]/40 hover:text-[#002B7F] text-xs font-bold text-slate-700 transition-colors"
+                        >
+                            <Phone size={14} /> Appeler
+                        </a>
+                    )}
+                    {employee.email && (
+                        <a
+                            href={`mailto:${employee.email}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-[#002B7F]/40 hover:text-[#002B7F] text-xs font-bold text-slate-700 transition-colors"
+                        >
+                            <Mail size={14} /> Email
+                        </a>
+                    )}
+                    {isHrOrAdmin && (
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            className="rounded-xl text-xs font-bold border-amber-300 text-amber-800 hover:bg-amber-50 gap-1.5"
+                            onClick={() => navigate(`/procedures?employeeId=${employee.id}&type=SANCTION&new=1`)}
+                        >
+                            <Gavel size={14} /> Demande d&apos;explication
+                        </Button>
+                    )}
+                    <Button
+                        size="sm"
+                        className="rounded-xl text-xs font-bold bg-[#002B7F] hover:bg-[#001F5C] text-white gap-1.5"
+                        onClick={() => window.print()}
+                    >
+                        <FileText size={14} /> Imprimer A4
+                    </Button>
                 </div>
             </div>
 
-            {/* Top Section : Identité Visuelle */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 relative overflow-hidden">
-                {/* Background Pattern */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-50 to-blue-50 rounded-full blur-3xl -z-0 -mr-20 -mt-20"></div>
-                
-                <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8">
-                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-600 to-blue-600 flex items-center justify-center text-white text-4xl font-bold shadow-xl border-4 border-white">
+            {/* Top Section : Identité Visuelle Enterprise SII */}
+            <div className="bg-white rounded-2xl shadow-[0_2px_10px_rgba(0,43,127,0.06)] border border-slate-200/80 overflow-hidden">
+                <div className="h-2.5 bg-gradient-to-r from-[#001440] via-[#002B7F] to-[#008000]" />
+                <div className="p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-7">
+                    <div className="w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-gradient-to-br from-[#001440] to-[#002B7F] flex items-center justify-center text-white text-3xl font-black shadow-lg shrink-0">
                         {employee?.firstName?.[0] || ''}{employee?.lastName?.[0] || ''}
                     </div>
                     
-                    <div className="flex-1 text-center md:text-left space-y-3">
-                        <div className="flex flex-col md:flex-row md:items-center gap-3">
-                            <h1 className="text-3xl font-extrabold text-slate-900">
+                    <div className="flex-1 text-center md:text-left space-y-2.5 min-w-0">
+                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900">
                                 {employee.firstName} {employee.lastName}
                             </h1>
-                            <Badge variant={getStatusColor(employee.status)} className="w-fit mx-auto md:mx-0">
+                            <Badge variant={getStatusColor(employee.status)}>
                                 {getStatusText(employee.status)}
                             </Badge>
+                            {employee.matricule && (
+                                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                                    {employee.matricule}
+                                </span>
+                            )}
                         </div>
                         
-                        <div className="text-lg text-slate-600 font-medium flex items-center justify-center md:justify-start gap-2">
-                            <Briefcase size={18} className="text-slate-400"/>
-                            {employee.positionTitle}
-                            <span className="text-slate-300 mx-2">|</span>
-                            <span className="text-blue-600">{employee.department}</span>
+                        <div className="text-base text-slate-600 font-semibold flex flex-wrap items-center justify-center md:justify-start gap-2">
+                            <Briefcase size={16} className="text-[#002B7F]"/>
+                            <span>{employee.positionTitle || 'Collaborateur'}</span>
+                            <span className="text-slate-300">·</span>
+                            <span className="text-[#002B7F]">{employee.department || 'SII Côte d’Ivoire'}</span>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 mt-4 pt-4 border-t border-slate-100 text-sm text-slate-500">
-                            <div className="flex items-center gap-2">
-                                <Mail size={16} className="text-slate-400"/>
+                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2 mt-4 pt-4 border-t border-slate-100 text-xs font-medium text-slate-600">
+                            <div className="flex items-center gap-1.5">
+                                <Mail size={14} className="text-slate-400"/>
                                 {employee.email}
                             </div>
-                            <div className="flex items-center gap-2">
-                                <Calendar size={16} className="text-slate-400"/>
+                            {employee.phone && (
+                                <div className="flex items-center gap-1.5">
+                                    <Phone size={14} className="text-slate-400"/>
+                                    {employee.phone}
+                                </div>
+                            )}
+                            <div className="flex items-center gap-1.5">
+                                <Calendar size={14} className="text-slate-400"/>
                                 Embauché(e) le {formatDate(employee.hireDate)}
                             </div>
                             {employee.manager && (
-                                <div className="flex items-center gap-2">
-                                    <Shield size={16} className="text-slate-400"/>
+                                <div className="flex items-center gap-1.5">
+                                    <Shield size={14} className="text-slate-400"/>
                                     Manager : {employee.manager.firstName} {employee.manager.lastName}
                                 </div>
                             )}
@@ -331,26 +377,31 @@ export function EmployeeProfile() {
                 </div>
             </div>
 
-            {/* Tabs */}
-            <div className="flex space-x-1 bg-slate-100 p-1 rounded-xl w-fit mb-6 overflow-x-auto">
+            {/* Tabs (Segmentés SII, zéro emoji) */}
+            <div className="inline-flex flex-wrap gap-1 bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-xs mb-6">
                 {[
-                    { id: 'competences', label: 'Compétences & Matériel' }, 
-                    { id: 'dossier', label: '📂 Dossier' },
-                    { id: 'timeline', label: '🕰️ Timeline' },
-                    { id: 'disciplinary', label: '⚖️ Disciplinaire' }
-                ].map(tab => (
+                    { id: 'competences', label: 'Compétences & Matériel', icon: Award }, 
+                    { id: 'dossier', label: 'Dossier & Pièces', icon: FolderOpen },
+                    { id: 'timeline', label: 'Parcours & Timeline', icon: History },
+                    { id: 'disciplinary', label: 'Disciplinaire', icon: Gavel }
+                ].map(tab => {
+                    const Icon = tab.icon;
+                    const active = activeTab === tab.id;
+                    return (
                     <button
                         key={tab.id}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${
-                            activeTab === tab.id 
-                                ? 'bg-white text-slate-900 shadow-sm' 
-                                : 'text-slate-600 hover:text-slate-900'
+                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                            active
+                                ? 'bg-[#002B7F] text-white shadow-xs' 
+                                : 'text-slate-600 hover:text-[#002B7F] hover:bg-slate-50'
                         }`}
                     >
-                        {tab.label}
+                        <Icon size={14} />
+                        <span>{tab.label}</span>
                     </button>
-                ))}
+                    );
+                })}
             </div>
 
             {/* Grid 2 colonnes */}
@@ -397,7 +448,7 @@ export function EmployeeProfile() {
                                             <PolarGrid stroke="#e2e8f0" />
                                             <PolarAngleAxis dataKey="subject" tick={{ fill: '#64748b', fontSize: 12 }} />
                                             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                                            <Radar name="Employé" dataKey="A" stroke="#002B7F" fill="#818cf8" fillOpacity={0.5} />
+                                            <Radar name="Employé" dataKey="A" stroke="#002B7F" fill="#002B7F" fillOpacity={0.22} />
                                         </RadarChart>
                                     </ResponsiveContainer>
                                 </div>

@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Badge } from '../components/ui/badge';
-import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ArrowUpDown, RotateCcw, MoreHorizontal, Plus, Trash2, Pencil, Eye, UserX, Sparkles, Copy, Users, Building2, Scale } from 'lucide-react';
+import { Check, X, Search, Calendar as CalendarIcon, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ArrowUpDown, RotateCcw, MoreHorizontal, Plus, Trash2, Pencil, Eye, UserX, Sparkles, Copy, Users, Building2, Scale, Mail, Phone, MessageCircle } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RequirePermission } from '../components/auth/ProtectedRoute';
@@ -46,6 +46,26 @@ export function Employees() {
     const [copiedValue, setCopiedValue] = useState(null);
     const [quickViewEmp, setQuickViewEmp] = useState(null);
     const lastCheckedIndexRef = useRef(null);
+
+    const quickViewIndex = useMemo(() => {
+        if (!quickViewEmp) return -1;
+        return filteredEmployees.findIndex((e) => e.id === quickViewEmp.id);
+    }, [quickViewEmp, filteredEmployees]);
+
+    useEffect(() => {
+        if (!quickViewEmp) return undefined;
+        const onKey = (e) => {
+            if (e.key === 'Escape') {
+                setQuickViewEmp(null);
+            } else if (e.key === 'ArrowRight' && quickViewIndex >= 0 && quickViewIndex < filteredEmployees.length - 1) {
+                setQuickViewEmp(filteredEmployees[quickViewIndex + 1]);
+            } else if (e.key === 'ArrowLeft' && quickViewIndex > 0) {
+                setQuickViewEmp(filteredEmployees[quickViewIndex - 1]);
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [quickViewEmp, quickViewIndex, filteredEmployees]);
     const [contextMenu, setContextMenu] = useState(null); // { emp, x, y }
     const [editModal, setEditModal] = useState(null); // employee being edited
     const [editForm, setEditForm] = useState({});
@@ -1108,9 +1128,9 @@ export function Employees() {
                                         <TableCell>
                                             <button
                                                 type="button"
-                                                onClick={() => navigate(`/employees/${emp.id}`)}
-                                                className="flex items-center gap-3 text-left group"
-                                                title="Ouvrir le dossier collaborateur"
+                                                onClick={() => setQuickViewEmp(emp)}
+                                                className="flex items-center gap-3 text-left group cursor-pointer"
+                                                title="Cliquer pour jeter un coup d'œil rapide (← / → pour parcourir)"
                                             >
                                                 <div className={`h-9 w-9 rounded-full ${avatarBg} flex items-center justify-center font-bold text-xs shrink-0 shadow-xs group-hover:ring-2 group-hover:ring-[#002B7F]/30 transition-all`}>
                                                     {(emp.name || 'Emp').split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase()}
@@ -1271,50 +1291,146 @@ export function Employees() {
                 </div>
             )}
 
-            {/* Tiroir latéral d'aperçu rapide salarié (Slide-over Drawer) */}
-            {quickViewEmp && (
+            {/* Tiroir latéral d'aperçu rapide salarié (Coup d'œil + Navigation ← / →) */}
+            {quickViewEmp && (() => {
+                const checks = [
+                    { label: 'Email', ok: Boolean(quickViewEmp.email) },
+                    { label: 'Téléphone', ok: Boolean(quickViewEmp.phone) },
+                    { label: 'Matricule', ok: Boolean(quickViewEmp.matricule) },
+                    { label: 'N° CNPS', ok: Boolean(quickViewEmp.cnpsNumber) },
+                    { label: 'Banque', ok: Boolean(quickViewEmp.bankName) },
+                    { label: 'RIB', ok: Boolean(quickViewEmp.bankAccount) },
+                    { label: 'Nationalité', ok: Boolean(quickViewEmp.nationality) }
+                ];
+                const filledCount = checks.filter(c => c.ok).length;
+                const completeness = Math.round((filledCount / checks.length) * 100);
+                const missingLabels = checks.filter(c => !c.ok).map(c => c.label);
+                const rawPhoneDigits = String(quickViewEmp.phone || '').replace(/\D/g, '');
+                const waDigits = rawPhoneDigits.length === 10 && rawPhoneDigits.startsWith('0') ? `225${rawPhoneDigits}` : rawPhoneDigits;
+
+                return (
                 <div
                     role="dialog"
                     aria-modal="true"
                     onClick={() => setQuickViewEmp(null)}
-                    className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex justify-end no-print"
+                    className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex justify-end no-print"
                 >
                     <div
                         onClick={(e) => e.stopPropagation()}
                         className="w-full max-w-md bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col animate-in slide-in-from-right duration-200"
                     >
-                        <div className="p-5 bg-[#002B7F] text-white flex items-start justify-between gap-3">
-                            <div className="flex items-center gap-3 min-w-0">
-                                <div className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center font-black text-base shrink-0">
+                        <div className="p-5 bg-gradient-to-br from-[#001440] via-[#002B7F] to-[#001D59] text-white space-y-4">
+                            <div className="flex items-center justify-between text-[11px] text-blue-200">
+                                <span className="font-semibold">
+                                    Aperçu rapide {quickViewIndex >= 0 ? `· ${quickViewIndex + 1} / ${filteredEmployees.length}` : ''}
+                                </span>
+                                <div className="flex items-center gap-1">
+                                    <button
+                                        type="button"
+                                        disabled={quickViewIndex <= 0}
+                                        onClick={() => quickViewIndex > 0 && setQuickViewEmp(filteredEmployees[quickViewIndex - 1])}
+                                        title="Collaborateur précédent (←)"
+                                        className="p-1 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 text-white cursor-pointer"
+                                    >
+                                        <ChevronLeft size={14} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        disabled={quickViewIndex < 0 || quickViewIndex >= filteredEmployees.length - 1}
+                                        onClick={() => quickViewIndex < filteredEmployees.length - 1 && setQuickViewEmp(filteredEmployees[quickViewIndex + 1])}
+                                        title="Collaborateur suivant (→)"
+                                        className="p-1 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 text-white cursor-pointer"
+                                    >
+                                        <ChevronRight size={14} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setQuickViewEmp(null)}
+                                        aria-label="Fermer l'aperçu (ESC)"
+                                        className="ml-1 p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                                    >
+                                        <X size={15} />
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-3.5 min-w-0">
+                                <div className="w-13 h-13 w-12 h-12 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center font-black text-base shrink-0">
                                     {(quickViewEmp.name || 'E').split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase()}
                                 </div>
                                 <div className="min-w-0">
                                     <h3 className="text-base font-extrabold truncate">{quickViewEmp.name}</h3>
-                                    <p className="text-xs text-blue-200 truncate">{quickViewEmp.role}</p>
-                                    <div className="mt-1 flex items-center gap-1.5">
+                                    <p className="text-xs text-blue-100 truncate">{quickViewEmp.role}</p>
+                                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15">{quickViewEmp.department}</span>
                                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#008000] text-white">{quickViewEmp.status}</span>
                                     </div>
                                 </div>
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => setQuickViewEmp(null)}
-                                aria-label="Fermer l'aperçu"
-                                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white"
-                            >
-                                <X size={16} />
-                            </button>
+
+                            {/* Barre de contact rapide 1-clic */}
+                            <div className="grid grid-cols-3 gap-2 pt-1">
+                                <a
+                                    href={quickViewEmp.phone ? `tel:${quickViewEmp.phone}` : undefined}
+                                    onClick={(e) => { if (!quickViewEmp.phone) e.preventDefault(); }}
+                                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors ${
+                                        quickViewEmp.phone ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-white/5 text-white/40 cursor-not-allowed'
+                                    }`}
+                                >
+                                    <Phone size={12} /> Appeler
+                                </a>
+                                <a
+                                    href={quickViewEmp.email ? `mailto:${quickViewEmp.email}` : undefined}
+                                    onClick={(e) => { if (!quickViewEmp.email) e.preventDefault(); }}
+                                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors ${
+                                        quickViewEmp.email ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-white/5 text-white/40 cursor-not-allowed'
+                                    }`}
+                                >
+                                    <Mail size={12} /> Email
+                                </a>
+                                <a
+                                    href={waDigits ? `https://wa.me/${waDigits}` : undefined}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => { if (!waDigits) e.preventDefault(); }}
+                                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors ${
+                                        waDigits ? 'bg-[#008000] hover:bg-emerald-700 text-white' : 'bg-white/5 text-white/40 cursor-not-allowed'
+                                    }`}
+                                >
+                                    <MessageCircle size={12} /> WhatsApp
+                                </a>
+                            </div>
                         </div>
 
                         <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+                            {/* Indicateur de complétude du dossier */}
+                            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-[11px] font-bold text-slate-700">Complétude du dossier RH</span>
+                                    <span className={`text-xs font-black tabular-nums ${completeness >= 85 ? 'text-[#008000]' : completeness >= 60 ? 'text-[#002B7F]' : 'text-amber-700'}`}>
+                                        {completeness}%
+                                    </span>
+                                </div>
+                                <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                                    <div
+                                        className={`h-full rounded-full transition-all duration-300 ${completeness >= 85 ? 'bg-[#008000]' : completeness >= 60 ? 'bg-[#002B7F]' : 'bg-amber-500'}`}
+                                        style={{ width: `${completeness}%` }}
+                                    />
+                                </div>
+                                {missingLabels.length > 0 && (
+                                    <p className="text-[10px] text-amber-700 font-medium">
+                                        À compléter : {missingLabels.join(', ')}
+                                    </p>
+                                )}
+                            </div>
+
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
                                     <p className="text-[10px] font-bold uppercase text-slate-400">Matricule</p>
                                     <button
                                         type="button"
                                         onClick={(e) => copyToClipboard(e, quickViewEmp.matricule)}
-                                        className="mt-1 font-bold text-slate-900 hover:text-[#002B7F] inline-flex items-center gap-1"
+                                        className="mt-1 font-bold text-slate-900 hover:text-[#002B7F] inline-flex items-center gap-1 cursor-pointer"
                                     >
                                         <span>{quickViewEmp.matricule || 'Non renseigné'}</span>
                                         {quickViewEmp.matricule && (copiedValue === quickViewEmp.matricule ? <Check size={11} className="text-[#008000]" /> : <Copy size={11} className="text-slate-400" />)}
@@ -1326,7 +1442,7 @@ export function Employees() {
                                 </div>
                             </div>
 
-                            <div className="rounded-xl border border-slate-100 divide-y divide-slate-100">
+                            <div className="rounded-xl border border-slate-200/80 divide-y divide-slate-100 bg-white">
                                 {[
                                     { label: 'Email', value: quickViewEmp.email, copy: true },
                                     { label: 'Téléphone', value: quickViewEmp.phone || 'Non renseigné', copy: Boolean(quickViewEmp.phone) },
@@ -1345,7 +1461,7 @@ export function Employees() {
                                                     type="button"
                                                     onClick={(e) => copyToClipboard(e, row.value)}
                                                     title={`Copier ${row.label}`}
-                                                    className="text-slate-400 hover:text-[#002B7F] shrink-0"
+                                                    className="text-slate-400 hover:text-[#002B7F] shrink-0 cursor-pointer"
                                                 >
                                                     {copiedValue === row.value ? <Check size={12} className="text-[#008000]" /> : <Copy size={12} />}
                                                 </button>
@@ -1388,7 +1504,8 @@ export function Employees() {
                         </div>
                     </div>
                 </div>
-            )}
+                );
+            })()}
         </div>
     );
 }
